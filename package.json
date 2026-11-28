@@ -1,6 +1,6 @@
 {
   "name": "wispcss",
-  "version": "1.0.5",
+  "version": "1.0.8",
   "publishConfig": {
     "access": "public"
   },
@@ -41,6 +41,7 @@
   "scripts": {
     "dev": "npx @tailwindcss/cli -i ./src/index.css -o ./dist/wispcss.css --watch",
     "gen-color": "node script-gen-color.js",
+    "icons": "node script-demo-icons.js",
     "prefix": "node script-prefix.js",
     "mini": "node script-mini.js",
     "pack": "node script-pack.js",

@@ -2,6 +2,34 @@
 
 All changes to WispCSS including new features, updates, and removals are documented here.
 
+## [v1.0.8] - 2026-11-28
+
+#### Fixed
+- Remove the `-mark` suffix from icon names. 对图标的名称取消`-mark`后缀。
+- Rename `background-cover` to `bg-image-cover` and add `bg-image-contain`. 将`background-cover`改名为`bg-image-cover`，并新增`bg-image-contain`。
+- Resolve the conflict between `btn-icon` and `btn-pill` to ensure that `btn-icon` maintains a 1:1 aspect ratio. 解决`btn-icon`和`btn-pill`的冲突，确保btn-icon的宽高比例是1:1。
+- Remove the default background color from pagination items in the `pagination-plain` style and adjust the spacing between pagination items.. 删除`pagination-plain`风格中分页的默认背景色，并调整分页之间的间距。
+
+#### Added
+- Extend Tailwind breakpoints with 3xl, 4xl, 5xl, and 6xl. 扩展tailwind的3xl/4xl/5xl/6xl断点。
+- Add the `--text-md` variable, equivalent to `--text-base`. 新增`--text-md`变量，等同于`--text-base`。
+- Add the `theme-block` utility to quickly apply themed styles to text blocks. 增加`theme-block`这个utility，以快速应用主题风格的文本块。
+- Add the `object-contain` utility.新增`object-contain`这个utility。
+- Add the `btns-*` extension to allow customization of button group theme colors. 增加`btns-*`扩展，允许自定义按钮组的主题颜色。
+
+
+## [v1.0.7] - 2026-11-25
+
+#### Fixed
+- Updated the icon library and revised the icon naming convention to follow Lucide's naming conventions. 更新图标库，修改图标命名方式，改用lucide图标库的命名规范。
+
+
+## [v1.0.6] - 2026-11-14
+
+#### Added
+- Added a `gtable` component that uses `grid` to simulate a `table` layout. 新增`gtable组件`，使用`grid`模拟`table`布局。
+
+
 ## [v1.0.5] - 2026-11-02
 
 #### Fixed
@@ -68,7 +96,7 @@ All changes to WispCSS including new features, updates, and removals are documen
 #### Added
 - Initial release of WispCSS — a pure CSS component and utility library built on the Tailwind CSS v4 compiler.
 - **Components**: 40+ UI components including buttons, badges, tags, breadcrumbs, pagination, steps, dividers, inputs, forms, switches, checkboxes, avatars, blockquotes, code blocks, kbd, links, emphasis, underline, ellipsis, gilt, spinner, progress, stats, rank, buoy, flag, segment, swatch, poster, blob, bubble, callout, alarm, aura, sketch, shadow, comment, tools, spacer, lamp, bookmark, dropmenu, droppanel, table, heading, dialog, deform, shimmer, shell, field, and more.
-- **Utilities**: Supplemental utility classes not included in Tailwind CSS by default (`inline-flex-center`, `flex-center`, `disabled`, `inactive`, `text-3xs`, `text-2xs`, `hidden-appearance`, `background-cover`, `rotate-*`).
+- **Utilities**: Supplemental utility classes not included in Tailwind CSS by default (`inline-flex-center`, `flex-center`, `disabled`, `inactive`, `text-3xs`, `text-2xs`, `hidden-appearance`, `bg-image-cover`, `rotate-*`).
 - **Animation**: `transition` utilities and `animate-*` keyframe animation classes.
 - **Color System**: Complete design token system based on the OKLCH color space with automatic dark/light mode adaptation.
 - **Dark Mode**: Support via `.dark` class or `prefers-color-scheme: dark`.

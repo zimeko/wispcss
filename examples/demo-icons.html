@@ -1,0 +1,1764 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link id="wispcss-css" rel="stylesheet" href="../dist/wispcss.css">
+  <link rel="stylesheet" href="./demo-styles.css">
+  <title>Icon - WispCSS Demo</title>
+</head>
+
+<body>
+  <h1>Icon Component</h1>
+  <p>Vector icons implemented with CSS mask-image. Color via <code>text-*</code> or <code>icon-*</code> utilities. Supports multiple icon families, sizes, and custom colors.</p>
+
+  <h2>Notes</h2>
+  <div class="section">
+    <ul>
+      <li>Base class: <code>.icon</code>. Shape class: <code>icon-*</code> (e.g. <code>icon-check</code>).</li>
+      <li>Icon color follows <code>currentColor</code> by default. Use <code>text-*</code> utilities or inline <code>style="color:..."</code> to set color.</li>
+      <li>Sizes via <code>icon-*</code> dynamic utilities (e.g. <code>icon-6</code>, <code>icon-10</code>, <code>icon-20</code>, <code>icon-[28px]</code>).</li>
+      <li>A subset of the icons in <code>src/icons</code> is listed in the auto-generated gallery at the bottom.</li>
+      <li>More icons will be added in future releases.</li>
+    </ul>
+  </div>
+
+  <h2 id="basic">Basic usage</h2>
+  <div class="section">
+    <div>
+      <h3>Default icons</h3>
+      <span class="icon icon-check"></span>
+      <span class="icon icon-x"></span>
+      <span class="icon icon-info"></span>
+      <span class="icon icon-triangle-exclamation"></span>
+      <span class="icon icon-chevron-start"></span>
+    </div>
+    <div>
+      <h3>With color (text-*)</h3>
+      <span class="icon icon-circle-check-solid text-success"></span>
+      <span class="icon icon-circle-x-solid text-error"></span>
+      <span class="icon icon-circle-info-solid text-info"></span>
+      <span class="icon icon-triangle-exclamation-solid text-warning"></span>
+    </div>
+    <div>
+      <h3>Icon + text</h3>
+      <span class="icon icon-circle-check-solid text-success"></span> Success
+      <span class="icon icon-circle-x-solid text-error"></span> Error
+      <span class="icon icon-circle-info-solid text-info"></span> Info
+      <span class="icon icon-triangle-exclamation-solid text-warning"></span> Warning
+    </div>
+  </div>
+
+  <h2 id="icon-families">Icon families</h2>
+  <div class="section">
+    <div>
+      <h3>Check</h3>
+      <span class="icon icon-check icon-2xl text-success"></span> check
+      <span class="icon icon-circle-check icon-2xl text-success"></span> check-pill
+      <span class="icon icon-circle-check-solid icon-2xl text-success"></span> circle-check-solid
+    </div>
+    <div>
+      <h3>Close</h3>
+      <span class="icon icon-x icon-2xl text-error"></span> x(close)
+      <span class="icon icon-circle-x icon-2xl text-error"></span> circle-x
+      <span class="icon icon-circle-x-solid icon-2xl text-error"></span> circle-x-solid
+    </div>
+    <div>
+      <h3>Warning / triangle</h3>
+      <span class="icon icon-triangle-exclamation icon-2xl text-warning"></span> warning
+      <span class="icon icon-triangle-exclamation icon-2xl text-warning"></span> triangle-warning
+      <span class="icon icon-triangle-exclamation-solid icon-2xl text-warning"></span> triangle-warning-solid
+    </div>
+    <div>
+      <h3>Question / help</h3>
+      <span class="icon icon-triangle-exclamation icon-2xl text-help"></span> warning
+      <span class="icon icon-circle-exclamation icon-2xl text-help"></span> circle-warning
+      <span class="icon icon-circle-exclamation-solid icon-2xl text-help"></span> circle-warning-solid
+    </div>
+    <div>
+      <h3>Info</h3>
+      <span class="icon icon-info icon-2xl text-info"></span> info
+      <span class="icon icon-circle-info icon-2xl text-info"></span> circle-info
+      <span class="icon icon-circle-info-solid icon-2xl text-info"></span> circle-info-solid
+    </div>
+    <div>
+      <h3>Chevron down</h3>
+      <span class="icon icon-chevron-down icon-2xl"></span> chevron-down
+      <span class="icon icon-circle-chevron-down icon-2xl"></span> circle-chevron-down
+      <span class="icon icon-circle-chevron-down-solid icon-2xl"></span> circle-chevron-down-solid
+    </div>
+    <div>
+      <h3>Plus</h3>
+      <span class="icon icon-plus icon-2xl"></span> plus
+      <span class="icon icon-circle-plus icon-2xl"></span> circle-plus
+      <span class="icon icon-circle-plus-solid icon-2xl"></span> circle-plus-solid
+    </div>
+  </div>
+
+  <h2 id="sizes">Sizes</h2>
+  <div class="section">
+    <div>
+      <h3>Custom via icon-*</h3>
+      <span class="icon icon-circle-check-solid icon-6"></span>
+      <span class="icon icon-circle-check-solid icon-10"></span>
+      <span class="icon icon-circle-check-solid icon-[28px]"></span>
+    </div>
+  </div>
+
+  <h2 id="theme-colors">Theme colors</h2>
+  <div class="section">
+    <div>
+      <span class="icon icon-circle-info-solid icon-3xl"></span> default
+      <span class="icon icon-circle-info-solid icon-3xl text-primary"></span> primary
+      <span class="icon icon-circle-info-solid icon-3xl text-secondary"></span> secondary
+      <span class="icon icon-circle-info-solid icon-3xl text-tertiary"></span> tertiary
+      <span class="icon icon-circle-check-solid icon-3xl text-success"></span> success
+      <span class="icon icon-circle-x-solid icon-3xl text-error"></span> error
+      <span class="icon icon-circle-info-solid icon-3xl text-info"></span> info
+      <span class="icon icon-triangle-exclamation-solid icon-3xl text-warning"></span> warning
+      <span class="icon icon-circle-exclamation-solid icon-3xl text-help"></span> help
+      <span class="icon icon-circle-info-solid icon-3xl text-ink"></span> ink
+      <span class="icon icon-circle-info-solid icon-3xl text-title"></span> title
+      <span class="icon icon-circle-info-solid icon-3xl text-description"></span> description
+      <span class="icon icon-circle-info-solid icon-3xl text-caption"></span> caption
+      <span class="icon icon-circle-info-solid icon-3xl text-placeholder"></span> disabled
+    </div>
+  </div>
+
+  <h2 id="custom-colors">Custom colors</h2>
+  <div class="section">
+    <p>Icon color follows the text color — use <code>style="color:..."</code> or <code>text-*</code> utilities.</p>
+    <div>
+      <span class="icon icon-circle-check-solid" style="color:blue"></span>
+      <span class="icon icon-circle-check-solid text-success"></span>
+    </div>
+  </div>
+
+  <h2 id="use-cases">Use cases</h2>
+  <div class="section">
+    <div>
+      <h3>Status indicators</h3>
+      <span class="icon icon-circle-check-solid icon-sm text-success"></span> Upload successful
+      <span class="icon icon-circle-x-solid icon-sm text-error"></span> Upload failed
+      <span class="icon icon-triangle-exclamation-solid icon-sm text-warning"></span> Disk space low
+      <span class="icon icon-circle-info-solid icon-sm text-info"></span> Update available
+    </div>
+    <div>
+      <h3>Button icons</h3>
+      <span class="icon icon-check icon-4xs"></span> Save
+      <span class="icon icon-x icon-4xs"></span> Delete
+      <span class="icon icon-circle-info icon-4xs text-info"></span> Details
+    </div>
+    <div>
+      <h3>Form validation</h3>
+      <span class="icon icon-circle-check-solid icon-sm text-success"></span> Username available
+      <span class="icon icon-circle-x-solid icon-sm text-error"></span> Password too weak
+      <span class="icon icon-circle-info-solid icon-sm text-info"></span> Email format OK
+      <span class="icon icon-triangle-exclamation-solid icon-sm text-warning"></span> Code expiring
+    </div>
+  </div>
+
+<!-- ICON-GALLERY:START -->
+<style>
+  .icon-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: 0.5rem;
+  }
+
+  .icon-gallery-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.9rem 0.5rem 0.75rem;
+    overflow: hidden;
+    font: inherit;
+    color: inherit;
+    text-align: center;
+    cursor: pointer;
+    background-color: var(--color-title-bg, transparent);
+    border: 1px solid var(--color-title-bd, currentColor);
+    border-radius: 0.5rem;
+  }
+
+  .icon-gallery-item:hover {
+    color: var(--color-primary, currentColor);
+    border-color: var(--color-primary, currentColor);
+  }
+
+  .icon-gallery-item:focus-visible {
+    outline: 2px solid var(--color-primary, currentColor);
+    outline-offset: 1px;
+  }
+
+  .icon-gallery-item code {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 0.75rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .icon-gallery-badge {
+    font-size: 0.625rem;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-caption, currentColor);
+  }
+</style>
+
+<h2 id="all-icons">Icon gallery (first 300 of 3841)</h2>
+<div class="section">
+  <p>
+    Preview generated from <code>src/icons</code>: 3407 outline and 434 fill utilities in total.
+    Only the first 300 icons are rendered here to keep the page fast.
+    More icons are available at <a href="https://pureicons.zimeko.com" target="_blank" rel="noopener">pureicons.zimeko.com</a>.
+    Run <code>npm run icons</code> to regenerate this list. Click a cell to copy its class name.
+  </p>
+
+  <div class="icon-gallery" id="icon-gallery">
+      <div class="icon-gallery-item" data-name="icon-a-arrow-down" data-type="outline" role="button" tabindex="0" title="Copy .icon-a-arrow-down">
+        <span class="icon icon-8 icon-a-arrow-down" aria-hidden="true"></span>
+        <code>icon-a-arrow-down</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-a-arrow-up" data-type="outline" role="button" tabindex="0" title="Copy .icon-a-arrow-up">
+        <span class="icon icon-8 icon-a-arrow-up" aria-hidden="true"></span>
+        <code>icon-a-arrow-up</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-a-large-small" data-type="outline" role="button" tabindex="0" title="Copy .icon-a-large-small">
+        <span class="icon icon-8 icon-a-large-small" aria-hidden="true"></span>
+        <code>icon-a-large-small</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-accessibility" data-type="outline" role="button" tabindex="0" title="Copy .icon-accessibility">
+        <span class="icon icon-8 icon-accessibility" aria-hidden="true"></span>
+        <code>icon-accessibility</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-activity" data-type="outline" role="button" tabindex="0" title="Copy .icon-activity">
+        <span class="icon icon-8 icon-activity" aria-hidden="true"></span>
+        <code>icon-activity</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-ad" data-type="outline" role="button" tabindex="0" title="Copy .icon-ad">
+        <span class="icon icon-8 icon-ad" aria-hidden="true"></span>
+        <code>icon-ad</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-air-vent" data-type="outline" role="button" tabindex="0" title="Copy .icon-air-vent">
+        <span class="icon icon-8 icon-air-vent" aria-hidden="true"></span>
+        <code>icon-air-vent</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-airplay" data-type="outline" role="button" tabindex="0" title="Copy .icon-airplay">
+        <span class="icon icon-8 icon-airplay" aria-hidden="true"></span>
+        <code>icon-airplay</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-alarm-clock" data-type="outline" role="button" tabindex="0" title="Copy .icon-alarm-clock">
+        <span class="icon icon-8 icon-alarm-clock" aria-hidden="true"></span>
+        <code>icon-alarm-clock</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-alarm-clock-check" data-type="outline" role="button" tabindex="0" title="Copy .icon-alarm-clock-check">
+        <span class="icon icon-8 icon-alarm-clock-check" aria-hidden="true"></span>
+        <code>icon-alarm-clock-check</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-alarm-clock-minus" data-type="outline" role="button" tabindex="0" title="Copy .icon-alarm-clock-minus">
+        <span class="icon icon-8 icon-alarm-clock-minus" aria-hidden="true"></span>
+        <code>icon-alarm-clock-minus</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-alarm-clock-off" data-type="outline" role="button" tabindex="0" title="Copy .icon-alarm-clock-off">
+        <span class="icon icon-8 icon-alarm-clock-off" aria-hidden="true"></span>
+        <code>icon-alarm-clock-off</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-alarm-clock-plus" data-type="outline" role="button" tabindex="0" title="Copy .icon-alarm-clock-plus">
+        <span class="icon icon-8 icon-alarm-clock-plus" aria-hidden="true"></span>
+        <code>icon-alarm-clock-plus</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-alarm-smoke" data-type="outline" role="button" tabindex="0" title="Copy .icon-alarm-smoke">
+        <span class="icon icon-8 icon-alarm-smoke" aria-hidden="true"></span>
+        <code>icon-alarm-smoke</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-align-center-horizontal" data-type="outline" role="button" tabindex="0" title="Copy .icon-align-center-horizontal">
+        <span class="icon icon-8 icon-align-center-horizontal" aria-hidden="true"></span>
+        <code>icon-align-center-horizontal</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-align-center-vertical" data-type="outline" role="button" tabindex="0" title="Copy .icon-align-center-vertical">
+        <span class="icon icon-8 icon-align-center-vertical" aria-hidden="true"></span>
+        <code>icon-align-center-vertical</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-align-end-horizontal" data-type="outline" role="button" tabindex="0" title="Copy .icon-align-end-horizontal">
+        <span class="icon icon-8 icon-align-end-horizontal" aria-hidden="true"></span>
+        <code>icon-align-end-horizontal</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-align-end-vertical" data-type="outline" role="button" tabindex="0" title="Copy .icon-align-end-vertical">
+        <span class="icon icon-8 icon-align-end-vertical" aria-hidden="true"></span>
+        <code>icon-align-end-vertical</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-align-horizontal-distribute-center" data-type="outline" role="button" tabindex="0" title="Copy .icon-align-horizontal-distribute-center">
+        <span class="icon icon-8 icon-align-horizontal-distribute-center" aria-hidden="true"></span>
+        <code>icon-align-horizontal-distribute-center</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-align-horizontal-distribute-end" data-type="outline" role="button" tabindex="0" title="Copy .icon-align-horizontal-distribute-end">
+        <span class="icon icon-8 icon-align-horizontal-distribute-end" aria-hidden="true"></span>
+        <code>icon-align-horizontal-distribute-end</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-align-horizontal-distribute-start" data-type="outline" role="button" tabindex="0" title="Copy .icon-align-horizontal-distribute-start">
+        <span class="icon icon-8 icon-align-horizontal-distribute-start" aria-hidden="true"></span>
+        <code>icon-align-horizontal-distribute-start</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-align-horizontal-justify-center" data-type="outline" role="button" tabindex="0" title="Copy .icon-align-horizontal-justify-center">
+        <span class="icon icon-8 icon-align-horizontal-justify-center" aria-hidden="true"></span>
+        <code>icon-align-horizontal-justify-center</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-align-horizontal-justify-end" data-type="outline" role="button" tabindex="0" title="Copy .icon-align-horizontal-justify-end">
+        <span class="icon icon-8 icon-align-horizontal-justify-end" aria-hidden="true"></span>
+        <code>icon-align-horizontal-justify-end</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-align-horizontal-justify-start" data-type="outline" role="button" tabindex="0" title="Copy .icon-align-horizontal-justify-start">
+        <span class="icon icon-8 icon-align-horizontal-justify-start" aria-hidden="true"></span>
+        <code>icon-align-horizontal-justify-start</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-align-horizontal-space-around" data-type="outline" role="button" tabindex="0" title="Copy .icon-align-horizontal-space-around">
+        <span class="icon icon-8 icon-align-horizontal-space-around" aria-hidden="true"></span>
+        <code>icon-align-horizontal-space-around</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-align-horizontal-space-between" data-type="outline" role="button" tabindex="0" title="Copy .icon-align-horizontal-space-between">
+        <span class="icon icon-8 icon-align-horizontal-space-between" aria-hidden="true"></span>
+        <code>icon-align-horizontal-space-between</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-align-start-horizontal" data-type="outline" role="button" tabindex="0" title="Copy .icon-align-start-horizontal">
+        <span class="icon icon-8 icon-align-start-horizontal" aria-hidden="true"></span>
+        <code>icon-align-start-horizontal</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-align-start-vertical" data-type="outline" role="button" tabindex="0" title="Copy .icon-align-start-vertical">
+        <span class="icon icon-8 icon-align-start-vertical" aria-hidden="true"></span>
+        <code>icon-align-start-vertical</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-align-vertical-distribute-center" data-type="outline" role="button" tabindex="0" title="Copy .icon-align-vertical-distribute-center">
+        <span class="icon icon-8 icon-align-vertical-distribute-center" aria-hidden="true"></span>
+        <code>icon-align-vertical-distribute-center</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-align-vertical-distribute-end" data-type="outline" role="button" tabindex="0" title="Copy .icon-align-vertical-distribute-end">
+        <span class="icon icon-8 icon-align-vertical-distribute-end" aria-hidden="true"></span>
+        <code>icon-align-vertical-distribute-end</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-align-vertical-distribute-start" data-type="outline" role="button" tabindex="0" title="Copy .icon-align-vertical-distribute-start">
+        <span class="icon icon-8 icon-align-vertical-distribute-start" aria-hidden="true"></span>
+        <code>icon-align-vertical-distribute-start</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-align-vertical-justify-center" data-type="outline" role="button" tabindex="0" title="Copy .icon-align-vertical-justify-center">
+        <span class="icon icon-8 icon-align-vertical-justify-center" aria-hidden="true"></span>
+        <code>icon-align-vertical-justify-center</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-align-vertical-justify-end" data-type="outline" role="button" tabindex="0" title="Copy .icon-align-vertical-justify-end">
+        <span class="icon icon-8 icon-align-vertical-justify-end" aria-hidden="true"></span>
+        <code>icon-align-vertical-justify-end</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-align-vertical-justify-start" data-type="outline" role="button" tabindex="0" title="Copy .icon-align-vertical-justify-start">
+        <span class="icon icon-8 icon-align-vertical-justify-start" aria-hidden="true"></span>
+        <code>icon-align-vertical-justify-start</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-align-vertical-space-around" data-type="outline" role="button" tabindex="0" title="Copy .icon-align-vertical-space-around">
+        <span class="icon icon-8 icon-align-vertical-space-around" aria-hidden="true"></span>
+        <code>icon-align-vertical-space-around</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-align-vertical-space-between" data-type="outline" role="button" tabindex="0" title="Copy .icon-align-vertical-space-between">
+        <span class="icon icon-8 icon-align-vertical-space-between" aria-hidden="true"></span>
+        <code>icon-align-vertical-space-between</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-ambulance" data-type="outline" role="button" tabindex="0" title="Copy .icon-ambulance">
+        <span class="icon icon-8 icon-ambulance" aria-hidden="true"></span>
+        <code>icon-ambulance</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-ampersand" data-type="outline" role="button" tabindex="0" title="Copy .icon-ampersand">
+        <span class="icon icon-8 icon-ampersand" aria-hidden="true"></span>
+        <code>icon-ampersand</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-ampersands" data-type="outline" role="button" tabindex="0" title="Copy .icon-ampersands">
+        <span class="icon icon-8 icon-ampersands" aria-hidden="true"></span>
+        <code>icon-ampersands</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-amphora" data-type="outline" role="button" tabindex="0" title="Copy .icon-amphora">
+        <span class="icon icon-8 icon-amphora" aria-hidden="true"></span>
+        <code>icon-amphora</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-anchor" data-type="outline" role="button" tabindex="0" title="Copy .icon-anchor">
+        <span class="icon icon-8 icon-anchor" aria-hidden="true"></span>
+        <code>icon-anchor</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-angle" data-type="outline" role="button" tabindex="0" title="Copy .icon-angle">
+        <span class="icon icon-8 icon-angle" aria-hidden="true"></span>
+        <code>icon-angle</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-antenna" data-type="outline" role="button" tabindex="0" title="Copy .icon-antenna">
+        <span class="icon icon-8 icon-antenna" aria-hidden="true"></span>
+        <code>icon-antenna</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-anvil" data-type="outline" role="button" tabindex="0" title="Copy .icon-anvil">
+        <span class="icon icon-8 icon-anvil" aria-hidden="true"></span>
+        <code>icon-anvil</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-aperture" data-type="outline" role="button" tabindex="0" title="Copy .icon-aperture">
+        <span class="icon icon-8 icon-aperture" aria-hidden="true"></span>
+        <code>icon-aperture</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-app-window" data-type="outline" role="button" tabindex="0" title="Copy .icon-app-window">
+        <span class="icon icon-8 icon-app-window" aria-hidden="true"></span>
+        <code>icon-app-window</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-app-window-mac" data-type="outline" role="button" tabindex="0" title="Copy .icon-app-window-mac">
+        <span class="icon icon-8 icon-app-window-mac" aria-hidden="true"></span>
+        <code>icon-app-window-mac</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-apple" data-type="outline" role="button" tabindex="0" title="Copy .icon-apple">
+        <span class="icon icon-8 icon-apple" aria-hidden="true"></span>
+        <code>icon-apple</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-archive" data-type="outline" role="button" tabindex="0" title="Copy .icon-archive">
+        <span class="icon icon-8 icon-archive" aria-hidden="true"></span>
+        <code>icon-archive</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-archive-arrow-down" data-type="outline" role="button" tabindex="0" title="Copy .icon-archive-arrow-down">
+        <span class="icon icon-8 icon-archive-arrow-down" aria-hidden="true"></span>
+        <code>icon-archive-arrow-down</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-archive-arrow-up" data-type="outline" role="button" tabindex="0" title="Copy .icon-archive-arrow-up">
+        <span class="icon icon-8 icon-archive-arrow-up" aria-hidden="true"></span>
+        <code>icon-archive-arrow-up</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-archive-x" data-type="outline" role="button" tabindex="0" title="Copy .icon-archive-x">
+        <span class="icon icon-8 icon-archive-x" aria-hidden="true"></span>
+        <code>icon-archive-x</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-armchair" data-type="outline" role="button" tabindex="0" title="Copy .icon-armchair">
+        <span class="icon icon-8 icon-armchair" aria-hidden="true"></span>
+        <code>icon-armchair</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-armenian-dram" data-type="outline" role="button" tabindex="0" title="Copy .icon-armenian-dram">
+        <span class="icon icon-8 icon-armenian-dram" aria-hidden="true"></span>
+        <code>icon-armenian-dram</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-big-down" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-big-down">
+        <span class="icon icon-8 icon-arrow-big-down" aria-hidden="true"></span>
+        <code>icon-arrow-big-down</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-big-down-dash" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-big-down-dash">
+        <span class="icon icon-8 icon-arrow-big-down-dash" aria-hidden="true"></span>
+        <code>icon-arrow-big-down-dash</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-big-end" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-big-end">
+        <span class="icon icon-8 icon-arrow-big-end" aria-hidden="true"></span>
+        <code>icon-arrow-big-end</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-big-end-dash" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-big-end-dash">
+        <span class="icon icon-8 icon-arrow-big-end-dash" aria-hidden="true"></span>
+        <code>icon-arrow-big-end-dash</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-big-left" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-big-left">
+        <span class="icon icon-8 icon-arrow-big-left" aria-hidden="true"></span>
+        <code>icon-arrow-big-left</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-big-left-dash" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-big-left-dash">
+        <span class="icon icon-8 icon-arrow-big-left-dash" aria-hidden="true"></span>
+        <code>icon-arrow-big-left-dash</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-big-right" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-big-right">
+        <span class="icon icon-8 icon-arrow-big-right" aria-hidden="true"></span>
+        <code>icon-arrow-big-right</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-big-right-dash" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-big-right-dash">
+        <span class="icon icon-8 icon-arrow-big-right-dash" aria-hidden="true"></span>
+        <code>icon-arrow-big-right-dash</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-big-start" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-big-start">
+        <span class="icon icon-8 icon-arrow-big-start" aria-hidden="true"></span>
+        <code>icon-arrow-big-start</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-big-start-dash" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-big-start-dash">
+        <span class="icon icon-8 icon-arrow-big-start-dash" aria-hidden="true"></span>
+        <code>icon-arrow-big-start-dash</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-big-up" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-big-up">
+        <span class="icon icon-8 icon-arrow-big-up" aria-hidden="true"></span>
+        <code>icon-arrow-big-up</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-big-up-dash" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-big-up-dash">
+        <span class="icon icon-8 icon-arrow-big-up-dash" aria-hidden="true"></span>
+        <code>icon-arrow-big-up-dash</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-down" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-down">
+        <span class="icon icon-8 icon-arrow-down" aria-hidden="true"></span>
+        <code>icon-arrow-down</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-down-0-1" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-down-0-1">
+        <span class="icon icon-8 icon-arrow-down-0-1" aria-hidden="true"></span>
+        <code>icon-arrow-down-0-1</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-down-1-0" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-down-1-0">
+        <span class="icon icon-8 icon-arrow-down-1-0" aria-hidden="true"></span>
+        <code>icon-arrow-down-1-0</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-down-a-z" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-down-a-z">
+        <span class="icon icon-8 icon-arrow-down-a-z" aria-hidden="true"></span>
+        <code>icon-arrow-down-a-z</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-down-end" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-down-end">
+        <span class="icon icon-8 icon-arrow-down-end" aria-hidden="true"></span>
+        <code>icon-arrow-down-end</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-down-from-line" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-down-from-line">
+        <span class="icon icon-8 icon-arrow-down-from-line" aria-hidden="true"></span>
+        <code>icon-arrow-down-from-line</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-down-left" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-down-left">
+        <span class="icon icon-8 icon-arrow-down-left" aria-hidden="true"></span>
+        <code>icon-arrow-down-left</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-down-narrow-wide" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-down-narrow-wide">
+        <span class="icon icon-8 icon-arrow-down-narrow-wide" aria-hidden="true"></span>
+        <code>icon-arrow-down-narrow-wide</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-down-right" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-down-right">
+        <span class="icon icon-8 icon-arrow-down-right" aria-hidden="true"></span>
+        <code>icon-arrow-down-right</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-down-start" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-down-start">
+        <span class="icon icon-8 icon-arrow-down-start" aria-hidden="true"></span>
+        <code>icon-arrow-down-start</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-down-to-dot" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-down-to-dot">
+        <span class="icon icon-8 icon-arrow-down-to-dot" aria-hidden="true"></span>
+        <code>icon-arrow-down-to-dot</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-down-to-line" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-down-to-line">
+        <span class="icon icon-8 icon-arrow-down-to-line" aria-hidden="true"></span>
+        <code>icon-arrow-down-to-line</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-down-up" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-down-up">
+        <span class="icon icon-8 icon-arrow-down-up" aria-hidden="true"></span>
+        <code>icon-arrow-down-up</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-down-wide-narrow" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-down-wide-narrow">
+        <span class="icon icon-8 icon-arrow-down-wide-narrow" aria-hidden="true"></span>
+        <code>icon-arrow-down-wide-narrow</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-down-z-a" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-down-z-a">
+        <span class="icon icon-8 icon-arrow-down-z-a" aria-hidden="true"></span>
+        <code>icon-arrow-down-z-a</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-end" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-end">
+        <span class="icon icon-8 icon-arrow-end" aria-hidden="true"></span>
+        <code>icon-arrow-end</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-end-from-line" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-end-from-line">
+        <span class="icon icon-8 icon-arrow-end-from-line" aria-hidden="true"></span>
+        <code>icon-arrow-end-from-line</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-end-to-line" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-end-to-line">
+        <span class="icon icon-8 icon-arrow-end-to-line" aria-hidden="true"></span>
+        <code>icon-arrow-end-to-line</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-left" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-left">
+        <span class="icon icon-8 icon-arrow-left" aria-hidden="true"></span>
+        <code>icon-arrow-left</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-left-from-line" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-left-from-line">
+        <span class="icon icon-8 icon-arrow-left-from-line" aria-hidden="true"></span>
+        <code>icon-arrow-left-from-line</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-left-right" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-left-right">
+        <span class="icon icon-8 icon-arrow-left-right" aria-hidden="true"></span>
+        <code>icon-arrow-left-right</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-left-to-line" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-left-to-line">
+        <span class="icon icon-8 icon-arrow-left-to-line" aria-hidden="true"></span>
+        <code>icon-arrow-left-to-line</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-right" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-right">
+        <span class="icon icon-8 icon-arrow-right" aria-hidden="true"></span>
+        <code>icon-arrow-right</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-right-from-line" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-right-from-line">
+        <span class="icon icon-8 icon-arrow-right-from-line" aria-hidden="true"></span>
+        <code>icon-arrow-right-from-line</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-right-left" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-right-left">
+        <span class="icon icon-8 icon-arrow-right-left" aria-hidden="true"></span>
+        <code>icon-arrow-right-left</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-right-to-line" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-right-to-line">
+        <span class="icon icon-8 icon-arrow-right-to-line" aria-hidden="true"></span>
+        <code>icon-arrow-right-to-line</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-start" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-start">
+        <span class="icon icon-8 icon-arrow-start" aria-hidden="true"></span>
+        <code>icon-arrow-start</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-start-from-line" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-start-from-line">
+        <span class="icon icon-8 icon-arrow-start-from-line" aria-hidden="true"></span>
+        <code>icon-arrow-start-from-line</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-start-to-line" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-start-to-line">
+        <span class="icon icon-8 icon-arrow-start-to-line" aria-hidden="true"></span>
+        <code>icon-arrow-start-to-line</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-up" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-up">
+        <span class="icon icon-8 icon-arrow-up" aria-hidden="true"></span>
+        <code>icon-arrow-up</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-up-0-1" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-up-0-1">
+        <span class="icon icon-8 icon-arrow-up-0-1" aria-hidden="true"></span>
+        <code>icon-arrow-up-0-1</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-up-1-0" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-up-1-0">
+        <span class="icon icon-8 icon-arrow-up-1-0" aria-hidden="true"></span>
+        <code>icon-arrow-up-1-0</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-up-a-z" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-up-a-z">
+        <span class="icon icon-8 icon-arrow-up-a-z" aria-hidden="true"></span>
+        <code>icon-arrow-up-a-z</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-up-down" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-up-down">
+        <span class="icon icon-8 icon-arrow-up-down" aria-hidden="true"></span>
+        <code>icon-arrow-up-down</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-up-end" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-up-end">
+        <span class="icon icon-8 icon-arrow-up-end" aria-hidden="true"></span>
+        <code>icon-arrow-up-end</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-up-from-dot" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-up-from-dot">
+        <span class="icon icon-8 icon-arrow-up-from-dot" aria-hidden="true"></span>
+        <code>icon-arrow-up-from-dot</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-up-from-line" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-up-from-line">
+        <span class="icon icon-8 icon-arrow-up-from-line" aria-hidden="true"></span>
+        <code>icon-arrow-up-from-line</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-up-left" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-up-left">
+        <span class="icon icon-8 icon-arrow-up-left" aria-hidden="true"></span>
+        <code>icon-arrow-up-left</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-up-narrow-wide" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-up-narrow-wide">
+        <span class="icon icon-8 icon-arrow-up-narrow-wide" aria-hidden="true"></span>
+        <code>icon-arrow-up-narrow-wide</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-up-right" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-up-right">
+        <span class="icon icon-8 icon-arrow-up-right" aria-hidden="true"></span>
+        <code>icon-arrow-up-right</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-up-start" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-up-start">
+        <span class="icon icon-8 icon-arrow-up-start" aria-hidden="true"></span>
+        <code>icon-arrow-up-start</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-up-to-line" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-up-to-line">
+        <span class="icon icon-8 icon-arrow-up-to-line" aria-hidden="true"></span>
+        <code>icon-arrow-up-to-line</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-up-wide-narrow" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-up-wide-narrow">
+        <span class="icon icon-8 icon-arrow-up-wide-narrow" aria-hidden="true"></span>
+        <code>icon-arrow-up-wide-narrow</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrow-up-z-a" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrow-up-z-a">
+        <span class="icon icon-8 icon-arrow-up-z-a" aria-hidden="true"></span>
+        <code>icon-arrow-up-z-a</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrows-from-axis-dashed-horizontal" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrows-from-axis-dashed-horizontal">
+        <span class="icon icon-8 icon-arrows-from-axis-dashed-horizontal" aria-hidden="true"></span>
+        <code>icon-arrows-from-axis-dashed-horizontal</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrows-from-axis-dashed-vertical" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrows-from-axis-dashed-vertical">
+        <span class="icon icon-8 icon-arrows-from-axis-dashed-vertical" aria-hidden="true"></span>
+        <code>icon-arrows-from-axis-dashed-vertical</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrows-from-axis-horizontal" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrows-from-axis-horizontal">
+        <span class="icon icon-8 icon-arrows-from-axis-horizontal" aria-hidden="true"></span>
+        <code>icon-arrows-from-axis-horizontal</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrows-from-axis-vertical" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrows-from-axis-vertical">
+        <span class="icon icon-8 icon-arrows-from-axis-vertical" aria-hidden="true"></span>
+        <code>icon-arrows-from-axis-vertical</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrows-to-axis-dashed-horizontal" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrows-to-axis-dashed-horizontal">
+        <span class="icon icon-8 icon-arrows-to-axis-dashed-horizontal" aria-hidden="true"></span>
+        <code>icon-arrows-to-axis-dashed-horizontal</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrows-to-axis-dashed-vertical" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrows-to-axis-dashed-vertical">
+        <span class="icon icon-8 icon-arrows-to-axis-dashed-vertical" aria-hidden="true"></span>
+        <code>icon-arrows-to-axis-dashed-vertical</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrows-to-axis-horizontal" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrows-to-axis-horizontal">
+        <span class="icon icon-8 icon-arrows-to-axis-horizontal" aria-hidden="true"></span>
+        <code>icon-arrows-to-axis-horizontal</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrows-to-axis-vertical" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrows-to-axis-vertical">
+        <span class="icon icon-8 icon-arrows-to-axis-vertical" aria-hidden="true"></span>
+        <code>icon-arrows-to-axis-vertical</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-arrows-up-from-line" data-type="outline" role="button" tabindex="0" title="Copy .icon-arrows-up-from-line">
+        <span class="icon icon-8 icon-arrows-up-from-line" aria-hidden="true"></span>
+        <code>icon-arrows-up-from-line</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-asterisk" data-type="outline" role="button" tabindex="0" title="Copy .icon-asterisk">
+        <span class="icon icon-8 icon-asterisk" aria-hidden="true"></span>
+        <code>icon-asterisk</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-asterism" data-type="outline" role="button" tabindex="0" title="Copy .icon-asterism">
+        <span class="icon icon-8 icon-asterism" aria-hidden="true"></span>
+        <code>icon-asterism</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-astroid" data-type="outline" role="button" tabindex="0" title="Copy .icon-astroid">
+        <span class="icon icon-8 icon-astroid" aria-hidden="true"></span>
+        <code>icon-astroid</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-at-sign" data-type="outline" role="button" tabindex="0" title="Copy .icon-at-sign">
+        <span class="icon icon-8 icon-at-sign" aria-hidden="true"></span>
+        <code>icon-at-sign</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-atom" data-type="outline" role="button" tabindex="0" title="Copy .icon-atom">
+        <span class="icon icon-8 icon-atom" aria-hidden="true"></span>
+        <code>icon-atom</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-audio-lines" data-type="outline" role="button" tabindex="0" title="Copy .icon-audio-lines">
+        <span class="icon icon-8 icon-audio-lines" aria-hidden="true"></span>
+        <code>icon-audio-lines</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-audio-lines-off" data-type="outline" role="button" tabindex="0" title="Copy .icon-audio-lines-off">
+        <span class="icon icon-8 icon-audio-lines-off" aria-hidden="true"></span>
+        <code>icon-audio-lines-off</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-audio-lines-x" data-type="outline" role="button" tabindex="0" title="Copy .icon-audio-lines-x">
+        <span class="icon icon-8 icon-audio-lines-x" aria-hidden="true"></span>
+        <code>icon-audio-lines-x</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-audio-waveform" data-type="outline" role="button" tabindex="0" title="Copy .icon-audio-waveform">
+        <span class="icon icon-8 icon-audio-waveform" aria-hidden="true"></span>
+        <code>icon-audio-waveform</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-avocado" data-type="outline" role="button" tabindex="0" title="Copy .icon-avocado">
+        <span class="icon icon-8 icon-avocado" aria-hidden="true"></span>
+        <code>icon-avocado</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-award" data-type="outline" role="button" tabindex="0" title="Copy .icon-award">
+        <span class="icon icon-8 icon-award" aria-hidden="true"></span>
+        <code>icon-award</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-axe" data-type="outline" role="button" tabindex="0" title="Copy .icon-axe">
+        <span class="icon icon-8 icon-axe" aria-hidden="true"></span>
+        <code>icon-axe</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-axis-3d" data-type="outline" role="button" tabindex="0" title="Copy .icon-axis-3d">
+        <span class="icon icon-8 icon-axis-3d" aria-hidden="true"></span>
+        <code>icon-axis-3d</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-azerbaijani-manat" data-type="outline" role="button" tabindex="0" title="Copy .icon-azerbaijani-manat">
+        <span class="icon icon-8 icon-azerbaijani-manat" aria-hidden="true"></span>
+        <code>icon-azerbaijani-manat</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-baby" data-type="outline" role="button" tabindex="0" title="Copy .icon-baby">
+        <span class="icon icon-8 icon-baby" aria-hidden="true"></span>
+        <code>icon-baby</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-backpack" data-type="outline" role="button" tabindex="0" title="Copy .icon-backpack">
+        <span class="icon icon-8 icon-backpack" aria-hidden="true"></span>
+        <code>icon-backpack</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bacon" data-type="outline" role="button" tabindex="0" title="Copy .icon-bacon">
+        <span class="icon icon-8 icon-bacon" aria-hidden="true"></span>
+        <code>icon-bacon</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-badge" data-type="outline" role="button" tabindex="0" title="Copy .icon-badge">
+        <span class="icon icon-8 icon-badge" aria-hidden="true"></span>
+        <code>icon-badge</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-badge-cent" data-type="outline" role="button" tabindex="0" title="Copy .icon-badge-cent">
+        <span class="icon icon-8 icon-badge-cent" aria-hidden="true"></span>
+        <code>icon-badge-cent</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-badge-check" data-type="outline" role="button" tabindex="0" title="Copy .icon-badge-check">
+        <span class="icon icon-8 icon-badge-check" aria-hidden="true"></span>
+        <code>icon-badge-check</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-badge-dollar-sign" data-type="outline" role="button" tabindex="0" title="Copy .icon-badge-dollar-sign">
+        <span class="icon icon-8 icon-badge-dollar-sign" aria-hidden="true"></span>
+        <code>icon-badge-dollar-sign</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-badge-euro" data-type="outline" role="button" tabindex="0" title="Copy .icon-badge-euro">
+        <span class="icon icon-8 icon-badge-euro" aria-hidden="true"></span>
+        <code>icon-badge-euro</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-badge-exclamation" data-type="outline" role="button" tabindex="0" title="Copy .icon-badge-exclamation">
+        <span class="icon icon-8 icon-badge-exclamation" aria-hidden="true"></span>
+        <code>icon-badge-exclamation</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-badge-indian-rupee" data-type="outline" role="button" tabindex="0" title="Copy .icon-badge-indian-rupee">
+        <span class="icon icon-8 icon-badge-indian-rupee" aria-hidden="true"></span>
+        <code>icon-badge-indian-rupee</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-badge-info" data-type="outline" role="button" tabindex="0" title="Copy .icon-badge-info">
+        <span class="icon icon-8 icon-badge-info" aria-hidden="true"></span>
+        <code>icon-badge-info</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-badge-japanese-yen" data-type="outline" role="button" tabindex="0" title="Copy .icon-badge-japanese-yen">
+        <span class="icon icon-8 icon-badge-japanese-yen" aria-hidden="true"></span>
+        <code>icon-badge-japanese-yen</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-badge-minus" data-type="outline" role="button" tabindex="0" title="Copy .icon-badge-minus">
+        <span class="icon icon-8 icon-badge-minus" aria-hidden="true"></span>
+        <code>icon-badge-minus</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-badge-percent" data-type="outline" role="button" tabindex="0" title="Copy .icon-badge-percent">
+        <span class="icon icon-8 icon-badge-percent" aria-hidden="true"></span>
+        <code>icon-badge-percent</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-badge-plus" data-type="outline" role="button" tabindex="0" title="Copy .icon-badge-plus">
+        <span class="icon icon-8 icon-badge-plus" aria-hidden="true"></span>
+        <code>icon-badge-plus</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-badge-pound-sterling" data-type="outline" role="button" tabindex="0" title="Copy .icon-badge-pound-sterling">
+        <span class="icon icon-8 icon-badge-pound-sterling" aria-hidden="true"></span>
+        <code>icon-badge-pound-sterling</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-badge-question" data-type="outline" role="button" tabindex="0" title="Copy .icon-badge-question">
+        <span class="icon icon-8 icon-badge-question" aria-hidden="true"></span>
+        <code>icon-badge-question</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-badge-russian-ruble" data-type="outline" role="button" tabindex="0" title="Copy .icon-badge-russian-ruble">
+        <span class="icon icon-8 icon-badge-russian-ruble" aria-hidden="true"></span>
+        <code>icon-badge-russian-ruble</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-badge-swiss-franc" data-type="outline" role="button" tabindex="0" title="Copy .icon-badge-swiss-franc">
+        <span class="icon icon-8 icon-badge-swiss-franc" aria-hidden="true"></span>
+        <code>icon-badge-swiss-franc</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-badge-turkish-lira" data-type="outline" role="button" tabindex="0" title="Copy .icon-badge-turkish-lira">
+        <span class="icon icon-8 icon-badge-turkish-lira" aria-hidden="true"></span>
+        <code>icon-badge-turkish-lira</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-badge-x" data-type="outline" role="button" tabindex="0" title="Copy .icon-badge-x">
+        <span class="icon icon-8 icon-badge-x" aria-hidden="true"></span>
+        <code>icon-badge-x</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-baggage-claim" data-type="outline" role="button" tabindex="0" title="Copy .icon-baggage-claim">
+        <span class="icon icon-8 icon-baggage-claim" aria-hidden="true"></span>
+        <code>icon-baggage-claim</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-ball-wave" data-type="outline" role="button" tabindex="0" title="Copy .icon-ball-wave">
+        <span class="icon icon-8 icon-ball-wave" aria-hidden="true"></span>
+        <code>icon-ball-wave</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-balloon" data-type="outline" role="button" tabindex="0" title="Copy .icon-balloon">
+        <span class="icon icon-8 icon-balloon" aria-hidden="true"></span>
+        <code>icon-balloon</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-ban" data-type="outline" role="button" tabindex="0" title="Copy .icon-ban">
+        <span class="icon icon-8 icon-ban" aria-hidden="true"></span>
+        <code>icon-ban</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-banana" data-type="outline" role="button" tabindex="0" title="Copy .icon-banana">
+        <span class="icon icon-8 icon-banana" aria-hidden="true"></span>
+        <code>icon-banana</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bandage" data-type="outline" role="button" tabindex="0" title="Copy .icon-bandage">
+        <span class="icon icon-8 icon-bandage" aria-hidden="true"></span>
+        <code>icon-bandage</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bangladeshi-taka" data-type="outline" role="button" tabindex="0" title="Copy .icon-bangladeshi-taka">
+        <span class="icon icon-8 icon-bangladeshi-taka" aria-hidden="true"></span>
+        <code>icon-bangladeshi-taka</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-banknote" data-type="outline" role="button" tabindex="0" title="Copy .icon-banknote">
+        <span class="icon icon-8 icon-banknote" aria-hidden="true"></span>
+        <code>icon-banknote</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-banknote-arrow-down" data-type="outline" role="button" tabindex="0" title="Copy .icon-banknote-arrow-down">
+        <span class="icon icon-8 icon-banknote-arrow-down" aria-hidden="true"></span>
+        <code>icon-banknote-arrow-down</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-banknote-arrow-up" data-type="outline" role="button" tabindex="0" title="Copy .icon-banknote-arrow-up">
+        <span class="icon icon-8 icon-banknote-arrow-up" aria-hidden="true"></span>
+        <code>icon-banknote-arrow-up</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-banknote-check" data-type="outline" role="button" tabindex="0" title="Copy .icon-banknote-check">
+        <span class="icon icon-8 icon-banknote-check" aria-hidden="true"></span>
+        <code>icon-banknote-check</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-banknote-x" data-type="outline" role="button" tabindex="0" title="Copy .icon-banknote-x">
+        <span class="icon icon-8 icon-banknote-x" aria-hidden="true"></span>
+        <code>icon-banknote-x</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-barcode" data-type="outline" role="button" tabindex="0" title="Copy .icon-barcode">
+        <span class="icon icon-8 icon-barcode" aria-hidden="true"></span>
+        <code>icon-barcode</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-barrel" data-type="outline" role="button" tabindex="0" title="Copy .icon-barrel">
+        <span class="icon icon-8 icon-barrel" aria-hidden="true"></span>
+        <code>icon-barrel</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-baseline" data-type="outline" role="button" tabindex="0" title="Copy .icon-baseline">
+        <span class="icon icon-8 icon-baseline" aria-hidden="true"></span>
+        <code>icon-baseline</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bath" data-type="outline" role="button" tabindex="0" title="Copy .icon-bath">
+        <span class="icon icon-8 icon-bath" aria-hidden="true"></span>
+        <code>icon-bath</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-battery" data-type="outline" role="button" tabindex="0" title="Copy .icon-battery">
+        <span class="icon icon-8 icon-battery" aria-hidden="true"></span>
+        <code>icon-battery</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-battery-charging" data-type="outline" role="button" tabindex="0" title="Copy .icon-battery-charging">
+        <span class="icon icon-8 icon-battery-charging" aria-hidden="true"></span>
+        <code>icon-battery-charging</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-battery-exclamation" data-type="outline" role="button" tabindex="0" title="Copy .icon-battery-exclamation">
+        <span class="icon icon-8 icon-battery-exclamation" aria-hidden="true"></span>
+        <code>icon-battery-exclamation</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-battery-full" data-type="outline" role="button" tabindex="0" title="Copy .icon-battery-full">
+        <span class="icon icon-8 icon-battery-full" aria-hidden="true"></span>
+        <code>icon-battery-full</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-battery-low" data-type="outline" role="button" tabindex="0" title="Copy .icon-battery-low">
+        <span class="icon icon-8 icon-battery-low" aria-hidden="true"></span>
+        <code>icon-battery-low</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-battery-medium" data-type="outline" role="button" tabindex="0" title="Copy .icon-battery-medium">
+        <span class="icon icon-8 icon-battery-medium" aria-hidden="true"></span>
+        <code>icon-battery-medium</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-battery-plus" data-type="outline" role="button" tabindex="0" title="Copy .icon-battery-plus">
+        <span class="icon icon-8 icon-battery-plus" aria-hidden="true"></span>
+        <code>icon-battery-plus</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-beaker" data-type="outline" role="button" tabindex="0" title="Copy .icon-beaker">
+        <span class="icon icon-8 icon-beaker" aria-hidden="true"></span>
+        <code>icon-beaker</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bean" data-type="outline" role="button" tabindex="0" title="Copy .icon-bean">
+        <span class="icon icon-8 icon-bean" aria-hidden="true"></span>
+        <code>icon-bean</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bean-off" data-type="outline" role="button" tabindex="0" title="Copy .icon-bean-off">
+        <span class="icon icon-8 icon-bean-off" aria-hidden="true"></span>
+        <code>icon-bean-off</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bed" data-type="outline" role="button" tabindex="0" title="Copy .icon-bed">
+        <span class="icon icon-8 icon-bed" aria-hidden="true"></span>
+        <code>icon-bed</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bed-double" data-type="outline" role="button" tabindex="0" title="Copy .icon-bed-double">
+        <span class="icon icon-8 icon-bed-double" aria-hidden="true"></span>
+        <code>icon-bed-double</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bed-single" data-type="outline" role="button" tabindex="0" title="Copy .icon-bed-single">
+        <span class="icon icon-8 icon-bed-single" aria-hidden="true"></span>
+        <code>icon-bed-single</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-beef" data-type="outline" role="button" tabindex="0" title="Copy .icon-beef">
+        <span class="icon icon-8 icon-beef" aria-hidden="true"></span>
+        <code>icon-beef</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-beef-off" data-type="outline" role="button" tabindex="0" title="Copy .icon-beef-off">
+        <span class="icon icon-8 icon-beef-off" aria-hidden="true"></span>
+        <code>icon-beef-off</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-beer" data-type="outline" role="button" tabindex="0" title="Copy .icon-beer">
+        <span class="icon icon-8 icon-beer" aria-hidden="true"></span>
+        <code>icon-beer</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-beer-off" data-type="outline" role="button" tabindex="0" title="Copy .icon-beer-off">
+        <span class="icon icon-8 icon-beer-off" aria-hidden="true"></span>
+        <code>icon-beer-off</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-belarusian-ruble" data-type="outline" role="button" tabindex="0" title="Copy .icon-belarusian-ruble">
+        <span class="icon icon-8 icon-belarusian-ruble" aria-hidden="true"></span>
+        <code>icon-belarusian-ruble</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bell" data-type="outline" role="button" tabindex="0" title="Copy .icon-bell">
+        <span class="icon icon-8 icon-bell" aria-hidden="true"></span>
+        <code>icon-bell</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bell-check" data-type="outline" role="button" tabindex="0" title="Copy .icon-bell-check">
+        <span class="icon icon-8 icon-bell-check" aria-hidden="true"></span>
+        <code>icon-bell-check</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bell-dot" data-type="outline" role="button" tabindex="0" title="Copy .icon-bell-dot">
+        <span class="icon icon-8 icon-bell-dot" aria-hidden="true"></span>
+        <code>icon-bell-dot</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bell-electric" data-type="outline" role="button" tabindex="0" title="Copy .icon-bell-electric">
+        <span class="icon icon-8 icon-bell-electric" aria-hidden="true"></span>
+        <code>icon-bell-electric</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bell-minus" data-type="outline" role="button" tabindex="0" title="Copy .icon-bell-minus">
+        <span class="icon icon-8 icon-bell-minus" aria-hidden="true"></span>
+        <code>icon-bell-minus</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bell-off" data-type="outline" role="button" tabindex="0" title="Copy .icon-bell-off">
+        <span class="icon icon-8 icon-bell-off" aria-hidden="true"></span>
+        <code>icon-bell-off</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bell-plus" data-type="outline" role="button" tabindex="0" title="Copy .icon-bell-plus">
+        <span class="icon icon-8 icon-bell-plus" aria-hidden="true"></span>
+        <code>icon-bell-plus</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bell-ring" data-type="outline" role="button" tabindex="0" title="Copy .icon-bell-ring">
+        <span class="icon icon-8 icon-bell-ring" aria-hidden="true"></span>
+        <code>icon-bell-ring</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-between-horizontal-end" data-type="outline" role="button" tabindex="0" title="Copy .icon-between-horizontal-end">
+        <span class="icon icon-8 icon-between-horizontal-end" aria-hidden="true"></span>
+        <code>icon-between-horizontal-end</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-between-horizontal-start" data-type="outline" role="button" tabindex="0" title="Copy .icon-between-horizontal-start">
+        <span class="icon icon-8 icon-between-horizontal-start" aria-hidden="true"></span>
+        <code>icon-between-horizontal-start</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-between-vertical-end" data-type="outline" role="button" tabindex="0" title="Copy .icon-between-vertical-end">
+        <span class="icon icon-8 icon-between-vertical-end" aria-hidden="true"></span>
+        <code>icon-between-vertical-end</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-between-vertical-start" data-type="outline" role="button" tabindex="0" title="Copy .icon-between-vertical-start">
+        <span class="icon icon-8 icon-between-vertical-start" aria-hidden="true"></span>
+        <code>icon-between-vertical-start</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-biceps-flexed" data-type="outline" role="button" tabindex="0" title="Copy .icon-biceps-flexed">
+        <span class="icon icon-8 icon-biceps-flexed" aria-hidden="true"></span>
+        <code>icon-biceps-flexed</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bike" data-type="outline" role="button" tabindex="0" title="Copy .icon-bike">
+        <span class="icon icon-8 icon-bike" aria-hidden="true"></span>
+        <code>icon-bike</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-binary" data-type="outline" role="button" tabindex="0" title="Copy .icon-binary">
+        <span class="icon icon-8 icon-binary" aria-hidden="true"></span>
+        <code>icon-binary</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-binoculars" data-type="outline" role="button" tabindex="0" title="Copy .icon-binoculars">
+        <span class="icon icon-8 icon-binoculars" aria-hidden="true"></span>
+        <code>icon-binoculars</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-biohazard" data-type="outline" role="button" tabindex="0" title="Copy .icon-biohazard">
+        <span class="icon icon-8 icon-biohazard" aria-hidden="true"></span>
+        <code>icon-biohazard</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bird" data-type="outline" role="button" tabindex="0" title="Copy .icon-bird">
+        <span class="icon icon-8 icon-bird" aria-hidden="true"></span>
+        <code>icon-bird</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-birdhouse" data-type="outline" role="button" tabindex="0" title="Copy .icon-birdhouse">
+        <span class="icon icon-8 icon-birdhouse" aria-hidden="true"></span>
+        <code>icon-birdhouse</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bitcoin" data-type="outline" role="button" tabindex="0" title="Copy .icon-bitcoin">
+        <span class="icon icon-8 icon-bitcoin" aria-hidden="true"></span>
+        <code>icon-bitcoin</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-blend" data-type="outline" role="button" tabindex="0" title="Copy .icon-blend">
+        <span class="icon icon-8 icon-blend" aria-hidden="true"></span>
+        <code>icon-blend</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-blender" data-type="outline" role="button" tabindex="0" title="Copy .icon-blender">
+        <span class="icon icon-8 icon-blender" aria-hidden="true"></span>
+        <code>icon-blender</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-blinds" data-type="outline" role="button" tabindex="0" title="Copy .icon-blinds">
+        <span class="icon icon-8 icon-blinds" aria-hidden="true"></span>
+        <code>icon-blinds</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-blob" data-type="outline" role="button" tabindex="0" title="Copy .icon-blob">
+        <span class="icon icon-8 icon-blob" aria-hidden="true"></span>
+        <code>icon-blob</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-blob-solid" data-type="solid" role="button" tabindex="0" title="Copy .icon-blob-solid">
+        <span class="icon icon-8 icon-blob-solid" aria-hidden="true"></span>
+        <code>icon-blob-solid</code>
+        <span class="icon-gallery-badge">solid</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-blob-dashed" data-type="outline" role="button" tabindex="0" title="Copy .icon-blob-dashed">
+        <span class="icon icon-8 icon-blob-dashed" aria-hidden="true"></span>
+        <code>icon-blob-dashed</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-blocks" data-type="outline" role="button" tabindex="0" title="Copy .icon-blocks">
+        <span class="icon icon-8 icon-blocks" aria-hidden="true"></span>
+        <code>icon-blocks</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bluetooth" data-type="outline" role="button" tabindex="0" title="Copy .icon-bluetooth">
+        <span class="icon icon-8 icon-bluetooth" aria-hidden="true"></span>
+        <code>icon-bluetooth</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bluetooth-connected" data-type="outline" role="button" tabindex="0" title="Copy .icon-bluetooth-connected">
+        <span class="icon icon-8 icon-bluetooth-connected" aria-hidden="true"></span>
+        <code>icon-bluetooth-connected</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bluetooth-off" data-type="outline" role="button" tabindex="0" title="Copy .icon-bluetooth-off">
+        <span class="icon icon-8 icon-bluetooth-off" aria-hidden="true"></span>
+        <code>icon-bluetooth-off</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bluetooth-searching" data-type="outline" role="button" tabindex="0" title="Copy .icon-bluetooth-searching">
+        <span class="icon icon-8 icon-bluetooth-searching" aria-hidden="true"></span>
+        <code>icon-bluetooth-searching</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bolt" data-type="outline" role="button" tabindex="0" title="Copy .icon-bolt">
+        <span class="icon icon-8 icon-bolt" aria-hidden="true"></span>
+        <code>icon-bolt</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bomb" data-type="outline" role="button" tabindex="0" title="Copy .icon-bomb">
+        <span class="icon icon-8 icon-bomb" aria-hidden="true"></span>
+        <code>icon-bomb</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bone" data-type="outline" role="button" tabindex="0" title="Copy .icon-bone">
+        <span class="icon icon-8 icon-bone" aria-hidden="true"></span>
+        <code>icon-bone</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bone-fracture" data-type="outline" role="button" tabindex="0" title="Copy .icon-bone-fracture">
+        <span class="icon icon-8 icon-bone-fracture" aria-hidden="true"></span>
+        <code>icon-bone-fracture</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book" data-type="outline" role="button" tabindex="0" title="Copy .icon-book">
+        <span class="icon icon-8 icon-book" aria-hidden="true"></span>
+        <code>icon-book</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book-a" data-type="outline" role="button" tabindex="0" title="Copy .icon-book-a">
+        <span class="icon icon-8 icon-book-a" aria-hidden="true"></span>
+        <code>icon-book-a</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book-audio" data-type="outline" role="button" tabindex="0" title="Copy .icon-book-audio">
+        <span class="icon icon-8 icon-book-audio" aria-hidden="true"></span>
+        <code>icon-book-audio</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book-bookmark" data-type="outline" role="button" tabindex="0" title="Copy .icon-book-bookmark">
+        <span class="icon icon-8 icon-book-bookmark" aria-hidden="true"></span>
+        <code>icon-book-bookmark</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book-check" data-type="outline" role="button" tabindex="0" title="Copy .icon-book-check">
+        <span class="icon icon-8 icon-book-check" aria-hidden="true"></span>
+        <code>icon-book-check</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book-copy" data-type="outline" role="button" tabindex="0" title="Copy .icon-book-copy">
+        <span class="icon icon-8 icon-book-copy" aria-hidden="true"></span>
+        <code>icon-book-copy</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book-dashed" data-type="outline" role="button" tabindex="0" title="Copy .icon-book-dashed">
+        <span class="icon icon-8 icon-book-dashed" aria-hidden="true"></span>
+        <code>icon-book-dashed</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book-down" data-type="outline" role="button" tabindex="0" title="Copy .icon-book-down">
+        <span class="icon icon-8 icon-book-down" aria-hidden="true"></span>
+        <code>icon-book-down</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book-exclamation" data-type="outline" role="button" tabindex="0" title="Copy .icon-book-exclamation">
+        <span class="icon icon-8 icon-book-exclamation" aria-hidden="true"></span>
+        <code>icon-book-exclamation</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book-headphones" data-type="outline" role="button" tabindex="0" title="Copy .icon-book-headphones">
+        <span class="icon icon-8 icon-book-headphones" aria-hidden="true"></span>
+        <code>icon-book-headphones</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book-heart" data-type="outline" role="button" tabindex="0" title="Copy .icon-book-heart">
+        <span class="icon icon-8 icon-book-heart" aria-hidden="true"></span>
+        <code>icon-book-heart</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book-image" data-type="outline" role="button" tabindex="0" title="Copy .icon-book-image">
+        <span class="icon icon-8 icon-book-image" aria-hidden="true"></span>
+        <code>icon-book-image</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book-key" data-type="outline" role="button" tabindex="0" title="Copy .icon-book-key">
+        <span class="icon icon-8 icon-book-key" aria-hidden="true"></span>
+        <code>icon-book-key</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book-lock" data-type="outline" role="button" tabindex="0" title="Copy .icon-book-lock">
+        <span class="icon icon-8 icon-book-lock" aria-hidden="true"></span>
+        <code>icon-book-lock</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book-minus" data-type="outline" role="button" tabindex="0" title="Copy .icon-book-minus">
+        <span class="icon icon-8 icon-book-minus" aria-hidden="true"></span>
+        <code>icon-book-minus</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book-open" data-type="outline" role="button" tabindex="0" title="Copy .icon-book-open">
+        <span class="icon icon-8 icon-book-open" aria-hidden="true"></span>
+        <code>icon-book-open</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book-open-check" data-type="outline" role="button" tabindex="0" title="Copy .icon-book-open-check">
+        <span class="icon icon-8 icon-book-open-check" aria-hidden="true"></span>
+        <code>icon-book-open-check</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book-open-text" data-type="outline" role="button" tabindex="0" title="Copy .icon-book-open-text">
+        <span class="icon icon-8 icon-book-open-text" aria-hidden="true"></span>
+        <code>icon-book-open-text</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book-plus" data-type="outline" role="button" tabindex="0" title="Copy .icon-book-plus">
+        <span class="icon icon-8 icon-book-plus" aria-hidden="true"></span>
+        <code>icon-book-plus</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book-search" data-type="outline" role="button" tabindex="0" title="Copy .icon-book-search">
+        <span class="icon icon-8 icon-book-search" aria-hidden="true"></span>
+        <code>icon-book-search</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book-text" data-type="outline" role="button" tabindex="0" title="Copy .icon-book-text">
+        <span class="icon icon-8 icon-book-text" aria-hidden="true"></span>
+        <code>icon-book-text</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book-type" data-type="outline" role="button" tabindex="0" title="Copy .icon-book-type">
+        <span class="icon icon-8 icon-book-type" aria-hidden="true"></span>
+        <code>icon-book-type</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book-up" data-type="outline" role="button" tabindex="0" title="Copy .icon-book-up">
+        <span class="icon icon-8 icon-book-up" aria-hidden="true"></span>
+        <code>icon-book-up</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book-up-2" data-type="outline" role="button" tabindex="0" title="Copy .icon-book-up-2">
+        <span class="icon icon-8 icon-book-up-2" aria-hidden="true"></span>
+        <code>icon-book-up-2</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book-user" data-type="outline" role="button" tabindex="0" title="Copy .icon-book-user">
+        <span class="icon icon-8 icon-book-user" aria-hidden="true"></span>
+        <code>icon-book-user</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-book-x" data-type="outline" role="button" tabindex="0" title="Copy .icon-book-x">
+        <span class="icon icon-8 icon-book-x" aria-hidden="true"></span>
+        <code>icon-book-x</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bookmark" data-type="outline" role="button" tabindex="0" title="Copy .icon-bookmark">
+        <span class="icon icon-8 icon-bookmark" aria-hidden="true"></span>
+        <code>icon-bookmark</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bookmark-check" data-type="outline" role="button" tabindex="0" title="Copy .icon-bookmark-check">
+        <span class="icon icon-8 icon-bookmark-check" aria-hidden="true"></span>
+        <code>icon-bookmark-check</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bookmark-minus" data-type="outline" role="button" tabindex="0" title="Copy .icon-bookmark-minus">
+        <span class="icon icon-8 icon-bookmark-minus" aria-hidden="true"></span>
+        <code>icon-bookmark-minus</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bookmark-off" data-type="outline" role="button" tabindex="0" title="Copy .icon-bookmark-off">
+        <span class="icon icon-8 icon-bookmark-off" aria-hidden="true"></span>
+        <code>icon-bookmark-off</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bookmark-plus" data-type="outline" role="button" tabindex="0" title="Copy .icon-bookmark-plus">
+        <span class="icon icon-8 icon-bookmark-plus" aria-hidden="true"></span>
+        <code>icon-bookmark-plus</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bookmark-x" data-type="outline" role="button" tabindex="0" title="Copy .icon-bookmark-x">
+        <span class="icon icon-8 icon-bookmark-x" aria-hidden="true"></span>
+        <code>icon-bookmark-x</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-boom-box" data-type="outline" role="button" tabindex="0" title="Copy .icon-boom-box">
+        <span class="icon icon-8 icon-boom-box" aria-hidden="true"></span>
+        <code>icon-boom-box</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bot" data-type="outline" role="button" tabindex="0" title="Copy .icon-bot">
+        <span class="icon icon-8 icon-bot" aria-hidden="true"></span>
+        <code>icon-bot</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bot-check" data-type="outline" role="button" tabindex="0" title="Copy .icon-bot-check">
+        <span class="icon icon-8 icon-bot-check" aria-hidden="true"></span>
+        <code>icon-bot-check</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bot-message-square" data-type="outline" role="button" tabindex="0" title="Copy .icon-bot-message-square">
+        <span class="icon icon-8 icon-bot-message-square" aria-hidden="true"></span>
+        <code>icon-bot-message-square</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bot-minus" data-type="outline" role="button" tabindex="0" title="Copy .icon-bot-minus">
+        <span class="icon icon-8 icon-bot-minus" aria-hidden="true"></span>
+        <code>icon-bot-minus</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bot-off" data-type="outline" role="button" tabindex="0" title="Copy .icon-bot-off">
+        <span class="icon icon-8 icon-bot-off" aria-hidden="true"></span>
+        <code>icon-bot-off</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bot-plus" data-type="outline" role="button" tabindex="0" title="Copy .icon-bot-plus">
+        <span class="icon icon-8 icon-bot-plus" aria-hidden="true"></span>
+        <code>icon-bot-plus</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bot-x" data-type="outline" role="button" tabindex="0" title="Copy .icon-bot-x">
+        <span class="icon icon-8 icon-bot-x" aria-hidden="true"></span>
+        <code>icon-bot-x</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bottle-wine" data-type="outline" role="button" tabindex="0" title="Copy .icon-bottle-wine">
+        <span class="icon icon-8 icon-bottle-wine" aria-hidden="true"></span>
+        <code>icon-bottle-wine</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bow-arrow" data-type="outline" role="button" tabindex="0" title="Copy .icon-bow-arrow">
+        <span class="icon icon-8 icon-bow-arrow" aria-hidden="true"></span>
+        <code>icon-bow-arrow</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-box" data-type="outline" role="button" tabindex="0" title="Copy .icon-box">
+        <span class="icon icon-8 icon-box" aria-hidden="true"></span>
+        <code>icon-box</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-box-dashed" data-type="outline" role="button" tabindex="0" title="Copy .icon-box-dashed">
+        <span class="icon icon-8 icon-box-dashed" aria-hidden="true"></span>
+        <code>icon-box-dashed</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-boxes" data-type="outline" role="button" tabindex="0" title="Copy .icon-boxes">
+        <span class="icon icon-8 icon-boxes" aria-hidden="true"></span>
+        <code>icon-boxes</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-boxes-linked" data-type="outline" role="button" tabindex="0" title="Copy .icon-boxes-linked">
+        <span class="icon icon-8 icon-boxes-linked" aria-hidden="true"></span>
+        <code>icon-boxes-linked</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brace" data-type="outline" role="button" tabindex="0" title="Copy .icon-brace">
+        <span class="icon icon-8 icon-brace" aria-hidden="true"></span>
+        <code>icon-brace</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-braces" data-type="outline" role="button" tabindex="0" title="Copy .icon-braces">
+        <span class="icon icon-8 icon-braces" aria-hidden="true"></span>
+        <code>icon-braces</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-bracket" data-type="outline" role="button" tabindex="0" title="Copy .icon-bracket">
+        <span class="icon icon-8 icon-bracket" aria-hidden="true"></span>
+        <code>icon-bracket</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brackets" data-type="outline" role="button" tabindex="0" title="Copy .icon-brackets">
+        <span class="icon icon-8 icon-brackets" aria-hidden="true"></span>
+        <code>icon-brackets</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brain" data-type="outline" role="button" tabindex="0" title="Copy .icon-brain">
+        <span class="icon icon-8 icon-brain" aria-hidden="true"></span>
+        <code>icon-brain</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brain-circuit" data-type="outline" role="button" tabindex="0" title="Copy .icon-brain-circuit">
+        <span class="icon icon-8 icon-brain-circuit" aria-hidden="true"></span>
+        <code>icon-brain-circuit</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brain-cog" data-type="outline" role="button" tabindex="0" title="Copy .icon-brain-cog">
+        <span class="icon icon-8 icon-brain-cog" aria-hidden="true"></span>
+        <code>icon-brain-cog</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brain-off" data-type="outline" role="button" tabindex="0" title="Copy .icon-brain-off">
+        <span class="icon icon-8 icon-brain-off" aria-hidden="true"></span>
+        <code>icon-brain-off</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brand-4chan" data-type="outline" role="button" tabindex="0" title="Copy .icon-brand-4chan">
+        <span class="icon icon-8 icon-brand-4chan" aria-hidden="true"></span>
+        <code>icon-brand-4chan</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brand-abstract" data-type="outline" role="button" tabindex="0" title="Copy .icon-brand-abstract">
+        <span class="icon icon-8 icon-brand-abstract" aria-hidden="true"></span>
+        <code>icon-brand-abstract</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brand-adobe" data-type="outline" role="button" tabindex="0" title="Copy .icon-brand-adobe">
+        <span class="icon icon-8 icon-brand-adobe" aria-hidden="true"></span>
+        <code>icon-brand-adobe</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brand-adobe-after-effects" data-type="outline" role="button" tabindex="0" title="Copy .icon-brand-adobe-after-effects">
+        <span class="icon icon-8 icon-brand-adobe-after-effects" aria-hidden="true"></span>
+        <code>icon-brand-adobe-after-effects</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brand-adobe-illustrator" data-type="outline" role="button" tabindex="0" title="Copy .icon-brand-adobe-illustrator">
+        <span class="icon icon-8 icon-brand-adobe-illustrator" aria-hidden="true"></span>
+        <code>icon-brand-adobe-illustrator</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brand-adobe-indesign" data-type="outline" role="button" tabindex="0" title="Copy .icon-brand-adobe-indesign">
+        <span class="icon icon-8 icon-brand-adobe-indesign" aria-hidden="true"></span>
+        <code>icon-brand-adobe-indesign</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brand-adobe-photoshop" data-type="outline" role="button" tabindex="0" title="Copy .icon-brand-adobe-photoshop">
+        <span class="icon icon-8 icon-brand-adobe-photoshop" aria-hidden="true"></span>
+        <code>icon-brand-adobe-photoshop</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brand-adobe-premiere" data-type="outline" role="button" tabindex="0" title="Copy .icon-brand-adobe-premiere">
+        <span class="icon icon-8 icon-brand-adobe-premiere" aria-hidden="true"></span>
+        <code>icon-brand-adobe-premiere</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brand-adobe-xd" data-type="outline" role="button" tabindex="0" title="Copy .icon-brand-adobe-xd">
+        <span class="icon icon-8 icon-brand-adobe-xd" aria-hidden="true"></span>
+        <code>icon-brand-adobe-xd</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brand-adonis-js" data-type="outline" role="button" tabindex="0" title="Copy .icon-brand-adonis-js">
+        <span class="icon icon-8 icon-brand-adonis-js" aria-hidden="true"></span>
+        <code>icon-brand-adonis-js</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brand-airbnb" data-type="outline" role="button" tabindex="0" title="Copy .icon-brand-airbnb">
+        <span class="icon icon-8 icon-brand-airbnb" aria-hidden="true"></span>
+        <code>icon-brand-airbnb</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brand-airtable" data-type="outline" role="button" tabindex="0" title="Copy .icon-brand-airtable">
+        <span class="icon icon-8 icon-brand-airtable" aria-hidden="true"></span>
+        <code>icon-brand-airtable</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brand-algolia" data-type="outline" role="button" tabindex="0" title="Copy .icon-brand-algolia">
+        <span class="icon icon-8 icon-brand-algolia" aria-hidden="true"></span>
+        <code>icon-brand-algolia</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brand-alipay" data-type="outline" role="button" tabindex="0" title="Copy .icon-brand-alipay">
+        <span class="icon icon-8 icon-brand-alipay" aria-hidden="true"></span>
+        <code>icon-brand-alipay</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brand-alpine-js" data-type="outline" role="button" tabindex="0" title="Copy .icon-brand-alpine-js">
+        <span class="icon icon-8 icon-brand-alpine-js" aria-hidden="true"></span>
+        <code>icon-brand-alpine-js</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brand-amazon" data-type="outline" role="button" tabindex="0" title="Copy .icon-brand-amazon">
+        <span class="icon icon-8 icon-brand-amazon" aria-hidden="true"></span>
+        <code>icon-brand-amazon</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brand-amd" data-type="outline" role="button" tabindex="0" title="Copy .icon-brand-amd">
+        <span class="icon icon-8 icon-brand-amd" aria-hidden="true"></span>
+        <code>icon-brand-amd</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brand-amie" data-type="outline" role="button" tabindex="0" title="Copy .icon-brand-amie">
+        <span class="icon icon-8 icon-brand-amie" aria-hidden="true"></span>
+        <code>icon-brand-amie</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brand-amigo" data-type="outline" role="button" tabindex="0" title="Copy .icon-brand-amigo">
+        <span class="icon icon-8 icon-brand-amigo" aria-hidden="true"></span>
+        <code>icon-brand-amigo</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brand-among-us" data-type="outline" role="button" tabindex="0" title="Copy .icon-brand-among-us">
+        <span class="icon icon-8 icon-brand-among-us" aria-hidden="true"></span>
+        <code>icon-brand-among-us</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brand-android" data-type="outline" role="button" tabindex="0" title="Copy .icon-brand-android">
+        <span class="icon icon-8 icon-brand-android" aria-hidden="true"></span>
+        <code>icon-brand-android</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brand-angular" data-type="outline" role="button" tabindex="0" title="Copy .icon-brand-angular">
+        <span class="icon icon-8 icon-brand-angular" aria-hidden="true"></span>
+        <code>icon-brand-angular</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+      <div class="icon-gallery-item" data-name="icon-brand-angular-filled" data-type="outline" role="button" tabindex="0" title="Copy .icon-brand-angular-filled">
+        <span class="icon icon-8 icon-brand-angular-filled" aria-hidden="true"></span>
+        <code>icon-brand-angular-filled</code>
+        <span class="icon-gallery-badge">outline</span>
+      </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    'use strict';
+
+    var gallery = document.getElementById('icon-gallery');
+    if (!gallery) return;
+
+    gallery.addEventListener('click', function (event) {
+      var item = event.target.closest('.icon-gallery-item');
+      if (!item || !navigator.clipboard) return;
+
+      var name = item.getAttribute('data-name');
+      navigator.clipboard.writeText(name).then(function () {
+        var badge = item.querySelector('.icon-gallery-badge');
+        if (!badge) return;
+        var original = badge.textContent;
+        badge.textContent = 'copied';
+        setTimeout(function () { badge.textContent = original; }, 1200);
+      });
+    });
+
+    // Keep div items keyboard-operable: Enter / Space behave like a click.
+    gallery.addEventListener('keydown', function (event) {
+      var item = event.target.closest('.icon-gallery-item');
+      if (!item) return;
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+
+      event.preventDefault();
+      item.click();
+    });
+  })();
+</script>
+<!-- ICON-GALLERY:END -->
+
+  <script src="./demo-utils.js"></script>
+</body>
+
+</html>

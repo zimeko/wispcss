@@ -6,15 +6,15 @@
  *  What it does (CSS files only):
  *  1. Copy the whole `src` directory to `src-prefix` (an existing copy is removed first).
  *  2. In `src-prefix/index.css`, rewrite `@import "tailwindcss";`
- *     to `@import "tailwindcss" prefix(tw);`.
+ *     to `@import "tailwindcss" prefix(wi);`.
  *  3. Prefix every class name of each `@apply` statement in all CSS files under `src-prefix`.
  *  4. Prefix static class selectors in rule headers, including `:where()`, `:not()`, `:has()` and `:is()`:
- *     @apply transition-all-normal inline-flex-center background-cover;
- *     -> @apply tw:transition-all-normal tw:inline-flex-center tw:background-cover;
- *     &:where(.check-subtle, .check-ghost) -> &:where(.tw\:check-subtle, .tw\:check-ghost)
+ *     @apply transition-all-normal inline-flex-center bg-image-cover;
+ *     -> @apply wi:transition-all-normal wi:inline-flex-center wi:bg-image-cover;
+ *     &:where(.check-subtle, .check-ghost) -> &:where(.wi\:check-subtle, .wi\:check-ghost)
  *
  *  Tailwind v4 requires prefixed class names inside @apply as well, otherwise compilation fails:
- *  Cannot apply unprefixed utility class `xxx`. Did you mean `tw:xxx`?
+ *  Cannot apply unprefixed utility class `xxx`. Did you mean `wi:xxx`?
  *
  *  Note: `@apply` occurrences inside comments or strings are left untouched.
  */
@@ -28,7 +28,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SRC_DIR = path.join(__dirname, 'src');
 const DEST_DIR = path.join(__dirname, 'src-prefix');
 const ENTRY_FILE = 'index.css';
-const DEFAULT_PREFIX = 'tw';
+const DEFAULT_PREFIX = 'wi';
 const APPLY = '@apply';
 
 /* ============================================
@@ -119,7 +119,7 @@ const prefixClassList = (value, prefix) => {
 
 /**
  * Prefix static class selectors in CSS rule headers.
- * The returned selector uses a CSS-escaped colon: `.tw\\:class-name`.
+ * The returned selector uses a CSS-escaped colon: `.wi\\:class-name`.
  */
 const prefixSelectorClasses = (selector, prefix) => {
   let result = '';

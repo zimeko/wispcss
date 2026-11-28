@@ -311,7 +311,8 @@ WispCSS 添加了 Tailwind CSS 默认未包含的 utility class：
 | `text-3xs`           | 8px 字号（`max(0.5rem, 8px)`）                                                       |
 | `text-2xs`           | 10px 字号（`max(0.625rem, 10px)`）                                                   |
 | `hidden-appearance`  | 在视觉上隐藏输入框，同时保持无障碍可访问性                                           |
-| `background-cover`   | `background-size: cover; background-position: center; background-repeat: no-repeat;` |
+| `bg-image-cover`   | `background-size: cover; background-position: center; background-repeat: no-repeat;` |
+| `bg-image-contain`   | `background-size: contain; background-position: center; background-repeat: no-repeat;` |
 | `rotate-reverse`     | 180 度旋转                                                                          |
 | `rotate-cross`       | 45 度旋转（加号变叉号）                                                              |
 | `rotate-expand`      | 90 度旋转                                                                            |

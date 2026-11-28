@@ -16,9 +16,12 @@
   <h2>Notes</h2>
   <div class="section">
     <ul>
-      <li>Use class <code>.btns</code> as a container. Child elements are automatically styled as button group items.</li>
-      <li>Mark the active item with <code>data-selected="true"</code>. Use <code>[disabled]</code> for disabled items.</li>
-      <li>Combining <code>.btns-flush</code> with direction classes (<code>.btns-top</code>, <code>.btns-start</code>, <code>.btns-end</code>) enables seamless edge fitting.</li>
+      <li>Use class <code>.btns</code> as a container. Child elements are automatically styled as button group items.
+      </li>
+      <li>Mark the active item with <code>data-selected="true"</code>. Use <code>[disabled]</code> for disabled items.
+      </li>
+      <li>Combining <code>.btns-flush</code> with direction classes (<code>.btns-top</code>, <code>.btns-start</code>,
+        <code>.btns-end</code>) enables seamless edge fitting.</li>
     </ul>
   </div>
 
@@ -49,7 +52,10 @@
       <h3>With icons</h3>
       <span class="btns">
         <button data-selected="true">&#11088; Favorite</button>
-        <button><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" > <path d="M18 3a5 5 0 0 1 5 5v8a5 5 0 0 1 -5 5h-12a5 5 0 0 1 -5 -5v-8a5 5 0 0 1 5 -5zm-9 6v6a1 1 0 0 0 1.514 .857l5 -3a1 1 0 0 0 0 -1.714l-5 -3a1 1 0 0 0 -1.514 .857z" /> </svg> Files</button>
+        <button><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M18 3a5 5 0 0 1 5 5v8a5 5 0 0 1 -5 5h-12a5 5 0 0 1 -5 -5v-8a5 5 0 0 1 5 -5zm-9 6v6a1 1 0 0 0 1.514 .857l5 -3a1 1 0 0 0 0 -1.714l-5 -3a1 1 0 0 0 -1.514 .857z" />
+          </svg> Files</button>
         <button><span class="icon icon-check"></span> Settings</button>
       </span>
     </div>
@@ -209,7 +215,8 @@
     </div>
     <div>
       <h3>Top flush (<code>.btns-top.btns-flush</code>)</h3>
-      <div style="padding-bottom:50px;border:1px solid var(--color-title-bd);border-radius:var(--default-border-radius)">
+      <div
+        style="padding-bottom:50px;border:1px solid var(--color-title-bd);border-radius:var(--default-border-radius)">
         <span class="btns btns-top btns-flush">
           <button data-selected="true">Left</button>
           <button>Center</button>
@@ -219,7 +226,8 @@
     </div>
     <div>
       <h3>Start flush (<code>.btns-start.btns-flush</code>) — vertical left</h3>
-      <div style="height:160px;border:1px solid var(--color-title-bd);border-radius:var(--default-border-radius)" class="flex">
+      <div style="height:160px;border:1px solid var(--color-title-bd);border-radius:var(--default-border-radius)"
+        class="flex">
         <span class="btns btns-start btns-flush">
           <button data-selected="true">Top</button>
           <button>Middle</button>
@@ -230,7 +238,8 @@
     </div>
     <div>
       <h3>End flush (<code>.btns-end.btns-flush</code>) — vertical right</h3>
-      <div style="height:160px;border:1px solid var(--color-title-bd);border-radius:var(--default-border-radius)" class="flex">
+      <div style="height:160px;border:1px solid var(--color-title-bd);border-radius:var(--default-border-radius)"
+        class="flex">
         <div class="flex-1"></div>
         <span class="btns btns-end btns-flush">
           <button data-selected="true">Top</button>
@@ -240,6 +249,26 @@
       </div>
     </div>
   </div>
+
+<h2 id="custom-colors">Custom colors</h2>
+  <p>Multiple color formats are supported:</p>
+  <ul>
+    <li>1. Theme semantic colors, e.g. <code>*-error</code>, <code>*-error-hover</code></li>
+    <li>2. Tailwind built-in colors, e.g. <code>*-indigo-500</code></li>
+    <li>3. Raw color values, e.g. <code>*-[#ff0000]</code></li>
+    <li>4. CSS named colors, e.g. <code>*-[red]</code>, <code>*-[green]</code></li>
+  </ul>
+  <div class="section">
+    <div>
+      <span class="btns btns-title"><button data-selected="true">4</button><button>Opt</button><button>Opt</button></span>
+      <span class="btns btns-success"><button data-selected="true">5</button><button>Opt</button><button>Opt</button></span>
+      <span class="btns btns-[#f0a4d3]"><button data-selected="true">6</button><button>Opt</button><button>Opt</button></span>
+      <span class="btns btns-blue-200"><button data-selected="true">7</button><button>Opt</button><button>Opt</button></span>
+    </div>
+  </div>
+
+
+
 
   <h2 id="sizes">Sizes (btns-4 ~ btns-15)</h2>
   <div class="section">
@@ -325,7 +354,8 @@
     </div>
     <div>
       <h3>Flush tab bar</h3>
-      <div style="padding-bottom:50px;border:1px solid var(--color-title-bd);border-radius:var(--default-border-radius)">
+      <div
+        style="padding-bottom:50px;border:1px solid var(--color-title-bd);border-radius:var(--default-border-radius)">
         <span class="btns btns-top btns-flush">
           <button data-selected="true">Recommended</button>
           <button>Trending</button>
@@ -335,13 +365,18 @@
     </div>
     <div>
       <h3>Size + shape combo</h3>
-      <span class="btns btns-7 btns-pill"><button data-selected="true">S</button><button>M</button><button>L</button></span>
-      <span class="btns btns-10 btns-rounded"><button data-selected="true">S</button><button>M</button><button>L</button></span>
-      <span class="btns btns-13 btns-square"><button data-selected="true">S</button><button>M</button><button>L</button></span>
+      <span class="btns btns-7 btns-pill"><button
+          data-selected="true">S</button><button>M</button><button>L</button></span>
+      <span class="btns btns-10 btns-rounded"><button
+          data-selected="true">S</button><button>M</button><button>L</button></span>
+      <span class="btns btns-13 btns-square"><button
+          data-selected="true">S</button><button>M</button><button>L</button></span>
     </div>
   </div>
 
-  <p>Note: Child buttons within <code>.btns</code> support all <code>btn-*</code> utilities (variants, colors, shapes, sizes, widths such as <code>btn-ratio</code>, <code>btn-ratio-*</code>, etc.). See the <a href="./demo-button.html">Button demo</a> for details.</p>
+  <p>Note: Child buttons within <code>.btns</code> support all <code>btn-*</code> utilities (variants, colors, shapes,
+    sizes, widths such as <code>btn-ratio</code>, <code>btn-ratio-*</code>, etc.). See the <a
+      href="./demo-button.html">Button demo</a> for details.</p>
 
   <script src="./demo-utils.js"></script>
 </body>

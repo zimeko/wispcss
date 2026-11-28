@@ -286,7 +286,7 @@ Inline icon action buttons (e.g. edit/delete/more at the end of a list row).
 | Spinner   | `src/spinner.css`  | Loading spinner; variants: `spinner-gapped` / `spinner-broken`; size: `spinner-1` ~ `spinner-15`                                                                                  |
 | Swatch    | `src/swatch.css`   | Color chip — mimics `<input type="color">` appearance                                                                                                                             |
 | Poster    | `src/poster.css`   | Image cover container — supports aspect ratios like `poster-16x9`, hover zoom/overlay                                                                                             |
-| Icon      | `src/icon.css`     | SVG icon via `mask-image`; colorable with `currentColor`                                                                                                                          |
+| Icon      | `src/icons.css`     | SVG icon via `mask-image`; colorable with `currentColor`                                                                                                                          |
 | Skeleton  | `src/skeleton.css` | Loading placeholder — shimmer by default; `skeleton-pulse` for pulse variant                                                                                                      |
 | Table     | `src/table.css`    | Table enhancements: striped rows, hover highlight, sticky columns, alignment                                                                                                      |
 | Tree      | `src/tree.css`     | Hierarchical `ul/li` tree — `data-role=node/content/label/arrow/children/note/indent/group/toggle` slots, states, shapes, densities, indent modes, expand levels, CSS-only toggle |
@@ -423,7 +423,7 @@ tree
 | Safe area  | `pt-safe` `pb-safe` `px-safe` `py-safe` + margin variants                                               |
 | Transition | `duration-fastest` ~ `duration-slowest` · `transition-all-fastest` ~ `transition-all-slowest`           |
 | Icon       | `icon-mask`                                                                                             |
-| Other      | `object-cover` (image fill)                                                                             |
+| Other      | `object-cover` `object-contain` (image fill)                                                                             |
 ---
 
 ### 2.11 Preset, Normalize, Color & Theme

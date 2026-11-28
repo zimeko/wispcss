@@ -312,7 +312,8 @@ WispCSS adds utility classes that are not included in Tailwind CSS by default:
 | `text-3xs`           | 8px font size (`max(0.5rem, 8px)`)                                                   |
 | `text-2xs`           | 10px font size (`max(0.625rem, 10px)`)                                               |
 | `hidden-appearance`  | Visually hides input while keeping it accessible                                     |
-| `background-cover`   | `background-size: cover; background-position: center; background-repeat: no-repeat;` |
+| `bg-image-cover`   | `background-size: cover; background-position: center; background-repeat: no-repeat;` |
+| `bg-image-contain`   | `background-size: contain; background-position: center; background-repeat: no-repeat;` |
 | `rotate-reverse`     | 180-degree rotation                                                                  |
 | `rotate-cross`       | 45-degree rotation (plus to cross)                                                   |
 | `rotate-expand`      | 90-degree rotation                                                                   |

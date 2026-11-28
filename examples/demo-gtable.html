@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link id="wispcss-css" rel="stylesheet" href="../dist/wispcss.css">
+  <link rel="stylesheet" href="./demo-styles.css">
+  <title>Grid Table - WispCSS Demo</title>
+</head>
+
+<body>
+  <h1>Grid Table Component</h1>
+  <p>Div-based table built with CSS Grid from <code>gtable.css</code>. Rows use <code>subgrid</code> to inherit column
+    tracks, and borders are drawn with <code>box-shadow</code>. No <code>&lt;table&gt;</code> markup is required.</p>
+
+  <h2>Notes</h2>
+  <div class="section">
+    <ul>
+      <li>Base: <code>gtable</code> (root grid) + <code>grid-cols-*</code> to define column tracks. Every row must
+        contain the same number of <code>gtable-cell</code> items.</li>
+      <li>Structure: <code>gtable-row</code> uses <code>subgrid</code>; optional <code>gtable-header</code> /
+        <code>gtable-footer</code>; each column item is a <code>gtable-cell</code>.</li>
+      <li>States: <code>gtable-selected</code> (row highlight), <code>gtable-disabled</code> (dim),
+        <code>gtable-focused</code> (cell outline).</li>
+      <li>Styles: <code>gtable-stripe</code> (odd rows), <code>gtable-stripe-even</code>, <code>gtable-hoverable</code>,
+        <code>gtable-intercell</code> (cell hover), <code>gtable-crossable</code> (cross highlight).</li>
+      <li>Borders: <code>gtable-borderless</code>, <code>gtable-bordered</code>, <code>gtable-grid</code>.</li>
+      <li>Alignment: <code>gtable-start/center/end/left/right</code> (horizontal), <code>gtable-top/bottom/middle</code>
+        (vertical, uses <code>align-content</code>).</li>
+      <li>Container: <code>gtable-wrapper</code> (scrollable), <code>gtable-fixed-header</code>,
+        <code>gtable-fixed-start</code>, <code>gtable-fixed-end</code>.</li>
+    </ul>
+  </div>
+
+  <h2 id="basic-gtable">Basic grid table</h2>
+  <div class="section">
+    <div>
+      <h3>gtable + gtable-grid + grid-cols-4</h3>
+      <div class="gtable gtable-grid grid-cols-4">
+        <div class="gtable-row gtable-header">
+          <div class="gtable-cell">Name</div>
+          <div class="gtable-cell">Department</div>
+          <div class="gtable-cell">Role</div>
+          <div class="gtable-cell">Status</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">Zhang San</div>
+          <div class="gtable-cell">Engineering</div>
+          <div class="gtable-cell">Sr. Engineer</div>
+          <div class="gtable-cell">Active</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">Li Si</div>
+          <div class="gtable-cell">Marketing</div>
+          <div class="gtable-cell">Manager</div>
+          <div class="gtable-cell">Active</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">Wang Wu</div>
+          <div class="gtable-cell">HR</div>
+          <div class="gtable-cell">Specialist</div>
+          <div class="gtable-cell">On leave</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>With gtable-footer</h3>
+      <div class="gtable gtable-grid grid-cols-4">
+        <div class="gtable-row gtable-header">
+          <div class="gtable-cell">Project</div>
+          <div class="gtable-cell">Budget</div>
+          <div class="gtable-cell">Actual</div>
+          <div class="gtable-cell">Balance</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">Project A</div>
+          <div class="gtable-cell">$100K</div>
+          <div class="gtable-cell">$85K</div>
+          <div class="gtable-cell">$15K</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">Project B</div>
+          <div class="gtable-cell">$200K</div>
+          <div class="gtable-cell">$210K</div>
+          <div class="gtable-cell">-$10K</div>
+        </div>
+        <div class="gtable-row gtable-footer">
+          <div class="gtable-cell">Total</div>
+          <div class="gtable-cell">$300K</div>
+          <div class="gtable-cell">$295K</div>
+          <div class="gtable-cell">$5K</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3>Grid & list</h3>
+      <div class="gtable grid-cols-4">
+        <div class="gtable-cell">Name</div>
+        <div class="gtable-cell">Department</div>
+        <div class="gtable-cell">Role</div>
+        <div class="gtable-cell">Status</div>
+        <div class="gtable-cell">Zhang San</div>
+        <div class="gtable-cell">Engineering</div>
+        <div class="gtable-cell">Sr. Engineer</div>
+        <div class="gtable-cell">Active</div>
+        <div class="gtable-cell">Li Si</div>
+        <div class="gtable-cell">Marketing</div>
+        <div class="gtable-cell">Manager</div>
+        <div class="gtable-cell">Active</div>
+        <div class="gtable-cell">Wang Wu</div>
+        <div class="gtable-cell">HR</div>
+        <div class="gtable-cell">Specialist</div>
+        <div class="gtable-cell">On leave</div>
+      </div>
+    </div>
+
+  </div>
+
+  <h2 id="states">States</h2>
+  <div class="section">
+    <div>
+      <h3>gtable-selected (row highlight)</h3>
+      <div class="gtable gtable-grid grid-cols-2">
+        <div class="gtable-row gtable-header">
+          <div class="gtable-cell">Name</div>
+          <div class="gtable-cell">Status</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">Zhang San</div>
+          <div class="gtable-cell">Active</div>
+        </div>
+        <div class="gtable-row gtable-selected">
+          <div class="gtable-cell">Li Si</div>
+          <div class="gtable-cell">Active (selected)</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">Wang Wu</div>
+          <div class="gtable-cell">On leave</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>gtable-disabled (dimmed)</h3>
+      <div class="gtable gtable-grid grid-cols-2">
+        <div class="gtable-row gtable-header">
+          <div class="gtable-cell">Account</div>
+          <div class="gtable-cell">Status</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">admin</div>
+          <div class="gtable-cell">Normal</div>
+        </div>
+        <div class="gtable-row gtable-disabled">
+          <div class="gtable-cell">deleted_user</div>
+          <div class="gtable-cell">Deleted</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">editor</div>
+          <div class="gtable-cell">Normal</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>gtable-focused (cell outline)</h3>
+      <div class="gtable gtable-grid grid-cols-3">
+        <div class="gtable-row gtable-header">
+          <div class="gtable-cell">Name</div>
+          <div class="gtable-cell">Email</div>
+          <div class="gtable-cell">Role</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">Zhang San</div>
+          <div class="gtable-cell gtable-focused">zs@example.com</div>
+          <div class="gtable-cell">Admin</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">Li Si</div>
+          <div class="gtable-cell">li@example.com</div>
+          <div class="gtable-cell gtable-focused">Editor</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="styles">Styles</h2>
+  <div class="section">
+    <div>
+      <h3>gtable-stripe (odd rows)</h3>
+      <div class="gtable gtable-grid gtable-stripe grid-cols-3">
+        <div class="gtable-row gtable-header">
+          <div class="gtable-cell">#</div>
+          <div class="gtable-cell">Product</div>
+          <div class="gtable-cell">Price</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">1</div>
+          <div class="gtable-cell">Laptop</div>
+          <div class="gtable-cell">$999</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">2</div>
+          <div class="gtable-cell">Mouse</div>
+          <div class="gtable-cell">$49</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">3</div>
+          <div class="gtable-cell">Keyboard</div>
+          <div class="gtable-cell">$129</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">4</div>
+          <div class="gtable-cell">Monitor</div>
+          <div class="gtable-cell">$399</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>gtable-stripe-even</h3>
+      <div class="gtable gtable-grid gtable-stripe-even grid-cols-3">
+        <div class="gtable-row gtable-header">
+          <div class="gtable-cell">#</div>
+          <div class="gtable-cell">Product</div>
+          <div class="gtable-cell">Price</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">1</div>
+          <div class="gtable-cell">Laptop</div>
+          <div class="gtable-cell">$999</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">2</div>
+          <div class="gtable-cell">Mouse</div>
+          <div class="gtable-cell">$49</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">3</div>
+          <div class="gtable-cell">Keyboard</div>
+          <div class="gtable-cell">$129</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>gtable-hoverable (row hover)</h3>
+      <div class="gtable gtable-grid gtable-hoverable grid-cols-2">
+        <div class="gtable-row gtable-header">
+          <div class="gtable-cell">Name</div>
+          <div class="gtable-cell">Email</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">A</div>
+          <div class="gtable-cell">a@test.com</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">B</div>
+          <div class="gtable-cell">b@test.com</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">C</div>
+          <div class="gtable-cell">c@test.com</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>gtable-intercell (cell hover outline)</h3>
+      <div class="gtable gtable-grid gtable-intercell grid-cols-2">
+        <div class="gtable-row gtable-header">
+          <div class="gtable-cell">Name</div>
+          <div class="gtable-cell">Email</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">A</div>
+          <div class="gtable-cell">a@test.com</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">B</div>
+          <div class="gtable-cell">b@test.com</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>gtable-crossable (cross highlight)</h3>
+      <div class="gtable gtable-grid gtable-crossable grid-cols-3">
+        <div class="gtable-row gtable-header">
+          <div class="gtable-cell">Date</div>
+          <div class="gtable-cell">Sales</div>
+          <div class="gtable-cell">Orders</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">Apr 1</div>
+          <div class="gtable-cell">$12,500</div>
+          <div class="gtable-cell">45</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">Apr 2</div>
+          <div class="gtable-cell">$8,900</div>
+          <div class="gtable-cell">32</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">Apr 3</div>
+          <div class="gtable-cell">$15,200</div>
+          <div class="gtable-cell">58</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>Stripe + hover combined</h3>
+      <div class="gtable gtable-grid gtable-stripe gtable-hoverable grid-cols-3">
+        <div class="gtable-row gtable-header">
+          <div class="gtable-cell">Date</div>
+          <div class="gtable-cell">Sales</div>
+          <div class="gtable-cell">Orders</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">Apr 1</div>
+          <div class="gtable-cell">$12,500</div>
+          <div class="gtable-cell">45</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">Apr 2</div>
+          <div class="gtable-cell">$8,900</div>
+          <div class="gtable-cell">32</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">Apr 3</div>
+          <div class="gtable-cell">$15,200</div>
+          <div class="gtable-cell">58</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">Apr 4</div>
+          <div class="gtable-cell">$10,800</div>
+          <div class="gtable-cell">41</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="borders">Borders</h2>
+  <div class="section">
+    <div>
+      <h3>gtable-borderless</h3>
+      <div class="gtable gtable-borderless grid-cols-2">
+        <div class="gtable-row gtable-header">
+          <div class="gtable-cell">Name</div>
+          <div class="gtable-cell">Role</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">A</div>
+          <div class="gtable-cell">Admin</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">B</div>
+          <div class="gtable-cell">Editor</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>gtable-bordered (side borders)</h3>
+      <div class="gtable gtable-bordered grid-cols-2">
+        <div class="gtable-row gtable-header">
+          <div class="gtable-cell">Name</div>
+          <div class="gtable-cell">Role</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">A</div>
+          <div class="gtable-cell">Admin</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">B</div>
+          <div class="gtable-cell">Editor</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>gtable-grid (grid lines)</h3>
+      <div class="gtable gtable-grid grid-cols-2">
+        <div class="gtable-row gtable-header">
+          <div class="gtable-cell">Name</div>
+          <div class="gtable-cell">Role</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">A</div>
+          <div class="gtable-cell">Admin</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">B</div>
+          <div class="gtable-cell">Editor</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>Grid + selected</h3>
+      <div class="gtable gtable-grid grid-cols-2">
+        <div class="gtable-row gtable-header">
+          <div class="gtable-cell">Name</div>
+          <div class="gtable-cell">Role</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">A</div>
+          <div class="gtable-cell">Admin</div>
+        </div>
+        <div class="gtable-row gtable-selected">
+          <div class="gtable-cell">B</div>
+          <div class="gtable-cell">Editor (selected)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="alignment">Alignment</h2>
+  <div class="section">
+    <div>
+      <h3>gtable-start (default)</h3>
+      <div class="gtable gtable-grid gtable-start grid-cols-2">
+        <div class="gtable-row gtable-header">
+          <div class="gtable-cell">Name</div>
+          <div class="gtable-cell">Sales</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">A</div>
+          <div class="gtable-cell">$12,500</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>gtable-center</h3>
+      <div class="gtable gtable-grid gtable-center grid-cols-2">
+        <div class="gtable-row gtable-header">
+          <div class="gtable-cell">Name</div>
+          <div class="gtable-cell">Sales</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">A</div>
+          <div class="gtable-cell">$12,500</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>gtable-end</h3>
+      <div class="gtable gtable-grid gtable-end grid-cols-2">
+        <div class="gtable-row gtable-header">
+          <div class="gtable-cell">Name</div>
+          <div class="gtable-cell">Sales</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">A</div>
+          <div class="gtable-cell">$12,500</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>gtable-right</h3>
+      <div class="gtable gtable-grid gtable-right grid-cols-2">
+        <div class="gtable-row gtable-header">
+          <div class="gtable-cell">Name</div>
+          <div class="gtable-cell">Sales</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">A</div>
+          <div class="gtable-cell">$12,500</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>gtable-top (vertical)</h3>
+      <div class="gtable gtable-grid gtable-top grid-cols-2">
+        <div class="gtable-row gtable-header">
+          <div class="gtable-cell">Name</div>
+          <div class="gtable-cell">Note</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">
+            <div style="min-height:3.5rem">Line 1<br>Line 2</div>
+          </div>
+          <div class="gtable-cell">
+            <div>Short</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>gtable-bottom (vertical)</h3>
+      <div class="gtable gtable-grid gtable-bottom grid-cols-2">
+        <div class="gtable-row gtable-header">
+          <div class="gtable-cell">Name</div>
+          <div class="gtable-cell">Note</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">
+            <div style="min-height:3.5rem">Line 1<br>Line 2</div>
+          </div>
+          <div class="gtable-cell">
+            <div>Short</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>gtable-middle (vertical)</h3>
+      <div class="gtable gtable-grid gtable-middle grid-cols-2">
+        <div class="gtable-row gtable-header">
+          <div class="gtable-cell">Name</div>
+          <div class="gtable-cell">Note</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">
+            <div style="min-height:3.5rem">Line 1<br>Line 2</div>
+          </div>
+          <div class="gtable-cell">
+            <div>Short</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="layout">Layout</h2>
+  <div class="section">
+    <div>
+      <h3>gtable-nowrap</h3>
+      <div class="gtable gtable-grid gtable-nowrap grid-cols-2">
+        <div class="gtable-row gtable-header">
+          <div class="gtable-cell">Name</div>
+          <div class="gtable-cell">Very long content that won't wrap</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell">A</div>
+          <div class="gtable-cell">This is a very long text that stays on one line</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>gtable-inline (icon + text)</h3>
+      <div class="gtable gtable-grid gtable-inline grid-cols-2">
+        <div class="gtable-row gtable-header">
+          <div class="gtable-cell">Status</div>
+          <div class="gtable-cell">Description</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell"><span class="icon icon-check text-success"></span> Active</div>
+          <div class="gtable-cell"><span class="icon icon-info text-info"></span> All checks passed</div>
+        </div>
+        <div class="gtable-row">
+          <div class="gtable-cell"><span class="icon icon-x text-error"></span> Failed</div>
+          <div class="gtable-cell"><span class="icon icon-triangle-exclamation text-warning"></span> Retry required</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="container-gtable-wrapper">Container (gtable-wrapper)</h2>
+  <div class="section">
+    <div>
+      <h3>gtable-wrapper + gtable-fixed-header</h3>
+      <div class="gtable-wrapper gtable-fixed-header" style="max-height:140px;width:fit-content;max-width:100%;">
+        <div class="gtable gtable-grid gtable-stripe grid-cols-4">
+          <div class="gtable-row gtable-header">
+            <div class="gtable-cell">#</div>
+            <div class="gtable-cell">Name</div>
+            <div class="gtable-cell">Department</div>
+            <div class="gtable-cell">Role</div>
+          </div>
+          <div class="gtable-row">
+            <div class="gtable-cell">1</div>
+            <div class="gtable-cell">Zhang San</div>
+            <div class="gtable-cell">Engineering</div>
+            <div class="gtable-cell">Sr. Engineer</div>
+          </div>
+          <div class="gtable-row">
+            <div class="gtable-cell">2</div>
+            <div class="gtable-cell">Li Si</div>
+            <div class="gtable-cell">Marketing</div>
+            <div class="gtable-cell">Manager</div>
+          </div>
+          <div class="gtable-row">
+            <div class="gtable-cell">3</div>
+            <div class="gtable-cell">Wang Wu</div>
+            <div class="gtable-cell">HR</div>
+            <div class="gtable-cell">Specialist</div>
+          </div>
+          <div class="gtable-row">
+            <div class="gtable-cell">4</div>
+            <div class="gtable-cell">Zhao Liu</div>
+            <div class="gtable-cell">Finance</div>
+            <div class="gtable-cell">Supervisor</div>
+          </div>
+          <div class="gtable-row">
+            <div class="gtable-cell">5</div>
+            <div class="gtable-cell">Sun Qi</div>
+            <div class="gtable-cell">Engineering</div>
+            <div class="gtable-cell">Developer</div>
+          </div>
+          <div class="gtable-row">
+            <div class="gtable-cell">6</div>
+            <div class="gtable-cell">Zhou Ba</div>
+            <div class="gtable-cell">Design</div>
+            <div class="gtable-cell">Designer</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>gtable-wrapper + gtable-fixed-end</h3>
+      <div class="gtable-wrapper gtable-fixed-end" style="max-width:380px;">
+        <div class="gtable gtable-grid gtable-stripe" style="grid-template-columns: repeat(5, minmax(8.5rem, 1fr));">
+          <div class="gtable-row gtable-header">
+            <div class="gtable-cell">Name</div>
+            <div class="gtable-cell">Email</div>
+            <div class="gtable-cell">Department</div>
+            <div class="gtable-cell">Role</div>
+            <div class="gtable-cell">Status</div>
+          </div>
+          <div class="gtable-row">
+            <div class="gtable-cell">Zhang San</div>
+            <div class="gtable-cell">zs@example.com</div>
+            <div class="gtable-cell">Engineering</div>
+            <div class="gtable-cell">Sr. Engineer</div>
+            <div class="gtable-cell">Active</div>
+          </div>
+          <div class="gtable-row">
+            <div class="gtable-cell">Li Si</div>
+            <div class="gtable-cell">ls@example.com</div>
+            <div class="gtable-cell">Marketing</div>
+            <div class="gtable-cell">Manager</div>
+            <div class="gtable-cell">Active</div>
+          </div>
+          <div class="gtable-row">
+            <div class="gtable-cell">Wang Wu</div>
+            <div class="gtable-cell">ww@example.com</div>
+            <div class="gtable-cell">HR</div>
+            <div class="gtable-cell">Specialist</div>
+            <div class="gtable-cell">On leave</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>gtable-wrapper + gtable-fixed-start</h3>
+      <div class="gtable-wrapper gtable-fixed-start" style="max-width:380px;">
+        <div class="gtable gtable-grid gtable-stripe" style="grid-template-columns: repeat(5, minmax(8.5rem, 1fr));">
+          <div class="gtable-row gtable-header">
+            <div class="gtable-cell">Name</div>
+            <div class="gtable-cell">Email</div>
+            <div class="gtable-cell">Department</div>
+            <div class="gtable-cell">Role</div>
+            <div class="gtable-cell">Status</div>
+          </div>
+          <div class="gtable-row">
+            <div class="gtable-cell">Zhang San</div>
+            <div class="gtable-cell">zs@example.com</div>
+            <div class="gtable-cell">Engineering</div>
+            <div class="gtable-cell">Sr. Engineer</div>
+            <div class="gtable-cell">Active</div>
+          </div>
+          <div class="gtable-row">
+            <div class="gtable-cell">Li Si</div>
+            <div class="gtable-cell">ls@example.com</div>
+            <div class="gtable-cell">Marketing</div>
+            <div class="gtable-cell">Manager</div>
+            <div class="gtable-cell">Active</div>
+          </div>
+          <div class="gtable-row">
+            <div class="gtable-cell">Wang Wu</div>
+            <div class="gtable-cell">ww@example.com</div>
+            <div class="gtable-cell">HR</div>
+            <div class="gtable-cell">Specialist</div>
+            <div class="gtable-cell">On leave</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>gtable-wrapper + gtable-fixed-start + gtable-fixed-end</h3>
+      <div class="gtable-wrapper gtable-fixed-start gtable-fixed-end" style="max-width:380px;">
+        <div class="gtable gtable-grid gtable-stripe" style="grid-template-columns: repeat(5, minmax(8.5rem, 1fr));">
+          <div class="gtable-row gtable-header">
+            <div class="gtable-cell">Name</div>
+            <div class="gtable-cell">Email</div>
+            <div class="gtable-cell">Department</div>
+            <div class="gtable-cell">Role</div>
+            <div class="gtable-cell">Status</div>
+          </div>
+          <div class="gtable-row">
+            <div class="gtable-cell">Zhang San</div>
+            <div class="gtable-cell">zs@example.com</div>
+            <div class="gtable-cell">Engineering</div>
+            <div class="gtable-cell">Sr. Engineer</div>
+            <div class="gtable-cell">Active</div>
+          </div>
+          <div class="gtable-row">
+            <div class="gtable-cell">Li Si</div>
+            <div class="gtable-cell">ls@example.com</div>
+            <div class="gtable-cell">Marketing</div>
+            <div class="gtable-cell">Manager</div>
+            <div class="gtable-cell">Active</div>
+          </div>
+          <div class="gtable-row">
+            <div class="gtable-cell">Wang Wu</div>
+            <div class="gtable-cell">ww@example.com</div>
+            <div class="gtable-cell">HR</div>
+            <div class="gtable-cell">Specialist</div>
+            <div class="gtable-cell">On leave</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>gtable-wrapper + gtable-fixed-header + gtable-fixed-end</h3>
+      <div class="gtable-wrapper gtable-fixed-header gtable-fixed-end" style="max-height:140px;max-width:380px;">
+        <div class="gtable gtable-grid gtable-stripe" style="grid-template-columns: repeat(5, minmax(8.5rem, 1fr));">
+          <div class="gtable-row gtable-header">
+            <div class="gtable-cell">Name</div>
+            <div class="gtable-cell">Email</div>
+            <div class="gtable-cell">Department</div>
+            <div class="gtable-cell">Role</div>
+            <div class="gtable-cell">Status</div>
+          </div>
+          <div class="gtable-row">
+            <div class="gtable-cell">Zhang San</div>
+            <div class="gtable-cell">zs@example.com</div>
+            <div class="gtable-cell">Engineering</div>
+            <div class="gtable-cell">Sr. Engineer</div>
+            <div class="gtable-cell">Active</div>
+          </div>
+          <div class="gtable-row">
+            <div class="gtable-cell">Li Si</div>
+            <div class="gtable-cell">ls@example.com</div>
+            <div class="gtable-cell">Marketing</div>
+            <div class="gtable-cell">Manager</div>
+            <div class="gtable-cell">Active</div>
+          </div>
+          <div class="gtable-row">
+            <div class="gtable-cell">Wang Wu</div>
+            <div class="gtable-cell">ww@example.com</div>
+            <div class="gtable-cell">HR</div>
+            <div class="gtable-cell">Specialist</div>
+            <div class="gtable-cell">On leave</div>
+          </div>
+          <div class="gtable-row">
+            <div class="gtable-cell">Zhao Liu</div>
+            <div class="gtable-cell">zl@example.com</div>
+            <div class="gtable-cell">Finance</div>
+            <div class="gtable-cell">Supervisor</div>
+            <div class="gtable-cell">Active</div>
+          </div>
+          <div class="gtable-row">
+            <div class="gtable-cell">Sun Qi</div>
+            <div class="gtable-cell">sq@example.com</div>
+            <div class="gtable-cell">Engineering</div>
+            <div class="gtable-cell">Developer</div>
+            <div class="gtable-cell">Active</div>
+          </div>
+          <div class="gtable-row">
+            <div class="gtable-cell">Zhou Ba</div>
+            <div class="gtable-cell">zb@example.com</div>
+            <div class="gtable-cell">Design</div>
+            <div class="gtable-cell">Designer</div>
+            <div class="gtable-cell">Active</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./demo-utils.js"></script>
+</body>
+
+</html>
+</body>
+
+</html>
