@@ -391,7 +391,7 @@ tree
 | ---------- | -------------------- | ---------------------------------------------------------------------------------------------- |
 | Background | `src/background.css` | Geometric textures (dot/hatch/grid/stripes/chessboard) + gradient blends (`bg-whisper` series) |
 | Blob       | `src/blob.css`       | Organic shapes (circle/triangle/diamond/drop/kidney); supports morph animation                 |
-| Bubble     | `src/bubble.css`     | Arrow speech bubble — `bubble-top/bottom/start/end` + `-start/-end` anchor variants            |
+| Bubble     | `src/bubble.css`     | Arrow bubble — host-relative `bubble-top/bottom/start/end`; `bubble-scale*/full/fullscreen` sizes |
 | Callout    | `src/callout.css`    | Alert/notice box                                                                               |
 | Alarm      | `src/alarm.css`      | Pulsing alert dot/badge with dual ripple animation                                             |
 | Aura       | `src/aura.css`       | Glowing animated border — conic-gradient rotation                                              |
