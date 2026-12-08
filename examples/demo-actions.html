@@ -8,10 +8,10 @@
   <link rel="stylesheet" href="./demo-styles.css">
   <title>Actions - WispCSS Demo</title>
   <style>
-    .box{
-            border:1px solid var(--color-title-bd);
-            border-radius:var(--default-border-radius);
-            padding:1rem;
+    .box {
+      border: 1px solid var(--color-title-bd);
+      border-radius: var(--default-border-radius);
+      padding: 1rem;
     }
   </style>
 </head>
@@ -20,11 +20,16 @@
   <h1>Actions Component</h1>
   <p>Action bar for footer areas (card / dialog / modal) with start, center and end aligned groups.</p>
 
+
+
   <h2>Notes</h2>
   <div class="section">
     <ul>
-      <li>Use <code>.actions</code> as the container; child groups use <code>.actions-start</code>, <code>.actions-center</code> and <code>.actions-end</code>.</li>
-      <li>Each group lays its content in a row with a consistent gap, so text, buttons, checkboxes and other inline content can be mixed freely.</li>
+      <li>Use <code>.actions</code> as the container; child groups use <code>.actions-start</code>,
+        <code>.actions-center</code> and <code>.actions-end</code>.
+      </li>
+      <li>Each group lays its content in a row with a consistent gap, so text, buttons, checkboxes and other inline
+        content can be mixed freely.</li>
       <li>An empty <code>.actions</code> bar is hidden automatically.</li>
     </ul>
   </div>
@@ -86,7 +91,7 @@
             <span>Enable notifications</span>
             <label class="switch"><input type="checkbox" checked /></label>
           </div>
-        
+
           <div class="actions-end">
             <button class="btn-ghost">Discard</button>
             <button class="btn-primary">Apply</button>
@@ -95,12 +100,15 @@
       </div>
     </div>
 
-        <div>
+    <div>
       <h3>Single-line ellipsis text</h3>
       <div class="box">
         <div class="actions">
           <div class="actions-start">
-<div class="ellipsis">This is a two-line truncation demo. When text exceeds two lines, the rest is cut off and an ellipsis is shown. This keeps the layout tidy and is very useful for card summaries and article lists.</div>
+            <div class="ellipsis">This is a two-line truncation demo. When text exceeds two lines, the rest is cut
+              off
+              and an ellipsis is shown. This keeps the layout tidy and is very useful for card summaries and article
+              lists.</div>
           </div>
           <div class="actions-end">
             <button class="btn-primary">Confirm</button>
@@ -109,12 +117,15 @@
       </div>
     </div>
 
-     <div>
+    <div>
       <h3>Two-line ellipsis text</h3>
       <div class="box">
         <div class="actions">
           <div class="actions-start">
-<div class="ellipsis-2">This is a two-line truncation demo. When text exceeds two lines, the rest is cut off and an ellipsis is shown. This keeps the layout tidy and is very useful for card summaries and article lists.</div>
+            <div class="ellipsis-2">This is a two-line truncation demo. When text exceeds two lines, the rest is cut
+              off
+              and an ellipsis is shown. This keeps the layout tidy and is very useful for card summaries and article
+              lists.</div>
           </div>
           <div class="actions-end">
             <button class="btn-primary">Confirm</button>
@@ -131,14 +142,14 @@
             <button>Back</button>
           </div>
           <div class="actions-end">
-            
+
             <button class="btn-primary">Next</button>
           </div>
         </div>
       </div>
     </div>
 
-        <div>
+    <div>
       <h3>Buttons centered</h3>
       <div class="box">
         <div class="actions">
@@ -156,7 +167,8 @@
       <div class="box">
         <div class="actions">
           <div class="actions-start">
-            <span class="avatar avatar-circle avatar-6"><img src="https://unpkg.com/@codady/resource/image/earth01_sm.jpg" /></span>
+            <span class="avatar avatar-circle avatar-6"><img
+                src="https://unpkg.com/@codady/resource/image/earth01_sm.jpg" /></span>
             <span>Shared with 2 people</span>
           </div>
           <div class="actions-end">

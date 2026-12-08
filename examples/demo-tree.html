@@ -11,19 +11,30 @@
 
 <body>
   <h1>Tree Component</h1>
-  <p>Hierarchical tree built on ul/li with states, shapes, densities, indent modes, node styles, grouping, checkboxes, notes, toggle expansion, and dynamic colors.</p>
+  <p>Hierarchical tree built on ul/li with states, shapes, densities, indent modes, node styles, grouping, checkboxes,
+    notes, toggle expansion, and dynamic colors.</p>
 
   <h2>Notes</h2>
   <div class="section">
     <ul>
-      <li>Structure must be <code>ul > li</code>. Each row is <code>div[data-role="node"]</code> containing <code>div[data-role="content"] > span[data-role="label"]</code> and optionally <code>span[data-role="arrow"]</code>, <code>.check + input</code>, <code>div[data-role="note"]</code>, <code>span[data-role="spacer"]</code>, <code>div[data-role="custom"]</code>.</li>
-      <li>Child levels are wrapped by <code>div[data-role="children"] > ul</code> placed right after the node row. The top-level <code>ul</code> does <b>not</b> need a <code>data-role="children"</code> wrapper.</li>
+      <li>Structure must be <code>ul > li</code>. Each row is <code>div[data-role="node"]</code> containing
+        <code>div[data-role="content"] > span[data-role="label"]</code> and optionally
+        <code>span[data-role="arrow"]</code>, <code>.check + input</code>, <code>div[data-role="note"]</code>,
+        <code>span[data-role="spacer"]</code>, <code>div[data-role="custom"]</code>.</li>
+      <li>Child levels are wrapped by <code>div[data-role="children"] > ul</code> placed right after the node row. The
+        top-level <code>ul</code> does <b>not</b> need a <code>data-role="children"</code> wrapper.</li>
       <li>Trees cannot be nested. Do not use <code>ul</code>/<code>li</code> inside non-list nodes.</li>
-      <li>Every branch node requires a <code>span[data-role="arrow"]</code> to keep indentation consistent; the arrow content is hidden automatically for leaf nodes.</li>
-      <li>Child levels are collapsed by default. Use <code>.tree-expanded</code> (one branch), <code>.tree-expanded-n</code> (up to level n), or <code>.tree-expanded-all</code> (all) to expand, or a <code>&lt;input data-role="toggle" type="checkbox"></code> for interactive CSS-only toggling.</li>
-      <li>Grouping: use <code>div[data-role="group"]</code> as a non-selectable section label; its indentation aligns with its child nodes.</li>
-      <li><code>.tree-selected</code> colors the whole row, <code>.tree-active</code> colors only the label, and <code>.tree-disabled</code> disables a row or the root.</li>
-      <li>Edit mode replaces the label text with an <code>&lt;input></code> inside <code>span[data-role="label"]</code>.</li>
+      <li>Every branch node requires a <code>span[data-role="arrow"]</code> to keep indentation consistent; the arrow
+        content is hidden automatically for leaf nodes.</li>
+      <li>Child levels are collapsed by default. Use <code>.tree-expanded</code> (one branch),
+        <code>.tree-expanded-n</code> (up to level n), or <code>.tree-expanded-all</code> (all) to expand, or a
+        <code>&lt;input data-role="toggle" type="checkbox"></code> for interactive CSS-only toggling.</li>
+      <li>Grouping: use <code>div[data-role="group"]</code> as a non-selectable section label; its indentation aligns
+        with its child nodes.</li>
+      <li><code>.tree-selected</code> colors the whole row, <code>.tree-active</code> colors only the label, and
+        <code>.tree-disabled</code> disables a row or the root.</li>
+      <li>Edit mode replaces the label text with an <code>&lt;input></code> inside <code>span[data-role="label"]</code>.
+      </li>
     </ul>
   </div>
 
@@ -34,16 +45,35 @@
       <div class="tree">
         <ul>
           <li>
-            <div data-role="node"><div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-1</span></div></div></li>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-1</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">B</span></div></div></li>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">C</span></div></div></li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">C</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -52,16 +82,35 @@
       <div class="tree">
         <ul>
           <li>
-            <div data-role="node" class="tree-expanded"><div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+            <div data-role="node" class="tree-expanded">
+              <div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-1</span></div></div></li>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-1</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">B</span></div></div></li>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">C</span></div></div></li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">C</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -70,29 +119,62 @@
       <div class="tree tree-expanded-all">
         <ul>
           <li>
-            <div data-role="node"><div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-1</span></div></div></li>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-1</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
           <li>
-            <div data-role="node"><div data-role="content"><span data-role="label">B</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">B</span></div><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">B-1</span></div></div></li>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">B-2</span></div></div></li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">B-1</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">B-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
           <li>
-            <div data-role="node"><div data-role="content"><span data-role="label">C</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">C</span></div><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">C-1</span></div></div></li>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">C-2</span></div></div></li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">C-1</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">C-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
@@ -107,23 +189,45 @@
           <div class="tree tree-expanded-1">
             <ul>
               <li>
-                <div data-role="node"><div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+                <div data-role="node">
+                  <div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span
+                      class="icon icon-chevron-down"></span></span>
+                </div>
                 <div data-role="children">
                   <ul>
                     <li>
-                      <div data-role="node"><div data-role="content"><span data-role="label">A-1</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+                      <div data-role="node">
+                        <div data-role="content"><span data-role="label">A-1</span></div><span data-role="arrow"><span
+                            class="icon icon-chevron-down"></span></span>
+                      </div>
                       <div data-role="children">
                         <ul>
-                          <li><div data-role="node"><div data-role="content"><span data-role="label">A-1-1</span></div></div></li>
-                          <li><div data-role="node"><div data-role="content"><span data-role="label">A-1-2</span></div></div></li>
+                          <li>
+                            <div data-role="node">
+                              <div data-role="content"><span data-role="label">A-1-1</span></div>
+                            </div>
+                          </li>
+                          <li>
+                            <div data-role="node">
+                              <div data-role="content"><span data-role="label">A-1-2</span></div>
+                            </div>
+                          </li>
                         </ul>
                       </div>
                     </li>
-                    <li><div data-role="node"><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                    <li>
+                      <div data-role="node">
+                        <div data-role="content"><span data-role="label">A-2</span></div>
+                      </div>
+                    </li>
                   </ul>
                 </div>
               </li>
-              <li><div data-role="node"><div data-role="content"><span data-role="label">B</span></div></div></li>
+              <li>
+                <div data-role="node">
+                  <div data-role="content"><span data-role="label">B</span></div>
+                </div>
+              </li>
             </ul>
           </div>
         </div>
@@ -132,31 +236,60 @@
           <div class="tree tree-expanded-2">
             <ul>
               <li>
-                <div data-role="node"><div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+                <div data-role="node">
+                  <div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span
+                      class="icon icon-chevron-down"></span></span>
+                </div>
                 <div data-role="children">
                   <ul>
                     <li>
-                      <div data-role="node"><div data-role="content"><span data-role="label">A-1</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+                      <div data-role="node">
+                        <div data-role="content"><span data-role="label">A-1</span></div><span data-role="arrow"><span
+                            class="icon icon-chevron-down"></span></span>
+                      </div>
                       <div data-role="children">
                         <ul>
                           <li>
-                            <div data-role="node"><div data-role="content"><span data-role="label">A-1-1</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+                            <div data-role="node">
+                              <div data-role="content"><span data-role="label">A-1-1</span></div><span
+                                data-role="arrow"><span class="icon icon-chevron-down"></span></span>
+                            </div>
                             <div data-role="children">
                               <ul>
-                                <li><div data-role="node"><div data-role="content"><span data-role="label">A-1-1-1</span></div></div></li>
-                                <li><div data-role="node"><div data-role="content"><span data-role="label">A-1-1-2</span></div></div></li>
+                                <li>
+                                  <div data-role="node">
+                                    <div data-role="content"><span data-role="label">A-1-1-1</span></div>
+                                  </div>
+                                </li>
+                                <li>
+                                  <div data-role="node">
+                                    <div data-role="content"><span data-role="label">A-1-1-2</span></div>
+                                  </div>
+                                </li>
                               </ul>
                             </div>
                           </li>
-                          <li><div data-role="node"><div data-role="content"><span data-role="label">A-1-2</span></div></div></li>
+                          <li>
+                            <div data-role="node">
+                              <div data-role="content"><span data-role="label">A-1-2</span></div>
+                            </div>
+                          </li>
                         </ul>
                       </div>
                     </li>
-                    <li><div data-role="node"><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                    <li>
+                      <div data-role="node">
+                        <div data-role="content"><span data-role="label">A-2</span></div>
+                      </div>
+                    </li>
                   </ul>
                 </div>
               </li>
-              <li><div data-role="node"><div data-role="content"><span data-role="label">B</span></div></div></li>
+              <li>
+                <div data-role="node">
+                  <div data-role="content"><span data-role="label">B</span></div>
+                </div>
+              </li>
             </ul>
           </div>
         </div>
@@ -165,39 +298,75 @@
           <div class="tree tree-expanded-3">
             <ul>
               <li>
-                <div data-role="node"><div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+                <div data-role="node">
+                  <div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span
+                      class="icon icon-chevron-down"></span></span>
+                </div>
                 <div data-role="children">
                   <ul>
                     <li>
-                      <div data-role="node"><div data-role="content"><span data-role="label">A-1</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+                      <div data-role="node">
+                        <div data-role="content"><span data-role="label">A-1</span></div><span data-role="arrow"><span
+                            class="icon icon-chevron-down"></span></span>
+                      </div>
                       <div data-role="children">
                         <ul>
                           <li>
-                            <div data-role="node"><div data-role="content"><span data-role="label">A-1-1</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+                            <div data-role="node">
+                              <div data-role="content"><span data-role="label">A-1-1</span></div><span
+                                data-role="arrow"><span class="icon icon-chevron-down"></span></span>
+                            </div>
                             <div data-role="children">
                               <ul>
                                 <li>
-                                  <div data-role="node"><div data-role="content"><span data-role="label">A-1-1-1</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+                                  <div data-role="node">
+                                    <div data-role="content"><span data-role="label">A-1-1-1</span></div><span
+                                      data-role="arrow"><span class="icon icon-chevron-down"></span></span>
+                                  </div>
                                   <div data-role="children">
                                     <ul>
-                                      <li><div data-role="node"><div data-role="content"><span data-role="label">A-1-1-1-1</span></div></div></li>
-                                      <li><div data-role="node"><div data-role="content"><span data-role="label">A-1-1-1-2</span></div></div></li>
+                                      <li>
+                                        <div data-role="node">
+                                          <div data-role="content"><span data-role="label">A-1-1-1-1</span></div>
+                                        </div>
+                                      </li>
+                                      <li>
+                                        <div data-role="node">
+                                          <div data-role="content"><span data-role="label">A-1-1-1-2</span></div>
+                                        </div>
+                                      </li>
                                     </ul>
                                   </div>
                                 </li>
-                                <li><div data-role="node"><div data-role="content"><span data-role="label">A-1-1-2</span></div></div></li>
+                                <li>
+                                  <div data-role="node">
+                                    <div data-role="content"><span data-role="label">A-1-1-2</span></div>
+                                  </div>
+                                </li>
                               </ul>
                             </div>
                           </li>
-                          <li><div data-role="node"><div data-role="content"><span data-role="label">A-1-2</span></div></div></li>
+                          <li>
+                            <div data-role="node">
+                              <div data-role="content"><span data-role="label">A-1-2</span></div>
+                            </div>
+                          </li>
                         </ul>
                       </div>
                     </li>
-                    <li><div data-role="node"><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                    <li>
+                      <div data-role="node">
+                        <div data-role="content"><span data-role="label">A-2</span></div>
+                      </div>
+                    </li>
                   </ul>
                 </div>
               </li>
-              <li><div data-role="node"><div data-role="content"><span data-role="label">B</span></div></div></li>
+              <li>
+                <div data-role="node">
+                  <div data-role="content"><span data-role="label">B</span></div>
+                </div>
+              </li>
             </ul>
           </div>
         </div>
@@ -212,16 +381,35 @@
       <div class="tree">
         <ul>
           <li>
-            <div data-role="node" class="tree-expanded"><div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+            <div data-role="node" class="tree-expanded">
+              <div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-1</span></div></div></li>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-1</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
-          <li><div data-role="node" class="tree-selected"><div data-role="content"><span data-role="label">B</span></div></div></li>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">C</span></div></div></li>
+          <li>
+            <div data-role="node" class="tree-selected">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">C</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -230,16 +418,35 @@
       <div class="tree">
         <ul>
           <li>
-            <div data-role="node" class="tree-expanded"><div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+            <div data-role="node" class="tree-expanded">
+              <div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-1</span></div></div></li>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-1</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
-          <li><div data-role="node" class="tree-active"><div data-role="content"><span data-role="label">B</span></div></div></li>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">C</span></div></div></li>
+          <li>
+            <div data-role="node" class="tree-active">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">C</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -248,16 +455,35 @@
       <div class="tree">
         <ul>
           <li>
-            <div data-role="node" class="tree-expanded"><div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+            <div data-role="node" class="tree-expanded">
+              <div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-1</span></div></div></li>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-1</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
-          <li><div data-role="node" class="tree-disabled"><div data-role="content"><span data-role="label">B</span></div></div></li>
-          <li><div data-role="node" class="tree-disabled"><div data-role="content"><span data-role="label">C</span></div></div></li>
+          <li>
+            <div data-role="node" class="tree-disabled">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node" class="tree-disabled">
+              <div data-role="content"><span data-role="label">C</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -266,16 +492,35 @@
       <div class="tree tree-hoverable">
         <ul>
           <li>
-            <div data-role="node" class="tree-expanded"><div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+            <div data-role="node" class="tree-expanded">
+              <div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-1</span></div></div></li>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-1</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">B</span></div></div></li>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">C</span></div></div></li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">C</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -303,12 +548,24 @@
                   </label>
                   <div data-role="children">
                     <ul>
-                      <li><div data-role="node"><div data-role="content"><span data-role="label">A-1-1</span></div></div></li>
-                      <li><div data-role="node"><div data-role="content"><span data-role="label">A-1-2</span></div></div></li>
+                      <li>
+                        <div data-role="node">
+                          <div data-role="content"><span data-role="label">A-1-1</span></div>
+                        </div>
+                      </li>
+                      <li>
+                        <div data-role="node">
+                          <div data-role="content"><span data-role="label">A-1-2</span></div>
+                        </div>
+                      </li>
                     </ul>
                   </div>
                 </li>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
@@ -320,11 +577,19 @@
             </label>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">B-1</span></div></div></li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">B-1</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">C</span></div></div></li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">C</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -333,18 +598,36 @@
       <div class="tree">
         <ul>
           <li>
-            <div data-role="node" class="tree-expanded"><div data-role="content"><span data-role="label">
-              <input value="A" />
-            </span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+            <div data-role="node" class="tree-expanded">
+              <div data-role="content"><span data-role="label">
+                  <input value="A" />
+                </span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-1</span></div></div></li>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-1</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">B</span></div></div></li>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">C</span></div></div></li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">C</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -353,16 +636,35 @@
       <div class="tree">
         <ul>
           <li>
-            <div data-role="node" class="tree-expanded"><label class="check"><input type="checkbox"/></label><div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+            <div data-role="node" class="tree-expanded"><label class="check"><input type="checkbox" /></label>
+              <div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><label class="check"><input type="checkbox"/></label><div data-role="content"><span data-role="label">A-1</span></div></div></li>
-                <li><div data-role="node"><label class="check"><input type="checkbox" checked /></label><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                <li>
+                  <div data-role="node"><label class="check"><input type="checkbox" /></label>
+                    <div data-role="content"><span data-role="label">A-1</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node"><label class="check"><input type="checkbox" checked /></label>
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
-          <li><div data-role="node"><label class="check"><input type="checkbox"/></label><div data-role="content"><span data-role="label">B</span></div></div></li>
-          <li><div data-role="node"><label class="check"><input type="checkbox"/></label><div data-role="content"><span data-role="label">C</span></div></div></li>
+          <li>
+            <div data-role="node"><label class="check"><input type="checkbox" /></label>
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node"><label class="check"><input type="checkbox" /></label>
+              <div data-role="content"><span data-role="label">C</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -371,28 +673,49 @@
       <div class="tree">
         <ul>
           <li>
-            <div data-role="node" class="tree-expanded"><div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
-            <div data-role="note"><div data-role="content">This is apple</div></div>
+            <div data-role="node" class="tree-expanded">
+              <div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span>
+            </div>
+            <div data-role="note">
+              <div data-role="content">This is apple</div>
+            </div>
             <div data-role="children">
               <ul>
                 <li>
-                  <div data-role="node"><div data-role="content"><span data-role="label">A-1</span></div></div>
-                  <div data-role="note"><div data-role="content">This is apple-1</div></div>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-1</span></div>
+                  </div>
+                  <div data-role="note">
+                    <div data-role="content">This is apple-1</div>
+                  </div>
                 </li>
                 <li>
-                  <div data-role="node"><div data-role="content"><span data-role="label">A-2</span></div></div>
-                  <div data-role="note"><div data-role="content">This is apple-2</div></div>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                  <div data-role="note">
+                    <div data-role="content">This is apple-2</div>
+                  </div>
                 </li>
               </ul>
             </div>
           </li>
           <li>
-            <div data-role="node"><div data-role="content"><span data-role="label">B</span></div></div>
-            <div data-role="note"><div data-role="content">This is banana</div></div>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+            <div data-role="note">
+              <div data-role="content">This is banana</div>
+            </div>
           </li>
           <li>
-            <div data-role="node"><div data-role="content"><span data-role="label">C</span></div></div>
-            <div data-role="note"><div data-role="content">This is cherry</div></div>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">C</span></div>
+            </div>
+            <div data-role="note">
+              <div data-role="content">This is cherry</div>
+            </div>
           </li>
         </ul>
       </div>
@@ -416,45 +739,93 @@
             </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-1</span></div></div></li>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-1</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">B</span></div></div></li>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">C</span></div></div></li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">C</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
     <div>
       <h3>Arrow position (first child)</h3>
-      <p>All <code>data-role="node"</code> elements should carry a <code>data-role="arrow"</code> child — even leaf nodes — to keep indentation consistent.</p>
+      <p>All <code>data-role="node"</code> elements should carry a <code>data-role="arrow"</code> child — even leaf
+        nodes — to keep indentation consistent.</p>
       <div class="tree">
         <ul>
           <li>
-            <div data-role="node" class="tree-expanded"><span data-role="arrow"><span class="icon icon-chevron-down"></span></span><div data-role="content"><span data-role="label">A</span></div></div>
+            <div data-role="node" class="tree-expanded"><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span>
+              <div data-role="content"><span data-role="label">A</span></div>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><span data-role="arrow"></span><div data-role="content"><span data-role="label">A-1</span></div></div></li>
-                <li><div data-role="node"><span data-role="arrow"></span><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                <li>
+                  <div data-role="node"><span data-role="arrow"></span>
+                    <div data-role="content"><span data-role="label">A-1</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node"><span data-role="arrow"></span>
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
           <li>
-            <div data-role="node"><span data-role="arrow"><span class="icon icon-chevron-down"></span></span><div data-role="content"><span data-role="label">B</span></div></div>
+            <div data-role="node"><span data-role="arrow"><span class="icon icon-chevron-down"></span></span>
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><span data-role="arrow"></span><div data-role="content"><span data-role="label">B-1</span></div></div></li>
-                <li><div data-role="node"><span data-role="arrow"></span><div data-role="content"><span data-role="label">B-2</span></div></div></li>
+                <li>
+                  <div data-role="node"><span data-role="arrow"></span>
+                    <div data-role="content"><span data-role="label">B-1</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node"><span data-role="arrow"></span>
+                    <div data-role="content"><span data-role="label">B-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
           <li>
-            <div data-role="node"><span data-role="arrow"><span class="icon icon-chevron-down"></span></span><div data-role="content"><span data-role="label">C</span></div></div>
+            <div data-role="node"><span data-role="arrow"><span class="icon icon-chevron-down"></span></span>
+              <div data-role="content"><span data-role="label">C</span></div>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><span data-role="arrow"></span><div data-role="content"><span data-role="label">C-1</span></div></div></li>
-                <li><div data-role="node"><span data-role="arrow"></span><div data-role="content"><span data-role="label">C-2</span></div></div></li>
+                <li>
+                  <div data-role="node"><span data-role="arrow"></span>
+                    <div data-role="content"><span data-role="label">C-1</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node"><span data-role="arrow"></span>
+                    <div data-role="content"><span data-role="label">C-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
@@ -466,43 +837,84 @@
       <div class="tree tree-hoverable tree-padded" style="border:1px solid #ebebeb;border-radius:12px;">
         <ul>
           <li>
-            <div data-role="node" class="tree-expanded"><div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+            <div data-role="node" class="tree-expanded">
+              <div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-1</span></div></div></li>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-1</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">B</span></div></div></li>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">C</span></div></div></li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">C</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
   </div>
 
   <h2 id="group">Grouping</h2>
-  <p>The group's label indentation aligns with its child nodes. Groups use <code>div[data-role="group"]</code> as a non-selectable section header.</p>
+  <p>The group's label indentation aligns with its child nodes. Groups use <code>div[data-role="group"]</code> as a
+    non-selectable section header.</p>
   <div class="section">
     <div>
       <h3>Progressive li padding indent</h3>
       <div class="tree tree-hoverable tree-padded tree-expanded-all">
         <ul>
           <li>
-            <div data-role="node"><div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-1</span></div></div></li>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-1</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
           <li>
-            <div data-role="group"><div data-role="content">Group</div></div>
+            <div data-role="group">
+              <div data-role="content">Group</div>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">B</span></div></div></li>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">C</span></div></div></li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">B</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">C</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
@@ -515,20 +927,41 @@
       <div class="tree tree-hoverable tree-padded tree-indent-dedicated">
         <ul>
           <li style="--tree-level:0;">
-            <div data-role="node" class="tree-expanded"><span data-role="indent"></span><div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+            <div data-role="node" class="tree-expanded"><span data-role="indent"></span>
+              <div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span>
+            </div>
             <div data-role="children">
               <ul>
-                <li style="--tree-level:1;"><div data-role="node"><span data-role="indent"></span><div data-role="content"><span data-role="label">A-1</span></div></div></li>
-                <li style="--tree-level:1;"><div data-role="node"><span data-role="indent"></span><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                <li style="--tree-level:1;">
+                  <div data-role="node"><span data-role="indent"></span>
+                    <div data-role="content"><span data-role="label">A-1</span></div>
+                  </div>
+                </li>
+                <li style="--tree-level:1;">
+                  <div data-role="node"><span data-role="indent"></span>
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
           <li style="--tree-level:0;">
-            <div data-role="group"><span data-role="indent"></span><div data-role="content">Group</div></div>
+            <div data-role="group"><span data-role="indent"></span>
+              <div data-role="content">Group</div>
+            </div>
             <div data-role="children">
               <ul>
-                <li style="--tree-level:0;"><div data-role="node"><span data-role="indent"></span><div data-role="content"><span data-role="label">B</span></div></div></li>
-                <li style="--tree-level:0;"><div data-role="node"><span data-role="indent"></span><div data-role="content"><span data-role="label">C</span></div></div></li>
+                <li style="--tree-level:0;">
+                  <div data-role="node"><span data-role="indent"></span>
+                    <div data-role="content"><span data-role="label">B</span></div>
+                  </div>
+                </li>
+                <li style="--tree-level:0;">
+                  <div data-role="node"><span data-role="indent"></span>
+                    <div data-role="content"><span data-role="label">C</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
@@ -543,8 +976,16 @@
       <h3>Default</h3>
       <div class="tree tree-expanded-all">
         <ul>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">A</span></div></div></li>
-          <li><div data-role="node" class="tree-selected"><div data-role="content"><span data-role="label">B</span></div></div></li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">A</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node" class="tree-selected">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -552,8 +993,16 @@
       <h3>Square (<code>.tree-square</code>)</h3>
       <div class="tree tree-square tree-expanded-all">
         <ul>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">A</span></div></div></li>
-          <li><div data-role="node" class="tree-selected"><div data-role="content"><span data-role="label">B</span></div></div></li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">A</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node" class="tree-selected">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -561,8 +1010,16 @@
       <h3>Rounded (<code>.tree-rounded</code>)</h3>
       <div class="tree tree-rounded tree-expanded-all">
         <ul>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">A</span></div></div></li>
-          <li><div data-role="node" class="tree-selected"><div data-role="content"><span data-role="label">B</span></div></div></li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">A</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node" class="tree-selected">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -570,8 +1027,16 @@
       <h3>Pill (<code>.tree-pill</code>)</h3>
       <div class="tree tree-pill tree-expanded-all">
         <ul>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">A</span></div></div></li>
-          <li><div data-role="node" class="tree-selected"><div data-role="content"><span data-role="label">B</span></div></div></li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">A</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node" class="tree-selected">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -584,15 +1049,30 @@
       <div class="tree tree-hoverable tree-tight tree-expanded-all">
         <ul>
           <li>
-            <div data-role="node"><div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-1</span></div></div></li>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-1</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
-          <li><div data-role="node" class="tree-active"><div data-role="content"><span data-role="label">B</span></div></div></li>
+          <li>
+            <div data-role="node" class="tree-active">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -601,15 +1081,30 @@
       <div class="tree tree-hoverable tree-snug tree-expanded-all">
         <ul>
           <li>
-            <div data-role="node"><div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-1</span></div></div></li>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-1</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
-          <li><div data-role="node" class="tree-active"><div data-role="content"><span data-role="label">B</span></div></div></li>
+          <li>
+            <div data-role="node" class="tree-active">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -618,15 +1113,30 @@
       <div class="tree tree-hoverable tree-compact tree-expanded-all">
         <ul>
           <li>
-            <div data-role="node"><div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-1</span></div></div></li>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-1</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
-          <li><div data-role="node" class="tree-active"><div data-role="content"><span data-role="label">B</span></div></div></li>
+          <li>
+            <div data-role="node" class="tree-active">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -635,15 +1145,30 @@
       <div class="tree tree-hoverable tree-relaxed tree-expanded-all">
         <ul>
           <li>
-            <div data-role="node"><div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-1</span></div></div></li>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-1</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
-          <li><div data-role="node" class="tree-active"><div data-role="content"><span data-role="label">B</span></div></div></li>
+          <li>
+            <div data-role="node" class="tree-active">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -652,15 +1177,30 @@
       <div class="tree tree-hoverable tree-loose tree-expanded-all">
         <ul>
           <li>
-            <div data-role="node"><div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-1</span></div></div></li>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-1</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
-          <li><div data-role="node" class="tree-active"><div data-role="content"><span data-role="label">B</span></div></div></li>
+          <li>
+            <div data-role="node" class="tree-active">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -673,37 +1213,74 @@
       <div class="tree tree-hoverable tree-indent-cascading tree-expanded-all">
         <ul>
           <li>
-            <div data-role="node"><div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node" class="tree-selected"><div data-role="content"><span data-role="label">A-1</span></div></div></li>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                <li>
+                  <div data-role="node" class="tree-selected">
+                    <div data-role="content"><span data-role="label">A-1</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">B</span></div></div></li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
     <div>
-      <h3>Dedicated (<code>.tree-indent-dedicated</code>) — requires <code>--tree-level</code> and <code>span[data-role="indent"]</code></h3>
+      <h3>Dedicated (<code>.tree-indent-dedicated</code>) — requires <code>--tree-level</code> and
+        <code>span[data-role="indent"]</code></h3>
       <div class="tree tree-hoverable tree-indent-dedicated tree-expanded-all">
         <ul>
           <li style="--tree-level:0">
-            <div data-role="node"><span data-role="indent"></span><div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
-            <div data-role="note"><span data-role="indent"></span><div data-role="content">Apple note</div></div>
+            <div data-role="node"><span data-role="indent"></span>
+              <div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span>
+            </div>
+            <div data-role="note"><span data-role="indent"></span>
+              <div data-role="content">Apple note</div>
+            </div>
             <div data-role="children">
               <ul>
                 <li style="--tree-level:1">
-                  <div data-role="node" class="tree-selected"><span data-role="indent"></span><div data-role="content"><span data-role="label">A-1</span></div></div>
-                  <div data-role="note"><span data-role="indent"></span><div data-role="content">Apple-1 note</div></div>
+                  <div data-role="node" class="tree-selected"><span data-role="indent"></span>
+                    <div data-role="content"><span data-role="label">A-1</span></div>
+                  </div>
+                  <div data-role="note"><span data-role="indent"></span>
+                    <div data-role="content">Apple-1 note</div>
+                  </div>
                 </li>
-                <li style="--tree-level:1"><div data-role="node"><span data-role="indent"></span><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                <li style="--tree-level:1">
+                  <div data-role="node"><span data-role="indent"></span>
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
-          <li style="--tree-level:0"><div data-role="node"><span data-role="indent"></span><div data-role="content"><span data-role="label">B</span></div></div></li>
-          <li style="--tree-level:0"><div data-role="node"><span data-role="indent"></span><div data-role="content"><span data-role="label">C</span></div></div></li>
+          <li style="--tree-level:0">
+            <div data-role="node"><span data-role="indent"></span>
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
+          <li style="--tree-level:0">
+            <div data-role="node"><span data-role="indent"></span>
+              <div data-role="content"><span data-role="label">C</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -716,24 +1293,50 @@
       <div class="tree tree-btns tree-expanded-all">
         <ul>
           <li>
-            <div data-role="node" class="tree-expanded"><div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+            <div data-role="node" class="tree-expanded">
+              <div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span>
+            </div>
             <div data-role="children">
               <ul>
                 <li>
-                  <div data-role="node"><div data-role="content"><span data-role="label">A-1</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-1</span></div><span data-role="arrow"><span
+                        class="icon icon-chevron-down"></span></span>
+                  </div>
                   <div data-role="children">
                     <ul>
-                      <li><div data-role="node"><div data-role="content"><span data-role="label">A-1-1</span></div></div></li>
-                      <li><div data-role="node"><div data-role="content"><span data-role="label">A-1-2</span></div></div></li>
+                      <li>
+                        <div data-role="node">
+                          <div data-role="content"><span data-role="label">A-1-1</span></div>
+                        </div>
+                      </li>
+                      <li>
+                        <div data-role="node">
+                          <div data-role="content"><span data-role="label">A-1-2</span></div>
+                        </div>
+                      </li>
                     </ul>
                   </div>
                 </li>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
-          <li><div data-role="node" class="tree-selected"><div data-role="content"><span data-role="label">B</span></div></div></li>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">C</span></div></div></li>
+          <li>
+            <div data-role="node" class="tree-selected">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">C</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -742,25 +1345,139 @@
       <div class="tree tree-entries">
         <ul>
           <li>
-            <div data-role="node"><div data-role="content">
-              <span data-role="label">A</span>
-              <div data-role="custom">This is a custom node</div>
-            </div></div>
+            <div data-role="node">
+              <div data-role="content">
+                <span data-role="label">A</span>
+                <div data-role="custom">This is a custom node</div>
+              </div>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-1</span></div></div></li>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">A-2</span></div></div></li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-1</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
-          <li><div data-role="node" class="tree-selected"><div data-role="content">
-            <span data-role="label">B</span>
-            <div data-role="custom">This is a custom node</div>
-          </div></div></li>
-          <li><div data-role="node"><div data-role="content">
-            <span data-role="label">C</span>
-            <div data-role="custom">This is a custom node</div>
-          </div></div></li>
+          <li>
+            <div data-role="node" class="tree-selected">
+              <div data-role="content">
+                <span data-role="label">B</span>
+                <div data-role="custom">This is a custom node</div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node">
+              <div data-role="content">
+                <span data-role="label">C</span>
+                <div data-role="custom">This is a custom node</div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <h3>Lamp style (<code>.tree-lamp</code>)</h3>
+      <div class="tree tree-lamp tree-expanded-all">
+        <ul>
+          <li>
+            <div data-role="node" class="tree-expanded"><a href="##" data-role="content"><span
+                  data-role="label">A</span></a><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span></div>
+            <div data-role="children">
+              <ul>
+                <li>
+                  <div data-role="node"><a href="##" data-role="content"><span data-role="label">A-1</span></a><span
+                      data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+                  <div data-role="children">
+                    <ul>
+                      <li>
+                        <div data-role="node"><a href="##" data-role="content"><span data-role="label">A-1-1</span></a>
+                        </div>
+                      </li>
+                      <li>
+                        <div data-role="node"><a href="##" data-role="content"><span data-role="label">A-1-2</span></a>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node"><a href="##" data-role="content"><span data-role="label">A-2</span></a></div>
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div data-role="node" class="tree-selected"><a href="##" data-role="content"><span
+                  data-role="label">B</span></a></div>
+          </li>
+          <li>
+            <div data-role="node"><a href="##" data-role="content"><span data-role="label">C</span></a></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <h3>Lines style (<code>.tree-lines</code>)</h3>
+      <div class="tree tree-lines tree-expanded-all">
+        <ul>
+          <li>
+            <div data-role="node" class="tree-expanded">
+              <div data-role="content"><span data-role="label">A</span></div><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span>
+            </div>
+            <div data-role="children">
+              <ul>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-1</span></div><span data-role="arrow"><span
+                        class="icon icon-chevron-down"></span></span>
+                  </div>
+                  <div data-role="children">
+                    <ul>
+                      <li>
+                        <div data-role="node">
+                          <div data-role="content"><span data-role="label">A-1-1</span></div>
+                        </div>
+                      </li>
+                      <li>
+                        <div data-role="node">
+                          <div data-role="content"><span data-role="label">A-1-2</span></div>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">A-2</span></div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div data-role="node" class="tree-selected">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">C</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -772,8 +1489,16 @@
       <h3>Default (primary)</h3>
       <div class="tree">
         <ul>
-          <li><div data-role="node" class="tree-selected"><div data-role="content"><span data-role="label">A</span></div></div></li>
-          <li><div data-role="node" class="tree-active"><div data-role="content"><span data-role="label">B</span></div></div></li>
+          <li>
+            <div data-role="node" class="tree-selected">
+              <div data-role="content"><span data-role="label">A</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node" class="tree-active">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -781,8 +1506,16 @@
       <h3>Primary (<code>.tree-primary</code>)</h3>
       <div class="tree tree-primary">
         <ul>
-          <li><div data-role="node" class="tree-selected"><div data-role="content"><span data-role="label">A</span></div></div></li>
-          <li><div data-role="node" class="tree-active"><div data-role="content"><span data-role="label">B</span></div></div></li>
+          <li>
+            <div data-role="node" class="tree-selected">
+              <div data-role="content"><span data-role="label">A</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node" class="tree-active">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -790,8 +1523,16 @@
       <h3>Success (<code>.tree-success</code>)</h3>
       <div class="tree tree-success">
         <ul>
-          <li><div data-role="node" class="tree-selected"><div data-role="content"><span data-role="label">A</span></div></div></li>
-          <li><div data-role="node" class="tree-active"><div data-role="content"><span data-role="label">B</span></div></div></li>
+          <li>
+            <div data-role="node" class="tree-selected">
+              <div data-role="content"><span data-role="label">A</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node" class="tree-active">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -799,8 +1540,16 @@
       <h3>Warning (<code>.tree-warning</code>)</h3>
       <div class="tree tree-warning">
         <ul>
-          <li><div data-role="node" class="tree-selected"><div data-role="content"><span data-role="label">A</span></div></div></li>
-          <li><div data-role="node" class="tree-active"><div data-role="content"><span data-role="label">B</span></div></div></li>
+          <li>
+            <div data-role="node" class="tree-selected">
+              <div data-role="content"><span data-role="label">A</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node" class="tree-active">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -808,8 +1557,16 @@
       <h3>Error (<code>.tree-error</code>)</h3>
       <div class="tree tree-error">
         <ul>
-          <li><div data-role="node" class="tree-selected"><div data-role="content"><span data-role="label">A</span></div></div></li>
-          <li><div data-role="node" class="tree-active"><div data-role="content"><span data-role="label">B</span></div></div></li>
+          <li>
+            <div data-role="node" class="tree-selected">
+              <div data-role="content"><span data-role="label">A</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node" class="tree-active">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -817,8 +1574,16 @@
       <h3>Color + entries style</h3>
       <div class="tree tree-primary tree-entries">
         <ul>
-          <li><div data-role="node" class="tree-selected"><div data-role="content"><span data-role="label">A</span></div></div></li>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">B</span></div></div></li>
+          <li>
+            <div data-role="node" class="tree-selected">
+              <div data-role="content"><span data-role="label">A</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">B</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -831,32 +1596,65 @@
       <div class="tree tree-hoverable tree-rounded">
         <ul>
           <li>
-            <div data-role="node" class="tree-expanded"><div data-role="content"><span data-role="label">&#128193; src</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+            <div data-role="node" class="tree-expanded">
+              <div data-role="content"><span data-role="label">&#128193; src</span></div><span data-role="arrow"><span
+                  class="icon icon-chevron-down"></span></span>
+            </div>
             <div data-role="children">
               <ul>
                 <li>
-                  <div data-role="node" class="tree-expanded"><div data-role="content"><span data-role="label">&#128193; components</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+                  <div data-role="node" class="tree-expanded">
+                    <div data-role="content"><span data-role="label">&#128193; components</span></div><span
+                      data-role="arrow"><span class="icon icon-chevron-down"></span></span>
+                  </div>
                   <div data-role="children">
                     <ul>
-                      <li><div data-role="node"><div data-role="content"><span data-role="label">&#128196; Button.tsx</span></div></div></li>
-                      <li><div data-role="node"><div data-role="content"><span data-role="label">&#128196; Tree.tsx</span></div></div></li>
+                      <li>
+                        <div data-role="node">
+                          <div data-role="content"><span data-role="label">&#128196; Button.tsx</span></div>
+                        </div>
+                      </li>
+                      <li>
+                        <div data-role="node">
+                          <div data-role="content"><span data-role="label">&#128196; Tree.tsx</span></div>
+                        </div>
+                      </li>
                     </ul>
                   </div>
                 </li>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">&#128196; index.ts</span></div></div></li>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">&#128196; utils.ts</span></div></div></li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">&#128196; index.ts</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">&#128196; utils.ts</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
           <li>
-            <div data-role="node" class="tree-expanded"><div data-role="content"><span data-role="label">&#128193; public</span></div><span data-role="arrow"><span class="icon icon-chevron-down"></span></span></div>
+            <div data-role="node" class="tree-expanded">
+              <div data-role="content"><span data-role="label">&#128193; public</span></div><span
+                data-role="arrow"><span class="icon icon-chevron-down"></span></span>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><div data-role="content"><span data-role="label">&#128196; index.html</span></div></div></li>
+                <li>
+                  <div data-role="node">
+                    <div data-role="content"><span data-role="label">&#128196; index.html</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">&#128196; package.json</span></div></div></li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">&#128196; package.json</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -865,21 +1663,45 @@
       <div class="tree tree-hoverable tree-expanded-all">
         <ul>
           <li>
-            <div data-role="node"><label class="check"><input type="checkbox" checked /></label><div data-role="content"><span data-role="label">User management</span></div></div>
+            <div data-role="node"><label class="check"><input type="checkbox" checked /></label>
+              <div data-role="content"><span data-role="label">User management</span></div>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><label class="check"><input type="checkbox" checked /></label><div data-role="content"><span data-role="label">View users</span></div></div></li>
-                <li><div data-role="node"><label class="check"><input type="checkbox" /></label><div data-role="content"><span data-role="label">Edit users</span></div></div></li>
-                <li><div data-role="node"><label class="check"><input type="checkbox" /></label><div data-role="content"><span data-role="label">Delete users</span></div></div></li>
+                <li>
+                  <div data-role="node"><label class="check"><input type="checkbox" checked /></label>
+                    <div data-role="content"><span data-role="label">View users</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node"><label class="check"><input type="checkbox" /></label>
+                    <div data-role="content"><span data-role="label">Edit users</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node"><label class="check"><input type="checkbox" /></label>
+                    <div data-role="content"><span data-role="label">Delete users</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
           <li>
-            <div data-role="node"><label class="check"><input type="checkbox" /></label><div data-role="content"><span data-role="label">Role management</span></div></div>
+            <div data-role="node"><label class="check"><input type="checkbox" /></label>
+              <div data-role="content"><span data-role="label">Role management</span></div>
+            </div>
             <div data-role="children">
               <ul>
-                <li><div data-role="node"><label class="check"><input type="checkbox" /></label><div data-role="content"><span data-role="label">View roles</span></div></div></li>
-                <li><div data-role="node"><label class="check"><input type="checkbox" /></label><div data-role="content"><span data-role="label">Assign roles</span></div></div></li>
+                <li>
+                  <div data-role="node"><label class="check"><input type="checkbox" /></label>
+                    <div data-role="content"><span data-role="label">View roles</span></div>
+                  </div>
+                </li>
+                <li>
+                  <div data-role="node"><label class="check"><input type="checkbox" /></label>
+                    <div data-role="content"><span data-role="label">Assign roles</span></div>
+                  </div>
+                </li>
               </ul>
             </div>
           </li>
@@ -890,11 +1712,31 @@
       <h3>Tag filter (btns style)</h3>
       <div class="tree tree-btns tree-pill">
         <ul>
-          <li><div data-role="node" class="tree-selected"><div data-role="content"><span data-role="label">All</span></div></div></li>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">Frontend</span></div></div></li>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">Backend</span></div></div></li>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">DevOps</span></div></div></li>
-          <li><div data-role="node"><div data-role="content"><span data-role="label">Design</span></div></div></li>
+          <li>
+            <div data-role="node" class="tree-selected">
+              <div data-role="content"><span data-role="label">All</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">Frontend</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">Backend</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">DevOps</span></div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node">
+              <div data-role="content"><span data-role="label">Design</span></div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -902,22 +1744,38 @@
       <h3>Settings menu (entries style with colors)</h3>
       <div class="tree tree-entries tree-success">
         <ul>
-          <li><div data-role="node" class="tree-selected"><div data-role="content">
-            <span data-role="label"><b>General</b></span>
-            <div data-role="custom">Language, region, appearance</div>
-          </div></div></li>
-          <li><div data-role="node"><div data-role="content">
-            <span data-role="label"><b>Notifications</b></span>
-            <div data-role="custom">Email, push, in-app alerts</div>
-          </div></div></li>
-          <li><div data-role="node"><div data-role="content">
-            <span data-role="label"><b>Privacy</b></span>
-            <div data-role="custom">Data sharing and cookies</div>
-          </div></div></li>
-          <li><div data-role="node"><div data-role="content">
-            <span data-role="label"><b>Security</b></span>
-            <div data-role="custom">Password, 2FA, sessions</div>
-          </div></div></li>
+          <li>
+            <div data-role="node" class="tree-selected">
+              <div data-role="content">
+                <span data-role="label"><b>General</b></span>
+                <div data-role="custom">Language, region, appearance</div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node">
+              <div data-role="content">
+                <span data-role="label"><b>Notifications</b></span>
+                <div data-role="custom">Email, push, in-app alerts</div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node">
+              <div data-role="content">
+                <span data-role="label"><b>Privacy</b></span>
+                <div data-role="custom">Data sharing and cookies</div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div data-role="node">
+              <div data-role="content">
+                <span data-role="label"><b>Security</b></span>
+                <div data-role="custom">Password, 2FA, sessions</div>
+              </div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>

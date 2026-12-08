@@ -89,6 +89,7 @@
     --radius-2xl: 1rem;
     --drop-shadow-md: 0 3px 3px rgb(0 0 0 / 0.12);
     --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
@@ -1768,7 +1769,7 @@
     max-height: 100%;
     height: var(--tree-height);
     overflow: auto;
-    >ul, [data-role=children]>ul {
+    ul {
       list-style: none;
       margin-block-start: 0;
       margin-block-end: 0;
@@ -1790,7 +1791,7 @@
     [data-role=node]~[data-role=children]>ul>li {
       padding-inline-start: var(--tree-leading);
     }
-    &:where(.tree-btns) {
+    &:where(.tree-btns, .tree-lamp) {
       [data-role=node]~[data-role=children]>ul>li {
         padding-inline-start: 0;
       }
@@ -1798,11 +1799,11 @@
         padding-inline-start: var(--tree-leading);
       }
     }
-    :where([data-role=node]) ~ [data-role=children] {
+    :where([data-role=node])~[data-role=children] {
       display: grid;
-      grid-template-rows: minmax(0, 0fr);
       overflow: hidden;
-      transition: grid-template-rows var(--tree-children-duration) var(--default-transition-timing-function);
+      transition: grid-template-rows var(--duration-slow) var(--default-transition-timing-function);
+      grid-template-rows: minmax(0, 0fr);
     }
     li {
       --tree-note-padding: var(--tree-node-padding-x);
@@ -1814,8 +1815,13 @@
         color: var(--color-caption);
       }
     }
-    li>[data-role=node] {
+    &:where(:not(.tree-lamp)) li>[data-role=node] {
       border-radius: var(--tree-node-border-radius);
+    }
+    &:where(:not(.tree-lamp, .tree-lines)) li>[data-role=node] {
+      margin-block: 1px;
+    }
+    li>[data-role=node] {
       display: flex;
       align-items: center;
       gap: var(--tree-node-gap);
@@ -1824,7 +1830,6 @@
       line-height: var(--tree-leading);
       --: ;
       transition: var(--transition-all-normal);
-      margin-block: 1px;
       &:where(:not(.tree-selected, .tree-disabled)):hover {
         background-color: var(--tree-node-background-hover);
       }
@@ -1846,6 +1851,8 @@
         gap: var(--tree-node-gap);
         flex: auto;
         width: 0;
+        --: ;
+        transition: var(--transition-all-normal);
         >[data-role=label] {
           max-width: 100%;
           display: inline-flex;
@@ -2569,6 +2576,49 @@
       }
     }
   }
+  .tree-lines {
+    --tree-node-background-selected: inherit;
+    --tree-node-background-selected-hover: var(--color-primary-bg-hover);
+    --tree-node-color-selected: var(--tree-node-background-active);
+    [data-role=node]:where(:not(.tree-active))>a:hover {
+      color: var(--tree-node-color-selected);
+    }
+    &:where(.tree-hoverable) {
+      li>[data-role=node]:where(.tree-selected):hover {
+        background-color: var(--tree-node-background-selected-hover);
+      }
+    }
+    ul li::before {
+      width: auto;
+      height: auto;
+      border-radius: 0;
+      background-color: transparent;
+      inset-block-start: auto;
+      display: block;
+      content: '';
+      position: absolute;
+      inset-inline-start: calc(var(--tree-leading)/2);
+      top: 0;
+      bottom: 0;
+      border-inline-start: 1px solid var(--color-title-bd);
+    }
+    li::after {
+      display: block;
+      content: '';
+      position: absolute;
+      inset-inline-start: calc(var(--tree-leading)/2);
+      top: 50%;
+      width: calc(var(--tree-leading)/2);
+      border-top: 1px solid var(--color-title-bd);
+    }
+    li:last-child::before {
+      height: calc(var(--tree-leading)/2 + var(--tree-node-padding-y));
+      bottom: auto;
+    }
+    >ul>li::before, >ul>li::after {
+      display: none;
+    }
+  }
   .flag-ribbon {
     --flag-font-size: 12px;
     --flag-height: 96px;
@@ -3013,20 +3063,21 @@
     :where(&) {
       --bubble-width: fit-content;
       --bubble-height: fit-content;
-      --bubble-width-max: var(--max-width-safe-dynamic);
-      --bubble-height-max: var(--max-height-safe-dynamic);
+      --bubble-width-max: var(--max-width-safe-full);
+      --bubble-height-max: var(--max-height-safe-full);
       --bubble-background: var(--color-stage);
       --bubble-border-radius: 0px;
       --bubble-padding-x: 0;
       --bubble-padding-y: var(--bubble-padding-x);
-      --bubble-box-shadow: oklch(from var(--color-black) l c h / 0.12);
+      --bubble-box-shadow: var(--shadow-bubble);
       --bubble-display: block;
       --bubble-border-width: 1px;
       --bubble-border-color: var(--color-title-bd);
+      --bubble-margin-offset: 0;
       --bubble-arrow-size: calc(10px + round(down, calc(var(--bubble-border-radius)/8), 2px));
       --bubble-arrow-radius: 0;
       --bubble-arrow-offset: calc(2em + var(--bubble-border-radius) + var(--bubble-arrow-size));
-      --bubble-bridge-size: calc(var(--bubble-arrow-size)*0.75 + var(--bubble-border-width));
+      --bubble-bridge-size: calc(var(--bubble-margin-offset) + var(--bubble-arrow-size)*0.75 + var(--bubble-border-width));
       --bubble-margin-bridge: calc(var(--bubble-bridge-size) - var(--bubble-border-width));
       will-change: transform, opacity, width, height;
       contain: layout;
@@ -3040,7 +3091,7 @@
       border-radius: var(--bubble-border-radius);
       background: var(--bubble-background);
       color: var(--bubble-color, inherit);
-      filter: drop-shadow(2px 2px 6px var(--bubble-box-shadow));
+      filter: drop-shadow(var(--bubble-box-shadow));
       padding: var(--bubble-padding-y) var(--bubble-padding-x);
       margin-bottom: var(--bubble-margin-bridge);
       --: ;
@@ -4437,6 +4488,70 @@
       }
       &:where(:has(img[src=""]))::before, &:where(:has(img:not([src])))::before {
         content: var(--i18n-no-avatar);
+      }
+    }
+  }
+  .collapsible {
+    >[data-role=header] {
+      display: flex;
+      align-items: flex-start;
+      gap: calc(var(--spacing) * 2);
+      --: ;
+      transition: var(--transition-all-normal);
+      [data-role="toggle"] {
+        appearance: none;
+        outline: none;
+        position: absolute;
+        opacity: 0;
+      }
+      >[data-role=content] {
+        flex: auto;
+        width: 0;
+        display: flex;
+        align-items: flex-start;
+        gap: calc(var(--spacing) * 2);
+        --: ;
+        transition: var(--transition-all-normal);
+        >[data-role=label] {
+          max-width: 100%;
+          display: inline-flex;
+        }
+      }
+      >[data-role=arrow] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        --: ;
+        transition: var(--transition-all-normal);
+        width: 1lh;
+        height: 1lh;
+        border-radius: calc(var(--spacing) * 1);
+        opacity: 0.5;
+        &:hover {
+          background-color: var(--color-title-bg-hover);
+        }
+        >* {
+          --: ;
+          transition: var(--transition-all-normal);
+        }
+        >img, >svg {
+          max-width: 1lh;
+          max-height: 1lh;
+        }
+      }
+    }
+    >[data-role=body] {
+      display: grid;
+      overflow: hidden;
+      transition: grid-template-rows var(--duration-slow) var(--default-transition-timing-function);
+      grid-template-rows: minmax(0, 0fr);
+    }
+    &:has(>[data-role=header] input[data-role=toggle]:checked) {
+      >[data-role=body] {
+        grid-template-rows: minmax(0, 1fr);
+      }
+      >[data-role=header]>[data-role=arrow]>* {
+        rotate: 180deg;
       }
     }
   }
@@ -6174,6 +6289,7 @@
   }
   .bubble-center {
     margin: auto;
+    --bubble-margin-bridge: 0;
     &::after, &::before {
       display: none;
     }
@@ -9723,6 +9839,9 @@
     padding-inline-start: 0;
     >li {
       list-style-type: none;
+      &::before {
+        display: none;
+      }
     }
   }
   .reset-ul {
@@ -9732,6 +9851,9 @@
     padding-inline-start: 0;
     >li {
       list-style-type: none;
+      &::before {
+        display: none;
+      }
     }
   }
   .dialog-top-center {
@@ -10975,6 +11097,17 @@
     display: flex;
     gap: var(--comment-gap);
   }
+  .grid-collapsible-300 {
+    --tmp-grid-collapsible-duration: calc(1ms * 300);
+    display: grid;
+    overflow: hidden;
+    transition: grid-template-rows var(--tmp-grid-collapsible-duration) var(--default-transition-timing-function);
+  }
+  .grid-collapsible {
+    display: grid;
+    overflow: hidden;
+    transition: grid-template-rows var(--duration-slow) var(--default-transition-timing-function);
+  }
   .bookmark-gapped {
     background-color: var(--bookmark-item-background);
     &:where(:not(.bookmark-start, .bookmark-end)) {
@@ -11327,7 +11460,7 @@
     [data-role=node]~[data-role=children]>ul>li {
       padding-inline-start: var(--tree-leading);
     }
-    &:where(.tree-btns) {
+    &:where(.tree-btns, .tree-lamp) {
       li li {
         padding-inline-start: 0;
       }
@@ -11347,6 +11480,13 @@
   .bubble-fullscreen {
     --bubble-width: var(--bubble-width-max);
     --bubble-height: var(--bubble-height-max);
+    --bubble-margin-bridge: 0;
+    &::after, &::before {
+      display: none;
+    }
+  }
+  .bubble-detached {
+    --bubble-margin-bridge: 0;
     &::after, &::before {
       display: none;
     }
@@ -12248,6 +12388,24 @@
   .h-overlay {
     height: var(--default-height-overlay);
   }
+  .textarea-3 {
+    height: calc(1lh * 3 + var(--input-padding-y)*2);
+  }
+  .textarea-4 {
+    height: calc(1lh * 4 + var(--input-padding-y)*2);
+  }
+  .textarea-5 {
+    height: calc(1lh * 5 + var(--input-padding-y)*2);
+  }
+  .textarea-8 {
+    height: calc(1lh * 8 + var(--input-padding-y)*2);
+  }
+  .textarea-10 {
+    height: calc(1lh * 10 + var(--input-padding-y)*2);
+  }
+  .textarea-\[3\.5\] {
+    height: calc(1lh * 3.5 + var(--input-padding-y)*2);
+  }
   .size-safe-dynamic {
     max-height: var(--max-height-safe-dynamic);
     max-width: var(--max-width-safe-dynamic);
@@ -12841,6 +12999,10 @@
   .scale-in {
     --: ;
     scale: 1;
+  }
+  .scale-out {
+    --: ;
+    scale: 0.6;
   }
   .scale-up {
     --: ;
@@ -13574,6 +13736,12 @@
   }
   .grid-cols-4 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .grid-collapsible-off {
+    grid-template-rows: minmax(0, 0fr);
+  }
+  .grid-collapsible-on {
+    grid-template-rows: minmax(0, 1fr);
   }
   .flex-wrap {
     flex-wrap: wrap;
@@ -15198,6 +15366,31 @@
     }
     &:where(.swatch-plain) {
       border-width: 1px;
+    }
+  }
+  .tree-lamp {
+    --tree-node-background-selected: inherit;
+    --tree-node-background-selected-hover: var(--color-primary-bg-hover);
+    --tree-node-color-selected: var(--tree-node-background-active);
+    li>[data-role=node] {
+      padding-inline-start: 1rem;
+    }
+    [data-role=node]~[data-role=children]>ul:where(:not(empty)) {
+      padding-inline-start: 1rem;
+    }
+    [data-role=node]:where(:not(.tree-active))>a:hover {
+      color: var(--tree-node-color-selected);
+    }
+    li {
+      border-inline-start: 1px solid var(--color-title-bd);
+      &:where(:has(>.tree-selected)) {
+        border-color: var(--tree-node-color-selected);
+      }
+    }
+    &:where(.tree-hoverable) {
+      li>[data-role=node]:where(.tree-selected):hover {
+        background-color: var(--tree-node-background-selected-hover);
+      }
     }
   }
   .step-reverse {
@@ -19339,6 +19532,9 @@
   .bg-amber-500 {
     background-color: var(--color-amber-500);
   }
+  .bg-black {
+    background-color: var(--color-black);
+  }
   .bg-black\/40 {
     background-color: color-mix(in srgb, #000 40%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -22069,12 +22265,18 @@
     }
   }
   .tree-error {
-    --tree-node-background-selected: var(--color-error);
-    --tree-node-color-selected: oklch(from var(--color-error) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-    --tree-node-color-selected: var(--color-error-contrast);
+    &:where(:not(.tree-lamp, .tree-lines)) {
+      --tree-node-background-selected: var(--color-error);
+      --tree-node-color-selected: oklch(from var(--color-error) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
+      --tree-node-color-selected: var(--color-error-contrast);
+    }
     --tree-node-background-active: var(--color-error);
     --tree-node-color-active: oklch(from var(--color-error) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
     --tree-node-color-active: var(--color-error-contrast);
+    &:where(.tree-lamp, .tree-lines) {
+      --tree-node-background-selected-hover: oklch(from var(--color-error) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
+      --tree-node-background-selected-hover: var(--color-error-bg-hover);
+    }
     &:where(.tree-entries) {
       --tree-node-color-selected: currentColor;
       --tree-node-background-selected: oklch(from var(--color-error) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
@@ -22092,12 +22294,18 @@
     }
   }
   .tree-primary {
-    --tree-node-background-selected: var(--color-primary);
-    --tree-node-color-selected: oklch(from var(--color-primary) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-    --tree-node-color-selected: var(--color-primary-contrast);
+    &:where(:not(.tree-lamp, .tree-lines)) {
+      --tree-node-background-selected: var(--color-primary);
+      --tree-node-color-selected: oklch(from var(--color-primary) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
+      --tree-node-color-selected: var(--color-primary-contrast);
+    }
     --tree-node-background-active: var(--color-primary);
     --tree-node-color-active: oklch(from var(--color-primary) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
     --tree-node-color-active: var(--color-primary-contrast);
+    &:where(.tree-lamp, .tree-lines) {
+      --tree-node-background-selected-hover: oklch(from var(--color-primary) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
+      --tree-node-background-selected-hover: var(--color-primary-bg-hover);
+    }
     &:where(.tree-entries) {
       --tree-node-color-selected: currentColor;
       --tree-node-background-selected: oklch(from var(--color-primary) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
@@ -22115,12 +22323,18 @@
     }
   }
   .tree-success {
-    --tree-node-background-selected: var(--color-success);
-    --tree-node-color-selected: oklch(from var(--color-success) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-    --tree-node-color-selected: var(--color-success-contrast);
+    &:where(:not(.tree-lamp, .tree-lines)) {
+      --tree-node-background-selected: var(--color-success);
+      --tree-node-color-selected: oklch(from var(--color-success) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
+      --tree-node-color-selected: var(--color-success-contrast);
+    }
     --tree-node-background-active: var(--color-success);
     --tree-node-color-active: oklch(from var(--color-success) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
     --tree-node-color-active: var(--color-success-contrast);
+    &:where(.tree-lamp, .tree-lines) {
+      --tree-node-background-selected-hover: oklch(from var(--color-success) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
+      --tree-node-background-selected-hover: var(--color-success-bg-hover);
+    }
     &:where(.tree-entries) {
       --tree-node-color-selected: currentColor;
       --tree-node-background-selected: oklch(from var(--color-success) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
@@ -22138,12 +22352,18 @@
     }
   }
   .tree-warning {
-    --tree-node-background-selected: var(--color-warning);
-    --tree-node-color-selected: oklch(from var(--color-warning) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-    --tree-node-color-selected: var(--color-warning-contrast);
+    &:where(:not(.tree-lamp, .tree-lines)) {
+      --tree-node-background-selected: var(--color-warning);
+      --tree-node-color-selected: oklch(from var(--color-warning) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
+      --tree-node-color-selected: var(--color-warning-contrast);
+    }
     --tree-node-background-active: var(--color-warning);
     --tree-node-color-active: oklch(from var(--color-warning) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
     --tree-node-color-active: var(--color-warning-contrast);
+    &:where(.tree-lamp, .tree-lines) {
+      --tree-node-background-selected-hover: oklch(from var(--color-warning) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
+      --tree-node-background-selected-hover: var(--color-warning-bg-hover);
+    }
     &:where(.tree-entries) {
       --tree-node-color-selected: currentColor;
       --tree-node-background-selected: oklch(from var(--color-warning) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
@@ -22371,6 +22591,9 @@
     >*, &::after {
       opacity: 0;
     }
+  }
+  .poster-marker-hidden {
+    opacity: 0;
   }
   .dialog-alert {
     --dialog-opacity-backdrop: 0;
@@ -24004,16 +24227,34 @@
       box-shadow: inset calc(-1px * var(--direction-factor-1)) 0 0 0 var(--table-border-color);
     }
   }
+  .shadow-blue-500 {
+    --tw-shadow-color: oklch(62.3% 0.214 259.815);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-shadow-color: color-mix(in oklab, var(--color-blue-500) var(--tw-shadow-alpha), transparent);
+    }
+  }
   .shadow-blue-500\/50 {
     --tw-shadow-color: color-mix(in srgb, oklch(62.3% 0.214 259.815) 50%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-blue-500) 50%, transparent) var(--tw-shadow-alpha), transparent);
     }
   }
+  .shadow-green-500 {
+    --tw-shadow-color: oklch(72.3% 0.219 149.579);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-shadow-color: color-mix(in oklab, var(--color-green-500) var(--tw-shadow-alpha), transparent);
+    }
+  }
   .shadow-green-500\/40 {
     --tw-shadow-color: color-mix(in srgb, oklch(72.3% 0.219 149.579) 40%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-green-500) 40%, transparent) var(--tw-shadow-alpha), transparent);
+    }
+  }
+  .shadow-red-500 {
+    --tw-shadow-color: oklch(63.7% 0.237 25.331);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-shadow-color: color-mix(in oklab, var(--color-red-500) var(--tw-shadow-alpha), transparent);
     }
   }
   .shadow-red-500\/40 {
@@ -25101,6 +25342,10 @@
   .duration-slowest {
     --: ;
     transition-duration: var(--duration-slowest);
+  }
+  .ease-in-out {
+    --tw-ease: var(--ease-in-out);
+    transition-timing-function: var(--ease-in-out);
   }
   .ease-out {
     --tw-ease: var(--ease-out);
@@ -41872,6 +42117,20 @@
   .tree-square {
     --tree-node-border-radius: 0;
   }
+  .\[data-role\=main\]\:empty {
+    &:is(data-role=main) {
+      color: var(--color-caption);
+      font-size: 0.85rem;
+      flex-direction: column;
+      gap: 1em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      &::before {
+        content: attr(data-empty, var(--i18n-no-data));
+      }
+    }
+  }
   .\[\:where\(\.dialog\.dialog-close\)_\&\]\:animate-fly-out-start {
     :where(.dialog.dialog-close) & {
       --: ;
@@ -42095,36 +42354,9 @@
       }
     }
   }
-  kbd {
-    display: inline-flex;
-    vertical-align: middle;
-    user-select: none;
-  }
   article {
     overflow-wrap: break-word;
     hyphens: auto;
-  }
-  h1 {
-    line-height: var(--leading-tight);
-  }
-  h2, h3 {
-    line-height: var(--leading-snug);
-  }
-  h4, h5 {
-    line-height: var(--leading-compact);
-  }
-  h6 {
-    line-height: var(--leading-normal);
-  }
-  h1, h2, h3, h4, h5, h6 {
-    font-size: revert;
-    font-weight: revert;
-  }
-  :where([lang]:lang(zh)) h1, :where([lang]:lang(ja)) h1, :where([lang]:lang(ko)) h1 {
-    line-height: calc(var(--leading-tight) + 0.05);
-  }
-  :where([lang]:lang(zh)) h2, :where([lang]:lang(ja)) h2, :where([lang]:lang(ko)) h2, :where([lang]:lang(zh)) h3, :where([lang]:lang(ja)) h3, :where([lang]:lang(ko)) h3 {
-    line-height: calc(var(--leading-snug) + 0.05);
   }
   code, kbd, samp, pre {
     font-family: var(--default-mono-font-family, var(--font-mono));
@@ -42169,6 +42401,49 @@
   ::placeholder {
     color: var(--color-placeholder);
   }
+  hr {
+    border-color: var(--color-title-bd);
+  }
+  ruby>rt {
+    padding: 0 calc(var(--spacing) * 1);
+    font-size: 0.75em;
+  }
+  address {
+    font-style: normal;
+  }
+  time {
+    color: var(--color-description);
+    display: inline-block;
+  }
+  mark {
+    background-color: var(--color-highlight);
+  }
+}
+@layer base {
+  h1 {
+    line-height: var(--leading-tight);
+  }
+  h2, h3 {
+    line-height: var(--leading-snug);
+  }
+  h4, h5 {
+    line-height: var(--leading-compact);
+  }
+  h6 {
+    line-height: var(--leading-normal);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: revert;
+    font-weight: revert;
+  }
+  :where([lang]:lang(zh)) h1, :where([lang]:lang(ja)) h1, :where([lang]:lang(ko)) h1 {
+    line-height: calc(var(--leading-tight) + 0.05);
+  }
+  :where([lang]:lang(zh)) h2, :where([lang]:lang(ja)) h2, :where([lang]:lang(ko)) h2, :where([lang]:lang(zh)) h3, :where([lang]:lang(ja)) h3, :where([lang]:lang(ko)) h3 {
+    line-height: calc(var(--leading-snug) + 0.05);
+  }
+}
+@layer base {
   label {
     display: inline-flex;
     align-items: center;
@@ -42209,7 +42484,7 @@
   }
   textarea {
     --input-row-height: var(--default-height-input);
-    --input-padding-y: calc((var(--input-row-height) - var(--input-border-width)*2 - var(--input-font-size)*--theme(--leading-normal))/2);
+    --input-padding-y: calc((var(--input-row-height) - var(--input-border-width)*2 - var(--input-font-size) * var(--leading-normal))/2);
     padding-block: var(--input-padding-y);
     overflow: auto;
     vertical-align: top;
@@ -42585,6 +42860,23 @@
       }
     }
   }
+  form {
+    position: relative;
+  }
+  fieldset {
+    border: 1px solid var(--color-title-bd);
+    border-radius: calc(var(--spacing) * 4);
+    padding: var(--default-gap);
+    td {
+      padding: calc(var(--spacing) * 1);
+    }
+  }
+  legend {
+    padding: 0 calc(var(--spacing) * 2);
+    font-size: 0.75rem;
+  }
+}
+@layer base {
   meter {
     --meter-height: 0.375rem;
     --meter-track-bg: var(--color-title-bg-hover);
@@ -42612,6 +42904,8 @@
       background: var(--meter-step-3);
     }
   }
+}
+@layer base {
   progress, progress::-webkit-progress-bar, progress::-webkit-progress-value {
     border-radius: var(--progress-height);
   }
@@ -42639,24 +42933,69 @@
       border-radius: var(--progress-height);
     }
   }
-  form {
-    position: relative;
+}
+@layer base {
+  em:lang(zh) {
+    font-style: normal;
+    text-emphasis: filled circle;
+    text-emphasis-position: under right;
   }
-  fieldset {
-    border: 1px solid var(--color-title-bd);
-    border-radius: calc(var(--spacing) * 4);
-    padding: var(--default-gap);
-    td {
-      padding: calc(var(--spacing) * 1);
-    }
+  em:lang(ja) {
+    font-style: normal;
+    text-emphasis: filled circle;
+    text-emphasis-position: over right;
   }
-  legend {
-    padding: 0 calc(var(--spacing) * 2);
-    font-size: 0.75rem;
+  em:lang(ko), em:lang(ar), em:lang(hi), em:lang(fa), em:lang(ur), em:lang(ps), em:lang(mr), em:lang(ne), em:lang(bn), em:lang(pa), em:lang(gu), em:lang(ta), em:lang(te), em:lang(kn), em:lang(ml), em:lang(si), em:lang(th), em:lang(lo), em:lang(km), em:lang(my), em:lang(bo), em:lang(he), em:lang(am), em:lang(ti) {
+    font-style: normal;
+    font-weight: bolder;
   }
-  hr {
-    border-color: var(--color-title-bd);
+}
+@layer base {
+  em:lang(zh) {
+    font-style: normal;
+    text-emphasis: filled circle;
+    text-emphasis-position: under right;
   }
+  em:lang(ja) {
+    font-style: normal;
+    text-emphasis: filled circle;
+    text-emphasis-position: over right;
+  }
+  em:lang(ko), em:lang(ar), em:lang(hi), em:lang(fa), em:lang(ur), em:lang(ps), em:lang(mr), em:lang(ne), em:lang(bn), em:lang(pa), em:lang(gu), em:lang(ta), em:lang(te), em:lang(kn), em:lang(ml), em:lang(si), em:lang(th), em:lang(lo), em:lang(km), em:lang(my), em:lang(bo), em:lang(he), em:lang(am), em:lang(ti) {
+    font-style: normal;
+    font-weight: bolder;
+  }
+}
+@layer base {
+  em:lang(zh) {
+    font-style: normal;
+    text-emphasis: filled circle;
+    text-emphasis-position: under right;
+  }
+  em:lang(ja) {
+    font-style: normal;
+    text-emphasis: filled circle;
+    text-emphasis-position: over right;
+  }
+  em:lang(ko), em:lang(ar), em:lang(hi), em:lang(fa), em:lang(ur), em:lang(ps), em:lang(mr), em:lang(ne), em:lang(bn), em:lang(pa), em:lang(gu), em:lang(ta), em:lang(te), em:lang(kn), em:lang(ml), em:lang(si), em:lang(th), em:lang(lo), em:lang(km), em:lang(my), em:lang(bo), em:lang(he), em:lang(am), em:lang(ti) {
+    font-style: normal;
+    font-weight: bolder;
+  }
+}
+@layer base {
+  cite:lang(zh), cite:lang(ja), cite:lang(ko), cite:lang(hi), cite:lang(ar), cite:lang(fa), cite:lang(ur), cite:lang(ps), cite:lang(mr), cite:lang(ne), cite:lang(bn), cite:lang(pa), cite:lang(gu), cite:lang(ta), cite:lang(te), cite:lang(kn), cite:lang(ml), cite:lang(si), cite:lang(th), cite:lang(lo), cite:lang(km), cite:lang(my), cite:lang(bo), cite:lang(he), cite:lang(am), cite:lang(ti) {
+    font-style: normal;
+    text-decoration: 1px underline dashed;
+    text-underline-offset: .2em;
+  }
+}
+@layer base {
+  dfn:lang(zh), dfn:lang(ja), dfn:lang(ko), dfn:lang(hi), dfn:lang(ar), dfn:lang(fa), dfn:lang(ur), dfn:lang(ps), dfn:lang(mr), dfn:lang(ne), dfn:lang(bn), dfn:lang(pa), dfn:lang(gu), dfn:lang(ta), dfn:lang(te), dfn:lang(kn), dfn:lang(ml), dfn:lang(si), dfn:lang(th), dfn:lang(lo), dfn:lang(km), dfn:lang(my), dfn:lang(bo), dfn:lang(he), dfn:lang(am), dfn:lang(ti) {
+    font-style: normal;
+    font-weight: bolder;
+  }
+}
+@layer base {
   code {
     --code-color: currentColor;
     --code-background: var(--color-title-bg-active);
@@ -42670,6 +43009,8 @@
     gap: calc(var(--spacing) * 1);
     line-height: calc(1lh - 2px);
   }
+}
+@layer base {
   pre {
     --pre-font-size: var(--text-sm);
     --pre-background: var(--color-title-bg);
@@ -42692,6 +43033,8 @@
       min-height: var(--default-height-input);
     }
   }
+}
+@layer base {
   kbd {
     --kbd-color: var(--color-description);
     --kbd-font-size: var(--text-sm);
@@ -42702,6 +43045,8 @@
     --kbd-border-width: 1px;
     --kbd-padding-x: 0.5em;
     --kbd-border-radius: calc(var(--spacing) * 1);
+    vertical-align: middle;
+    user-select: none;
     font-size: var(--kbd-font-size);
     color: var(--kbd-color);
     line-height: var(--kbd-line-height);
@@ -42715,6 +43060,8 @@
     align-items: center;
     justify-content: center;
   }
+}
+@layer base {
   ol {
     list-style: revert;
   }
@@ -42739,6 +43086,8 @@
     inset-inline-start: calc(var(--list-padding-x)/-2);
     inset-block-start: calc((1lh - var(--list-dot-size))/2);
   }
+}
+@layer base {
   dl:where(:not(.reset-dl)) {
     --list-dot-size: calc(var(--spacing) * 1);
     --list-dot-background: var(--color-caption);
@@ -42772,6 +43121,8 @@
       margin-block-start: var(--list-gap);
     }
   }
+}
+@layer base {
   blockquote {
     --blockquote-background: var(--color-primary-bg);
     --blockquote-border-color: var(--color-primary-bd-active);
@@ -42783,43 +43134,8 @@
     padding: 0 var(--default-gap);
     margin: var(--default-gap) 0;
   }
-  cite:lang(zh), cite:lang(ja), cite:lang(ko), cite:lang(hi), cite:lang(ar), cite:lang(fa), cite:lang(ur), cite:lang(ps), cite:lang(mr), cite:lang(ne), cite:lang(bn), cite:lang(pa), cite:lang(gu), cite:lang(ta), cite:lang(te), cite:lang(kn), cite:lang(ml), cite:lang(si), cite:lang(th), cite:lang(lo), cite:lang(km), cite:lang(my), cite:lang(bo), cite:lang(he), cite:lang(am), cite:lang(ti) {
-    font-style: normal;
-    text-decoration: 1px underline dashed;
-    text-underline-offset: .2em;
-  }
-  em:lang(zh) {
-    font-style: normal;
-    text-emphasis: filled circle;
-    text-emphasis-position: under right;
-  }
-  em:lang(ja) {
-    font-style: normal;
-    text-emphasis: filled circle;
-    text-emphasis-position: over right;
-  }
-  em:lang(ko), em:lang(ar), em:lang(hi), em:lang(fa), em:lang(ur), em:lang(ps), em:lang(mr), em:lang(ne), em:lang(bn), em:lang(pa), em:lang(gu), em:lang(ta), em:lang(te), em:lang(kn), em:lang(ml), em:lang(si), em:lang(th), em:lang(lo), em:lang(km), em:lang(my), em:lang(bo), em:lang(he), em:lang(am), em:lang(ti) {
-    font-style: normal;
-    font-weight: bolder;
-  }
-  dfn:lang(zh), dfn:lang(ja), dfn:lang(ko), dfn:lang(hi), dfn:lang(ar), dfn:lang(fa), dfn:lang(ur), dfn:lang(ps), dfn:lang(mr), dfn:lang(ne), dfn:lang(bn), dfn:lang(pa), dfn:lang(gu), dfn:lang(ta), dfn:lang(te), dfn:lang(kn), dfn:lang(ml), dfn:lang(si), dfn:lang(th), dfn:lang(lo), dfn:lang(km), dfn:lang(my), dfn:lang(bo), dfn:lang(he), dfn:lang(am), dfn:lang(ti) {
-    font-style: normal;
-    font-weight: bolder;
-  }
-  ruby>rt {
-    padding: 0 calc(var(--spacing) * 1);
-    font-size: 0.75em;
-  }
-  address {
-    font-style: normal;
-  }
-  time {
-    color: var(--color-description);
-    display: inline-block;
-  }
-  mark {
-    background-color: var(--color-highlight);
-  }
+}
+@layer base {
   details {
     border: 1px solid var(--color-title-bd);
     border-radius: var(--default-border-radius);
@@ -42857,6 +43173,8 @@
       rotate: 180deg;
     }
   }
+}
+@layer base {
   dialog {
     --dialog-padding: var(--default-gap);
     --dialog-tools-margin: calc(var(--spacing) * 2);
@@ -42921,6 +43239,8 @@
       gap: 0.5em;
     }
   }
+}
+@layer base {
   table {
     --table-width: auto;
     --table-font-size: max(0.875rem, 14px);

@@ -2,6 +2,15 @@
 
 All changes to WispCSS including new features, updates, and removals are documented here.
 
+## [v1.0.10] - 2026-12-08
+
+#### Added
+- Added `tree-lamp` and `tree-lines` styles. 新增`tree-lamp`和`tree-lines`风格。
+- Added `textarea-*` utilities to control the height of a textarea, where `textarea-10` ≈ `rows=10`. 新增`textarea-*`，用来控制textarea的高度，`textarea-10`≈`row=10`。
+- Add `collapsible`: pure-CSS disclosure/accordion panel (checkbox / radio, default-open, nested). 新增`collapsible`组件：纯 CSS 展开/折叠面板，支持 checkbox 独立面板、radio 互斥手风琴、`checked` 默认展开与嵌套，见`examples/demo-collapsible.html`。
+- Added `grid-collapsible` / `grid-collapsible-*` / `grid-collapsible-on` / `grid-collapsible-off` utilities: grid row-height collapse container with a theme default duration, custom durations (integer ms or arbitrary time value) and on/off state classes. 新增 `grid-collapsible` / `grid-collapsible-*` / `grid-collapsible-on` / `grid-collapsible-off` 工具类：基于 grid 行高的折叠动画容器，默认使用主题慢速时长，`grid-collapsible-*` 支持整数毫秒或任意时长。
+
+
 ## [v1.0.9] - 2026-11-30
 
 #### Changed
@@ -13,6 +22,7 @@ All changes to WispCSS including new features, updates, and removals are documen
 - Add the `--default-full-gap` variable and the `size-safe-full`, `size-safe-viewport`, `size-safe-dynamic` utilities. 新增`--default-full-gap`变量，并新增`size-safe-full`、`size-safe-viewport`、`size-safe-dynamic`工具。
 - Add bubble size utilities: `bubble-scale` (1x default input width), `bubble-scale-*` (N倍), `bubble-full` (safe full width) and `bubble-fullscreen` (safe full width + height). `bubble-*` now also accepts numeric spacing / arbitrary length for width. 新增气泡尺寸工具类：`bubble-scale`（1 倍默认输入宽度）、`bubble-scale-*`（N 倍）、`bubble-full`（安全全宽）、`bubble-fullscreen`（安全全宽 + 全高）；`bubble-*` 同时支持数字间距/任意长度设置宽度。
 - Add explicit center anchor aliases `bubble-top-center` / `bubble-bottom-center` / `bubble-start-center` / `bubble-end-center`, equivalent to the bare direction classes (`bubble-top` / `bubble-bottom` / `bubble-start` / `bubble-end`) for neat anchor alignment. 新增显式居中对齐别名 `bubble-top-center` / `bubble-bottom-center` / `bubble-start-center` / `bubble-end-center`，与裸方向类（`bubble-top` / `bubble-bottom` / `bubble-start` / `bubble-end`）等价，仅用于锚点命名的工整对齐。
+- Add the `bubble-detached` behavior utility (hides the indicator arrow and hover bridge); `bubble-center` and `bubble-fullscreen` now reuse it internally (visual result unchanged). 新增 `bubble-detached` 行为工具类（隐藏指示箭头与悬浮桥接层）；`bubble-center` 与 `bubble-fullscreen` 改为内部复用该类，视觉结果不变。
 
 
 ## [v1.0.8] - 2026-11-28

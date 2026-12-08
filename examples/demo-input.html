@@ -19,6 +19,7 @@
       <li>Prefer combined utilities like <code>input-subtle-primary</code> over separate <code>input-subtle input-primary</code> — smaller CSS output.</li>
       <li>Variants: <code>input-subtle</code>, <code>input-ghost</code>, <code>input-underline</code>, <code>input-outline</code>.</li>
       <li>Sizes: <code>input-4</code> ~ <code>input-15</code> (row height increases by 1 spacing unit per step).</li>
+      <li>Textarea height: <code>textarea-*</code> — height = N × <code>1lh</code> (e.g. <code>textarea-4</code> ≈ 4 rows, <code>textarea-[3.5]</code> for fractions). Only affects <code>&lt;textarea&gt;</code>.</li>
       <li>Shapes: <code>input-pill</code>, <code>input-rounded</code>, <code>input-square</code>, <code>input-fluid</code>.</li>
       <li>Width: <code>input-scale</code>, <code>input-scale-*</code>, <code>input-ratio</code>, <code>input-ratio-*</code>, <code>input-full</code>.</li>
       <li>Colors: <code>input-*</code> dynamic utilities (e.g. <code>input-primary</code>, <code>input-error</code>, <code>input-teal-500</code>). Works with all variants as compound classes like <code>input-subtle-primary</code>.</li>
@@ -291,6 +292,28 @@
     <div>
       <h3>.input-full</h3>
       <input type="text" class="input-full" placeholder="Full width">
+    </div>
+  </div>
+
+  <h2 id="textarea-height">Textarea height (textarea-*)</h2>
+  <p>Height is calculated as <code>N × 1lh</code> (the current line-height), so it follows font size and the <code>input-N</code> presets. Only applies to <code>&lt;textarea&gt;</code>.</p>
+  <div class="section">
+    <div>
+      <h3>textarea-3 / textarea-5 / textarea-8</h3>
+      <textarea class="textarea-3" placeholder="textarea-3"></textarea>
+      <textarea class="textarea-5" placeholder="textarea-5"></textarea>
+      <textarea class="textarea-8" placeholder="textarea-8"></textarea>
+    </div>
+    <div>
+      <h3>textarea-[3.5] (fractional) and combined variants</h3>
+      <textarea class="textarea-[3.5]" placeholder="textarea-[3.5]"></textarea>
+      <textarea class="input-subtle textarea-4" placeholder="input-subtle textarea-4"></textarea>
+      <textarea class="input-underline textarea-4" placeholder="input-underline textarea-4"></textarea>
+    </div>
+    <div>
+      <h3>Adapts to size presets</h3>
+      <textarea class="input-6 textarea-4" placeholder="input-6 textarea-4"></textarea>
+      <textarea class="input-12 textarea-4" placeholder="input-12 textarea-4"></textarea>
     </div>
   </div>
 

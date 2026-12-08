@@ -37,6 +37,7 @@
       <li>Prefer shorthand compound variants like <code>bubble-outline-primary</code> over <code>bubble-outline bubble-primary</code> — smaller CSS output.</li>
       <li>Set custom radius via <code>--bubble-border-radius</code> on the element.</li>
       <li>Size classes: <code>bubble-scale</code> / <code>bubble-scale-*</code> / <code>bubble-full</code> / <code>bubble-fullscreen</code>; numeric widths via <code>bubble-64</code> or <code>bubble-[24rem]</code>.</li>
+      <li><code>bubble-detached</code> hides the arrow and hover bridge when the bubble no longer points at a host; combine it with <code>bubble-center</code> for a centered detached panel.</li>
     </ul>
   </div>
 
@@ -103,6 +104,19 @@
     <div>
       <h3>Center (no arrow)</h3>
       <div class="bubble-demo-box bubble bubble-center"><p class="p-4">Absolute centered, no arrow</p></div>
+    </div>
+  </div>
+
+  <h2 id="detached">Detached</h2>
+  <p><code>bubble-detached</code> hides the indicator arrow and hover bridge. Use it when the bubble no longer points at a host; combine it with <code>bubble-center</code> for a centered detached panel.</p>
+  <div class="section">
+    <div>
+      <h3>Detached (<code>.bubble-detached</code>) — no arrow / bridge</h3>
+      <div class="bubble-demo-box bubble bubble-detached"><p class="p-4">No arrow or hover bridge</p></div>
+    </div>
+    <div>
+      <h3>Detached + center (<code>.bubble-detached.bubble-center</code>)</h3>
+      <div class="bubble-demo-box bubble bubble-detached bubble-center"><p class="p-4">No arrow, centered</p></div>
     </div>
   </div>
 

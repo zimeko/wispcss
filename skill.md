@@ -220,6 +220,26 @@ Like Dropmenu but with a freeform `[data-role=panel]` instead of a fixed `ul/li`
 - Mode: `droppanel-inline`
 - Position: same 12 directions as Dropmenu (`droppanel-top` ~ `droppanel-end-bottom`)
 
+#### Collapsible (`src/collapsible.css` / `examples/demo-collapsible.html`)
+
+Pure-CSS disclosure / accordion panel driven by a hidden checkbox or radio — no JavaScript.
+
+```
+collapsible
+  ├── [data-role=header]      # <label> to make the whole row clickable, or <div> for arrow-only toggling
+  │     ├── [data-role=toggle]    # input[type=checkbox|radio], visually hidden
+  │     ├── [data-role=content]
+  │     │     └── [data-role=label]  # title, avatar, badge...
+  │     └── [data-role=arrow]       # <label> or <span>; icon rotates 180° when open
+  └── [data-role=body]        # grid rows 0fr -> 1fr height animation
+        └── <div>             # required inner wrapper
+```
+
+- Toggle: `checkbox` (independent panels) · `radio` + same `name` (mutually exclusive accordion)
+- Default open: add `checked` to the toggle input
+- Nested `collapsible` panels are supported inside `[data-role=body]`
+- Expansion relies on `:has(... :checked)`; requires a modern browser
+
 #### Step (`src/step.css` / `examples/demo-step.html`)
 
 ```

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link id="wispcss-css" rel="stylesheet" href="../dist/wispcss.css">
+  <link rel="stylesheet" href="./demo-styles.css">
+  <title>Collapsible - WispCSS Demo</title>
+</head>
+
+<body>
+  <h1>Collapsible Component</h1>
+  <p>Pure-CSS expand/collapse panel driven by a hidden checkbox or radio — no JavaScript required.</p>
+
+  <h2>Notes</h2>
+  <div class="section">
+    <ul>
+      <li>Roles: <code>[data-role=header]</code> · <code>[data-role=toggle]</code> · <code>[data-role=content]</code> · <code>[data-role=label]</code> · <code>[data-role=arrow]</code> · <code>[data-role=body]</code>.</li>
+      <li>Use <code>&lt;label data-role="header"&gt;</code> to make the whole row clickable; or keep <code>header</code> as a <code>&lt;div&gt;</code> and wrap only <code>[data-role=arrow]</code> in a <code>&lt;label&gt;</code>.</li>
+      <li><code>checked</code> on the toggle opens the panel by default. Radio inputs sharing a <code>name</code> form a mutually exclusive accordion.</li>
+      <li><code>[data-role=body]</code> needs one inner wrapper; the grid row animation (<code>0fr</code> → <code>1fr</code>) depends on it.</li>
+      <li>Style hooks: border/radius on <code>.collapsible</code>, padding on <code>[data-role=body] &gt; div</code>. Expansion uses <code>:has()</code>, so a modern browser is required.</li>
+    </ul>
+  </div>
+
+  <h2 id="basic">Basic (clickable header)</h2>
+  <div class="section">
+    <div>
+      <h3>Collapsed by default</h3>
+      <div class="collapsible">
+        <label data-role="header">
+          <input data-role="toggle" type="checkbox">
+          <div data-role="content"><span data-role="label">This is heading</span></div>
+          <span data-role="arrow"><span class="icon icon-chevron-down"></span></span>
+        </label>
+        <div data-role="body">
+          <div>Hello world!</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>Expanded by default (<code>checked</code>)</h3>
+      <div class="collapsible">
+        <label data-role="header">
+          <input data-role="toggle" type="checkbox" checked>
+          <div data-role="content"><span data-role="label">This is heading</span></div>
+          <span data-role="arrow"><span class="icon icon-chevron-down"></span></span>
+        </label>
+        <div data-role="body">
+          <div>Hello world!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="arrow">Arrow-only toggle</h2>
+  <div class="section">
+    <div>
+      <h3>Only the arrow is clickable</h3>
+      <div class="collapsible">
+        <div data-role="header">
+          <div data-role="content"><span data-role="label">This is heading</span></div>
+          <label data-role="arrow">
+            <span class="icon icon-chevron-down"></span>
+            <input data-role="toggle" type="checkbox" checked>
+          </label>
+        </div>
+        <div data-role="body">
+          <div>Hello world!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="rich">Rich header + default open</h2>
+  <div class="section">
+    <div>
+      <h3>Avatar, label and badge inside the header</h3>
+      <div class="collapsible">
+        <label data-role="header">
+          <input data-role="toggle" type="checkbox" checked>
+          <div data-role="content">
+            <span class="avatar avatar-6">X</span>
+            <span data-role="label">This is heading <span class="badge">3</span></span>
+          </div>
+          <span data-role="arrow"><span class="icon icon-chevron-down"></span></span>
+        </label>
+        <div data-role="body">
+          <div>Hello world!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <h2 id="minimal">Minimal markup</h2>
+  <div class="section">
+    <div>
+      <h3>No label span, no arrow</h3>
+      <div class="collapsible">
+        <label data-role="header">
+          <input data-role="toggle" type="checkbox" checked>
+          <div data-role="content">This is heading</div>
+        </label>
+        <div data-role="body">
+          <div>Hello world!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="styled">Styled panel</h2>
+  <div class="section">
+    <div>
+      <h3>Border, radius and padding via inline styles</h3>
+      <div class="collapsible" style="border:1px solid #ccc;border-radius:1rem;overflow:hidden;">
+        <label data-role="header" style="border-bottom:1px solid #ccc;padding-block:8px;padding-inline-start:1rem;padding-inline-end:0.5rem;">
+          <input data-role="toggle" type="checkbox">
+          <div data-role="content"><span data-role="label">This is heading</span></div>
+          <span data-role="arrow"><span class="icon icon-chevron-down"></span></span>
+        </label>
+        <div data-role="body">
+          <div style="padding:1rem;">Hello world!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="radio">Radio accordion</h2>
+  <div class="section">
+    <div>
+      <h3>Only one panel open at a time (same <code>name</code>)</h3>
+      <div>
+        <div class="collapsible">
+          <label data-role="header">
+            <input data-role="toggle" type="radio" name="collapsible-demo" checked>
+            <div data-role="content"><span data-role="label">This is heading</span></div>
+            <span data-role="arrow"><span class="icon icon-chevron-down"></span></span>
+          </label>
+          <div data-role="body">
+            <div>content 1</div>
+          </div>
+        </div>
+        <div class="collapsible">
+          <label data-role="header">
+            <input data-role="toggle" type="radio" name="collapsible-demo">
+            <div data-role="content"><span data-role="label">This is heading</span></div>
+            <span data-role="arrow"><span class="icon icon-chevron-down"></span></span>
+          </label>
+          <div data-role="body">
+            <div>content 2</div>
+          </div>
+        </div>
+        <div class="collapsible">
+          <label data-role="header">
+            <input data-role="toggle" type="radio" name="collapsible-demo">
+            <div data-role="content"><span data-role="label">This is heading</span></div>
+            <span data-role="arrow"><span class="icon icon-chevron-down"></span></span>
+          </label>
+          <div data-role="body">
+            <div>content 3</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="nested">Nested panels</h2>
+  <div class="section">
+    <div>
+      <h3>Collapsible inside a collapsible body</h3>
+      <div class="collapsible">
+        <label data-role="header">
+          <input data-role="toggle" type="checkbox" checked>
+          <div data-role="content">This is heading 1</div>
+        </label>
+        <div data-role="body">
+          <div>
+            Hello world 1
+            <div class="collapsible">
+              <label data-role="header">
+                <input data-role="toggle" type="checkbox" checked>
+                <div data-role="content">This is heading 2</div>
+              </label>
+              <div data-role="body">
+                <div>Hello world 2</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./demo-utils.js"></script>
+</body>
+
+</html>
+
