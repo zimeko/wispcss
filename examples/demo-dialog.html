@@ -227,9 +227,11 @@
         </div>
       </div>
       <div class="dialog-footer">
-        <div class="actions-end">
-          <button onclick="closeDialog('cd-basic')">Cancel</button>
-          <button class="btn-primary">Confirm</button>
+        <div class="actions">
+          <div class="actions-end">
+            <button onclick="closeDialog('cd-basic')">Cancel</button>
+            <button class="btn-primary">Confirm</button>
+          </div>
         </div>
       </div>
       <div class="dialog-note">This is a note</div>
@@ -238,10 +240,19 @@
 
   <h3>Positions</h3>
   <p>9 positions are supported, the default is <code>center</code>. <code>dialog-center</code> ===
-    <code>dialog-center-center</code>.</p>
+    <code>dialog-center-center</code>. Four edge shortcuts are also available:
+    <code>dialog-top</code> / <code>dialog-bottom</code> / <code>dialog-start</code> / <code>dialog-end</code>
+    (aliases of the matching center variants).
+  </p>
   <div class="section">
     <div>
       <button class="btn btn-primary" onclick="openDialog('cd-center')">center</button>
+    </div>
+    <div>
+      <button class="btn btn-primary" onclick="openDialog('cd-top')">top</button>
+      <button class="btn btn-primary" onclick="openDialog('cd-bottom')">bottom</button>
+      <button class="btn btn-primary" onclick="openDialog('cd-start')">start</button>
+      <button class="btn btn-primary" onclick="openDialog('cd-end')">end</button>
     </div>
     <div>
       <button class="btn btn-primary" onclick="openDialog('cd-top-start')">top-start</button>
@@ -273,7 +284,9 @@
         </div>
       </div>
       <div class="dialog-footer">
+        <div class="actions">
         <div class="actions-end"><button onclick="closeDialog('cd-center')">Close</button></div>
+        </div>
       </div>
     </div>
   </div>
@@ -290,7 +303,9 @@
         </div>
       </div>
       <div class="dialog-footer">
+        <div class="actions">
         <div class="actions-end"><button onclick="closeDialog('cd-top-start')">Close</button></div>
+        </div>
       </div>
     </div>
   </div>
@@ -307,7 +322,9 @@
         </div>
       </div>
       <div class="dialog-footer">
+        <div class="actions">
         <div class="actions-end"><button onclick="closeDialog('cd-top-center')">Close</button></div>
+        </div>
       </div>
     </div>
   </div>
@@ -324,7 +341,9 @@
         </div>
       </div>
       <div class="dialog-footer">
+        <div class="actions">
         <div class="actions-end"><button onclick="closeDialog('cd-top-end')">Close</button></div>
+        </div>
       </div>
     </div>
   </div>
@@ -342,7 +361,9 @@
         </div>
       </div>
       <div class="dialog-footer">
+        <div class="actions">
         <div class="actions-end"><button onclick="closeDialog('cd-center-start')">Close</button></div>
+        </div>
       </div>
     </div>
   </div>
@@ -359,7 +380,9 @@
         </div>
       </div>
       <div class="dialog-footer">
+        <div class="actions">
         <div class="actions-end"><button onclick="closeDialog('cd-center-center')">Close</button></div>
+        </div>
       </div>
     </div>
   </div>
@@ -376,7 +399,9 @@
         </div>
       </div>
       <div class="dialog-footer">
+        <div class="actions">
         <div class="actions-end"><button onclick="closeDialog('cd-center-end')">Close</button></div>
+        </div>
       </div>
     </div>
   </div>
@@ -393,7 +418,9 @@
         </div>
       </div>
       <div class="dialog-footer">
+        <div class="actions">
         <div class="actions-end"><button onclick="closeDialog('cd-bottom-start')">Close</button></div>
+        </div>
       </div>
     </div>
   </div>
@@ -410,7 +437,9 @@
         </div>
       </div>
       <div class="dialog-footer">
+        <div class="actions">
         <div class="actions-end"><button onclick="closeDialog('cd-bottom-center')">Close</button></div>
+        </div>
       </div>
     </div>
   </div>
@@ -427,18 +456,97 @@
         </div>
       </div>
       <div class="dialog-footer">
+        <div class="actions">
         <div class="actions-end"><button onclick="closeDialog('cd-bottom-end')">Close</button></div>
+        </div>
       </div>
     </div>
   </div>
 
 
 
+  <div id="cd-top" class="dialog dialog-top">
+    <div class="dialog-backdrop"></div>
+    <div class="dialog-wrapper">
+      <div class="dialog-header">
+        <div class="dialog-title">top (dialog-top-center)</div>
+      </div>
+      <div class="dialog-body">
+        <div class="dialog-content">
+          <p>Shortcut: dialog at the top-center edge.</p>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <div class="actions">
+        <div class="actions-end"><button onclick="closeDialog('cd-top')">Close</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cd-bottom" class="dialog dialog-bottom">
+    <div class="dialog-backdrop"></div>
+    <div class="dialog-wrapper">
+      <div class="dialog-header">
+        <div class="dialog-title">bottom (dialog-bottom-center)</div>
+      </div>
+      <div class="dialog-body">
+        <div class="dialog-content">
+          <p>Shortcut: dialog at the bottom-center edge.</p>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <div class="actions">
+        <div class="actions-end"><button onclick="closeDialog('cd-bottom')">Close</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cd-start" class="dialog dialog-start">
+    <div class="dialog-backdrop"></div>
+    <div class="dialog-wrapper">
+      <div class="dialog-header">
+        <div class="dialog-title">start (dialog-center-start)</div>
+      </div>
+      <div class="dialog-body">
+        <div class="dialog-content">
+          <p>Shortcut: vertically centered, aligned to the inline-start edge.</p>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <div class="actions">
+        <div class="actions-end"><button onclick="closeDialog('cd-start')">Close</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cd-end" class="dialog dialog-end">
+    <div class="dialog-backdrop"></div>
+    <div class="dialog-wrapper">
+      <div class="dialog-header">
+        <div class="dialog-title">end (dialog-center-end)</div>
+      </div>
+      <div class="dialog-body">
+        <div class="dialog-content">
+          <p>Shortcut: vertically centered, aligned to the inline-end edge.</p>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <div class="actions">
+        <div class="actions-end"><button onclick="closeDialog('cd-end')">Close</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <h3>Width</h3>
   <ul>
     <li><code>dialog-*</code> — any arbitrary width.</li>
     <li><code>dialog-scale-*</code> — proportional sizes based on <code>--default-width-input</code>;
-      <code>dialog-scale</code> equals the default width of <code>&lt;input type="text"></code>.</li>
+      <code>dialog-scale</code> equals the default width of <code>&lt;input type="text"></code>.
+    </li>
     <li><code>dialog-full</code> — full width (keeping safe side gaps).</li>
     <li>Without any width utility, the dialog width depends on its content.</li>
   </ul>
@@ -465,7 +573,9 @@
         </div>
       </div>
       <div class="dialog-footer">
+        <div class="actions">
         <div class="actions-end"><button onclick="closeDialog('cd-w-100')">Close</button></div>
+        </div>
       </div>
     </div>
   </div>
@@ -482,7 +592,9 @@
         </div>
       </div>
       <div class="dialog-footer">
+        <div class="actions">
         <div class="actions-end"><button onclick="closeDialog('cd-w-scale')">Close</button></div>
+        </div>
       </div>
     </div>
   </div>
@@ -499,7 +611,9 @@
         </div>
       </div>
       <div class="dialog-footer">
+        <div class="actions">
         <div class="actions-end"><button onclick="closeDialog('cd-w-scale-2')">Close</button></div>
+        </div>
       </div>
     </div>
   </div>
@@ -516,7 +630,9 @@
         </div>
       </div>
       <div class="dialog-footer">
+        <div class="actions">
         <div class="actions-end"><button onclick="closeDialog('cd-w-full')">Close</button></div>
+        </div>
       </div>
     </div>
   </div>
@@ -545,7 +661,9 @@
         </div>
       </div>
       <div class="dialog-footer">
+        <div class="actions">
         <div class="actions-end"><button onclick="closeDialog('cd-fullscreen')">Close</button></div>
+        </div>
       </div>
     </div>
   </div>
@@ -560,7 +678,7 @@
     </div>
   </div>
 
-  <div id="cd-confirm" class="dialog dialog-confirm">
+  <div id="cd-confirm" class="dialog dialog-confirm dialog-top-center">
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-body">
@@ -569,13 +687,15 @@
         </div>
       </div>
       <div class="dialog-footer">
+        <div class="actions">
         <div class="actions-end"><button onclick="closeDialog('cd-confirm')">Cancel</button><button
             class="btn-primary">OK</button></div>
+            </div>
       </div>
     </div>
   </div>
 
-  <div id="cd-alert" class="dialog dialog-alert">
+  <div id="cd-alert" class="dialog dialog-alert dialog-top-center">
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-body">
@@ -584,12 +704,14 @@
         </div>
       </div>
       <div class="dialog-footer">
+        <div class="actions">
         <div class="actions-end"><button class="btn-primary" onclick="closeDialog('cd-alert')">OK</button></div>
+        </div>
       </div>
     </div>
   </div>
 
-  <div id="cd-prompt" class="dialog dialog-prompt">
+  <div id="cd-prompt" class="dialog dialog-prompt dialog-top-center">
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-body">
@@ -598,8 +720,10 @@
         </div>
       </div>
       <div class="dialog-footer">
+        <div class="actions">
         <div class="actions-end"><button onclick="closeDialog('cd-prompt')">Cancel</button><button
             class="btn-primary">OK</button></div>
+            </div>
       </div>
     </div>
   </div>
@@ -624,7 +748,9 @@
         </div>
       </div>
       <div class="dialog-footer">
+        <div class="actions">
         <div class="actions-end"><button onclick="closeDialog('cd-tools-outside')">Close</button></div>
+        </div>
       </div>
     </div>
   </div>
@@ -649,17 +775,20 @@
             </div>
           </div>
           <div class="dialog-footer">
+            <div class="actions">
             <div class="actions-end"><button class="btn-primary"
                 onclick="closeDialog('cd-absolute-inner')">Close</button></div>
+                </div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  
- <h3>Full-size media</h3>
-  <p><code>dialog-media</code> displays a single media item (image, video or iframe). The <code>.dialog-body</code> padding becomes <code>0</code> so the media fills the dialog.</p>
+
+  <h3>Full-size media</h3>
+  <p><code>dialog-media</code> displays a single media item (image, video or iframe). The <code>.dialog-body</code>
+    padding becomes <code>0</code> so the media fills the dialog.</p>
   <div class="section">
     <button class="btn btn-primary" onclick="openDialog('cd-img')">A picture</button>
     <button class="btn btn-primary" onclick="openDialog('cd-video')">A video</button>
@@ -714,7 +843,8 @@
     animation is scoped to <code>.dialog-open</code>, while the exit animation is scoped to <code>.dialog-close</code> —
     since the two classes are mutually exclusive, the correct animation plays automatically.</p>
   <p><code>[:where(.dialog.dialog-open)_&]:animate-*-in</code> — enter ·
-    <code>[:where(.dialog.dialog-close)_&]:animate-*-out</code> — exit</p>
+    <code>[:where(.dialog.dialog-close)_&]:animate-*-out</code> — exit
+  </p>
   <p>See <a class="link" href="demo-animation.html">demo-animation.html</a> for more available animations.</p>
   <div class="section">
 
@@ -735,7 +865,9 @@
         </div>
       </div>
       <div class="dialog-footer">
+        <div class="actions">
         <div class="actions-end"><button class="btn-primary" onclick="closeDialog('cd-anim-scale')">OK</button></div>
+        </div>
       </div>
     </div>
   </div>
@@ -753,7 +885,9 @@
         </div>
       </div>
       <div class="dialog-footer">
+        <div class="actions">
         <div class="actions-end"><button class="btn-primary" onclick="closeDialog('cd-anim-fly')">OK</button></div>
+        </div>
       </div>
     </div>
   </div>
@@ -819,7 +953,8 @@
 
   <h3>Simplified structure</h3>
   <p><code>.dialog-title</code>, <code>.dialog-header</code>, <code>.dialog-tools</code>, <code>.dialog-footer</code>,
-    <code>.dialog-backdrop</code> and <code>.dialog-note</code> are all optional.</p>
+    <code>.dialog-backdrop</code> and <code>.dialog-note</code> are all optional.
+  </p>
   <div class="section">
     <button class="btn btn-primary" onclick="openDialog('cd-no-title')">No dialog-title</button>
     <button class="btn btn-primary" onclick="openDialog('cd-no-header')">No dialog-header</button>
@@ -839,7 +974,9 @@
         </div>
       </div>
       <div class="dialog-footer">
+        <div class="actions">
         <div class="actions-end"><button class="btn-primary" onclick="closeDialog('cd-no-title')">OK</button></div>
+        </div>
       </div>
     </div>
   </div>
@@ -854,7 +991,9 @@
         </div>
       </div>
       <div class="dialog-footer">
+        <div class="actions">
         <div class="actions-end"><button class="btn-primary" onclick="closeDialog('cd-no-header')">OK</button></div>
+        </div>
       </div>
     </div>
   </div>
@@ -872,7 +1011,9 @@
         </div>
       </div>
       <div class="dialog-footer">
+        <div class="actions">
         <div class="actions-end"><button class="btn-primary" onclick="closeDialog('cd-no-tools')">OK</button></div>
+        </div>
       </div>
     </div>
   </div>
@@ -902,7 +1043,9 @@
         </div>
       </div>
       <div class="dialog-footer">
+        <div class="actions">
         <div class="actions-end"><button class="btn-primary" onclick="closeDialog('cd-no-backdrop')">OK</button></div>
+        </div>
       </div>
     </div>
   </div>

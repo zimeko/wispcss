@@ -2,6 +2,15 @@
 
 All changes to WispCSS including new features, updates, and removals are documented here.
 
+## [v1.0.11] - 2026-12-10
+#### Added
+- Added the `masony` component. 新增`masony`组件。
+- Added `dialog-top` / `dialog-bottom` / `dialog-start` / `dialog-end` shortcut classes, aliases of `dialog-top-center` / `dialog-bottom-center` / `dialog-center-start` / `dialog-center-end`. 新增对话框位置快捷类 `dialog-top` / `dialog-bottom` / `dialog-start` / `dialog-end`，分别是 `dialog-top-center` / `dialog-bottom-center` / `dialog-center-start` / `dialog-center-end` 的别名。
+
+#### Fixed
+- The label node of the `tree` component now supports appending `ellipisis-*` to achieve multi-line ellipsis. `tree`组件的label节点支持追加`ellipisis-*`实现多行省略。
+
+
 ## [v1.0.10] - 2026-12-08
 
 #### Added
@@ -9,6 +18,7 @@ All changes to WispCSS including new features, updates, and removals are documen
 - Added `textarea-*` utilities to control the height of a textarea, where `textarea-10` ≈ `rows=10`. 新增`textarea-*`，用来控制textarea的高度，`textarea-10`≈`row=10`。
 - Add `collapsible`: pure-CSS disclosure/accordion panel (checkbox / radio, default-open, nested). 新增`collapsible`组件：纯 CSS 展开/折叠面板，支持 checkbox 独立面板、radio 互斥手风琴、`checked` 默认展开与嵌套，见`examples/demo-collapsible.html`。
 - Added `grid-collapsible` / `grid-collapsible-*` / `grid-collapsible-on` / `grid-collapsible-off` utilities: grid row-height collapse container with a theme default duration, custom durations (integer ms or arbitrary time value) and on/off state classes. 新增 `grid-collapsible` / `grid-collapsible-*` / `grid-collapsible-on` / `grid-collapsible-off` 工具类：基于 grid 行高的折叠动画容器，默认使用主题慢速时长，`grid-collapsible-*` 支持整数毫秒或任意时长。
+- Added `masonry` / `masonry-<cols>/<row>` / `masonry-cols-*` / `masonry-row-*` / `masonry-gap-*`: pure-CSS waterfall layout on a fine-grained grid row track, with per-child `--masonry-span`. 新增 `masonry` 瀑布流布局工具类：基于细粒度 grid 轨道，支持列数/轨道/间隙配置与子节点 `--masonry-span` 跨度，见 `examples/demo-masonry.html`。
 
 
 ## [v1.0.9] - 2026-11-30

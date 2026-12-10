@@ -1828,6 +1828,7 @@
       padding-inline: var(--tree-node-padding-x);
       padding-block: var(--tree-node-padding-y);
       line-height: var(--tree-leading);
+      min-height: calc(var(--tree-leading) + var(--tree-node-padding-y)*2);
       --: ;
       transition: var(--transition-all-normal);
       &:where(:not(.tree-selected, .tree-disabled)):hover {
@@ -1855,17 +1856,23 @@
         transition: var(--transition-all-normal);
         >[data-role=label] {
           max-width: 100%;
-          display: inline-flex;
           input {
             --input-width: var(--tree-input-width);
             --input-row-height: 100%;
             --input-border-radius: calc(var(--spacing) * 1);
             --input-padding-x: 0.4em;
           }
+          &:where(:has(input)) {
+            display: inline-flex;
+          }
           &:where(:not(:has(input))) {
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+            line-height: var(--leading-tight);
+            &:where(:not([class*="ellipsis-"])) {
+              display: inline-block;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+            }
           }
         }
         >[data-role=spacer] {
@@ -2410,9 +2417,9 @@
     position: relative;
     .gtable-cell:first-child {
       background-color: var(--color-stage);
-      position: sticky;
-      inset-inline-start: 0;
       z-index: 3;
+      position: sticky;
+      inset-inline-start: calc(calc(var(--spacing) * 1) * 0);
     }
     &:where(:not(:has(.gtable-grid))) {
       .gtable-cell:first-child::before {
@@ -2438,9 +2445,9 @@
   .gtable-fixed-end {
     .gtable-cell:last-child {
       background-color: var(--color-stage);
-      position: sticky;
-      inset-inline-end: 0;
       z-index: 3;
+      position: sticky;
+      inset-inline-end: calc(calc(var(--spacing) * 1) * 0);
     }
     &:where(:not(:has(.gtable-grid))) {
       .gtable-cell:last-child::before {
@@ -2466,9 +2473,9 @@
   .table-fixed-end {
     th:last-child, td:last-child {
       background-color: var(--color-stage);
-      position: sticky;
-      inset-inline-end: 0;
       z-index: 3;
+      position: sticky;
+      inset-inline-end: calc(calc(var(--spacing) * 1) * 0);
     }
     th:last-child::before, td:last-child::before {
       content: '';
@@ -2580,6 +2587,7 @@
     --tree-node-background-selected: inherit;
     --tree-node-background-selected-hover: var(--color-primary-bg-hover);
     --tree-node-color-selected: var(--tree-node-background-active);
+    --tree-lines-style: solid;
     [data-role=node]:where(:not(.tree-active))>a:hover {
       color: var(--tree-node-color-selected);
     }
@@ -2600,7 +2608,7 @@
       inset-inline-start: calc(var(--tree-leading)/2);
       top: 0;
       bottom: 0;
-      border-inline-start: 1px solid var(--color-title-bd);
+      border-inline-start: 1px var(--tree-lines-style) var(--color-title-bd);
     }
     li::after {
       display: block;
@@ -2609,7 +2617,7 @@
       inset-inline-start: calc(var(--tree-leading)/2);
       top: 50%;
       width: calc(var(--tree-leading)/2);
-      border-top: 1px solid var(--color-title-bd);
+      border-top: 1px var(--tree-lines-style) var(--color-title-bd);
     }
     li:last-child::before {
       height: calc(var(--tree-leading)/2 + var(--tree-node-padding-y));
@@ -2866,9 +2874,9 @@
     thead th {
       background-color: var(--color-stage);
       box-shadow: inset 0 -1px 0 0 var(--table-wrapper-border-color);
-      position: sticky;
-      inset-block-start: 0;
       z-index: 3;
+      position: sticky;
+      inset-block-start: calc(calc(var(--spacing) * 1) * 0);
     }
     tbody tr:last-child {
       border-block-end: 1px solid var(--table-wrapper-border-color);
@@ -3488,6 +3496,45 @@
       inset-inline-start: calc(var(--spacing) * 3);
     }
   }
+  .tree-lamp {
+    --tree-node-background-selected: inherit;
+    --tree-node-background-selected-hover: var(--color-primary-bg-hover);
+    --tree-node-color-selected: var(--tree-node-background-active);
+    --tree-lamp-width: 1px;
+    --tree-lamp-gap: 1rem;
+    li>[data-role=node] {
+      padding-inline-start: var(--tree-lamp-gap);
+      &::before {
+        content: '';
+        display: block;
+        height: 100%;
+        width: var(--tree-lamp-width);
+        background-color: transparent;
+        position: absolute;
+        top: 0;
+        inset-inline-start: calc(-1*var(--tree-lamp-width));
+        --: ;
+        transition: var(--transition-all-normal);
+      }
+    }
+    [data-role=node]~[data-role=children]>ul:where(:not(empty)) {
+      padding-inline-start: var(--tree-lamp-gap);
+    }
+    [data-role=node]:where(:not(.tree-active))>a:hover {
+      color: var(--tree-node-color-selected);
+    }
+    li {
+      border-inline-start: var(--tree-lamp-width) solid var(--color-title-bd);
+      >.tree-selected::before {
+        background-color: var(--tree-node-color-selected);
+      }
+    }
+    &:where(.tree-hoverable) {
+      li>[data-role=node]:where(.tree-selected):hover {
+        background-color: var(--tree-node-background-selected-hover);
+      }
+    }
+  }
   .blockquote-card {
     --blockquote-border-color: var(--color-title-bd);
     position: relative;
@@ -3519,9 +3566,9 @@
     th:first-child, td:first-child {
       background-color: var(--color-stage);
       box-shadow: inset calc(-1px * var(--direction-factor-1)) 0 0 0 var(--table-wrapper-border-color);
-      position: sticky;
-      inset-inline-start: 0;
       z-index: 3;
+      position: sticky;
+      inset-inline-start: calc(calc(var(--spacing) * 1) * 0);
     }
     &:where(:has([class*="table-stripe"])) tbody tr:nth-child(odd) td:first-child {
       background-color: var(--table-color-stripe);
@@ -3553,8 +3600,9 @@
     }
   }
   .sticky-start {
+    --sticky-offset: var(--scroll-offset);
     position: sticky;
-    inset-inline-start: 0;
+    inset-inline-start: var(--sticky-offset);
   }
   .sticky-start-4 {
     position: sticky;
@@ -3987,16 +4035,26 @@
     }
   }
   .sticky-end {
+    --sticky-offset: var(--scroll-offset);
     position: sticky;
-    inset-inline-end: 0;
+    inset-inline-end: var(--sticky-offset);
   }
   .sticky-end-10 {
     position: sticky;
     inset-inline-end: calc(calc(var(--spacing) * 1) * 10);
   }
+  .gtable-fixed-header {
+    .gtable-header {
+      background-color: var(--color-stage);
+      z-index: 4;
+      position: sticky;
+      inset-block-start: calc(calc(var(--spacing) * 1) * 0);
+    }
+  }
   .sticky-top {
+    --sticky-offset: var(--scroll-offset);
     position: sticky;
-    inset-block-start: 0;
+    inset-block-start: var(--sticky-offset);
   }
   .sticky-top-4 {
     position: sticky;
@@ -4007,8 +4065,9 @@
     inset-block-start: 8px;
   }
   .sticky-bottom {
+    --sticky-offset: var(--scroll-offset);
     position: sticky;
-    inset-block-end: 0;
+    inset-block-end: var(--sticky-offset);
   }
   .sticky-bottom-2 {
     position: sticky;
@@ -4106,14 +4165,6 @@
       position: absolute;
       left: calc((100% - var(--deform-width-line))/2);
       top: calc((100% - var(--deform-height-line))/2);
-    }
-  }
-  .gtable-fixed-header {
-    .gtable-header {
-      position: sticky;
-      top: 0;
-      background-color: var(--color-stage);
-      z-index: 4;
     }
   }
   .bookmark {
@@ -4868,6 +4919,11 @@
     outline: none;
     position: absolute;
     opacity: 0;
+  }
+  .tree-selected {
+    color: var(--tree-node-color-selected);
+    background-color: var(--tree-node-background-selected);
+    position: relative;
   }
   .gtable-cell {
     font-size: var(--gtable-font-size);
@@ -6097,6 +6153,19 @@
     grid-template-columns: subgrid;
     grid-column: 1 / -1;
     transition: background-color var(--duration-faster) linear;
+  }
+  .masonry {
+    --masonry-cols: 2;
+    --masonry-gap: calc(var(--spacing) * 2);
+    --masonry-row: calc(var(--spacing) * 2);
+    display: grid;
+    grid-template-columns: repeat(var(--masonry-cols), minmax(0, 1fr));
+    justify-content: center;
+    grid-auto-rows: var(--masonry-row);
+    gap: var(--masonry-gap);
+    >* {
+      grid-row-end: span var(--masonry-span, 1);
+    }
   }
   .container {
     width: 100%;
@@ -9769,6 +9838,13 @@
       margin-inline-start: var(--dialog-gap);
     }
   }
+  .dialog-start {
+    --dialog-row: flex-start;
+    --dialog-col: center;
+    .dialog-wrapper {
+      margin-inline-start: var(--dialog-gap);
+    }
+  }
   .dialog-top-end {
     --dialog-row: flex-end;
     --dialog-col: flex-start;
@@ -9832,6 +9908,13 @@
       margin-inline-end: var(--dialog-gap);
     }
   }
+  .dialog-end {
+    --dialog-row: flex-end;
+    --dialog-col: center;
+    .dialog-wrapper {
+      margin-inline-end: var(--dialog-gap);
+    }
+  }
   .reset-ol {
     list-style: none;
     margin-block-start: 0;
@@ -9856,11 +9939,25 @@
       }
     }
   }
+  .dialog-top {
+    --dialog-row: center;
+    --dialog-col: flex-start;
+    .dialog-wrapper {
+      margin-block-start: var(--dialog-gap);
+    }
+  }
   .dialog-top-center {
     --dialog-row: center;
     --dialog-col: flex-start;
     .dialog-wrapper {
       margin-block-start: var(--dialog-gap);
+    }
+  }
+  .dialog-bottom {
+    --dialog-row: center;
+    --dialog-col: flex-end;
+    .dialog-wrapper {
+      margin-block-end: var(--dialog-gap);
     }
   }
   .dialog-bottom-center {
@@ -10939,6 +11036,9 @@
         flex: 1;
         min-width: 0;
       }
+    }
+    &:where(:not(:has(.actions-start)):not(:has(.actions-center))) {
+      justify-content: flex-end;
     }
   }
   .dialog-fullscreen {
@@ -15368,31 +15468,6 @@
       border-width: 1px;
     }
   }
-  .tree-lamp {
-    --tree-node-background-selected: inherit;
-    --tree-node-background-selected-hover: var(--color-primary-bg-hover);
-    --tree-node-color-selected: var(--tree-node-background-active);
-    li>[data-role=node] {
-      padding-inline-start: 1rem;
-    }
-    [data-role=node]~[data-role=children]>ul:where(:not(empty)) {
-      padding-inline-start: 1rem;
-    }
-    [data-role=node]:where(:not(.tree-active))>a:hover {
-      color: var(--tree-node-color-selected);
-    }
-    li {
-      border-inline-start: 1px solid var(--color-title-bd);
-      &:where(:has(>.tree-selected)) {
-        border-color: var(--tree-node-color-selected);
-      }
-    }
-    &:where(.tree-hoverable) {
-      li>[data-role=node]:where(.tree-selected):hover {
-        background-color: var(--tree-node-background-selected-hover);
-      }
-    }
-  }
   .step-reverse {
     [data-role=label], [data-role=description], [data-role=header] {
       color: var(--step-color-deselected);
@@ -16784,10 +16859,6 @@
   .theme-block {
     background-color: var(--color-stage);
     color: var(--color-title);
-  }
-  .tree-selected {
-    color: var(--tree-node-color-selected);
-    background-color: var(--tree-node-background-selected);
   }
   .check-caution {
     --check-input-border-color: oklch(from var(--color-caution) var(--light-threshold-bd-hover) calc(var(--chroma-bd-hover) * var(--color-c-factor)) h);
@@ -39517,6 +39588,18 @@
     --lamp-height: calc(var(--spacing) * 13);
     --lamp-item-height: 3px;
   }
+  .masonry-3\/10 {
+    --masonry-cols: 3;
+    --masonry-row: calc(1px * 10);
+  }
+  .masonry-3\/\[1\.5rem\] {
+    --masonry-cols: 3;
+    --masonry-row: 1.5rem;
+  }
+  .masonry-4\/12 {
+    --masonry-cols: 4;
+    --masonry-row: calc(1px * 12);
+  }
   .pagination-7 {
     --pagination-height: calc(var(--spacing) * 7);
     --pagination-font-size: max(0.75rem, 12px);
@@ -41441,6 +41524,39 @@
   .lamp-warning {
     --lamp-color-selected: oklch(from var(--color-warning-base) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
   }
+  .masonry-2 {
+    --masonry-cols: 2;
+  }
+  .masonry-3 {
+    --masonry-cols: 3;
+  }
+  .masonry-4 {
+    --masonry-cols: 4;
+  }
+  .masonry-cols-2 {
+    --masonry-cols: 2;
+  }
+  .masonry-cols-3 {
+    --masonry-cols: 3;
+  }
+  .masonry-gap-4 {
+    --masonry-gap: calc(1px * 4);
+  }
+  .masonry-gap-10 {
+    --masonry-gap: calc(1px * 10);
+  }
+  .masonry-gap-12 {
+    --masonry-gap: calc(1px * 12);
+  }
+  .masonry-gap-\[2rem\] {
+    --masonry-gap: 2rem;
+  }
+  .masonry-row-10 {
+    --masonry-row: calc(1px * 10);
+  }
+  .masonry-row-\[1\.5rem\] {
+    --masonry-row: 1.5rem;
+  }
   .otp-gutter-1 {
     --otp-gap: calc(calc(var(--spacing) * 1) * 1);
   }
@@ -42162,6 +42278,7 @@
     line-height: var(--leading-normal);
     tab-size: 4;
     text-wrap: pretty;
+    --scroll-offset: 0;
     --default-gap: calc(var(--spacing) * 4);
     --default-full-gap: calc(var(--spacing) * 8);
     --default-accent-color: var(--color-primary);

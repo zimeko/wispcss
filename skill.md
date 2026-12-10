@@ -240,6 +240,23 @@ collapsible
 - Nested `collapsible` panels are supported inside `[data-role=body]`
 - Expansion relies on `:has(... :checked)`; requires a modern browser
 
+#### Masonry (`src/masonry.css` / `examples/demo-masonry.html`)
+
+Pure-CSS waterfall layout on CSS Grid with a fine-grained row track.
+
+```
+masonry
+  └── child                        # height ≈ --masonry-span × --masonry-row
+        style="--masonry-span: N"  # required; or grid-row-end: span N
+```
+
+- Base: `masonry` (2 columns, `--spacing(2)` gap and row track)
+- Columns + track: `masonry-<cols>/<row>` (e.g. `masonry-3/10`, `masonry-3/[1.5rem]`)
+- Columns only: `masonry-cols-*`; track only: `masonry-row-*`; gap: `masonry-gap-*`
+- Bare integers mean pixels; arbitrary lengths are accepted
+- CSS cannot measure content: set `--masonry-span` per child manually, or compute from `scrollHeight` with JS
+- Normal (non-dense) grid flow: strongly varying spans may leave small holes
+
 #### Step (`src/step.css` / `examples/demo-step.html`)
 
 ```

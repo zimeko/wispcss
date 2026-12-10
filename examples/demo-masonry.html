@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link id="wispcss-css" rel="stylesheet" href="../dist/wispcss.css">
+  <link rel="stylesheet" href="./demo-styles.css">
+  <style>
+    .masonry-item{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border:1px solid var(--color-title-bd);
+      border-radius:0.5rem;
+      background:var(--color-stage);
+      color:var(--color-title);
+      font-size:0.875rem;
+    }
+    .masonry-responsive{
+      --masonry-cols:2;
+    }
+    @media (min-width:900px){
+      .masonry-responsive{
+        --masonry-cols:4;
+      }
+    }
+  </style>
+  <title>Masonry - WispCSS Demo</title>
+</head>
+
+<body>
+  <h1>Masonry Component</h1>
+  <p>Pure-CSS waterfall layout built on CSS Grid with fine-grained row tracks.</p>
+
+  <h2>Notes</h2>
+  <div class="section">
+    <ul>
+      <li>Base <code>.masonry</code> defaults to 2 columns with 8px row track and 8px gap (<code>--spacing(2)</code>).</li>
+      <li>Every child must declare <code>--masonry-span: N</code> (row span) or a manual <code>grid-row-end: span N</code>; the desired content height should be <code>N × row track − gap</code> (the span includes the bottom gap).</li>
+      <li>Presets: <code>masonry-&lt;cols&gt;/&lt;row&gt;</code> (e.g. <code>masonry-3/10</code>), <code>masonry-cols-*</code>, <code>masonry-row-*</code>, <code>masonry-gap-*</code>.</li>
+      <li>Bare integers mean pixels (<code>masonry-row-10</code> = 10px); arbitrary lengths are supported (<code>masonry-row-[1.5rem]</code>).</li>
+      <li>CSS cannot measure rendered content, so spans are manual; use JavaScript with <code>scrollHeight</code> when content is dynamic.</li>
+      <li>The grid flows in normal (non-dense) order, so spans that differ a lot may leave small holes — keep spans close to the real content height.</li>
+    </ul>
+  </div>
+
+  <h2 id="default">Default (2 columns / 8px track)</h2>
+  <div class="section">
+    <div>
+      <h3>Spans 5 / 10 / 7 / 12 / 8 / 6 (row spans)</h3>
+      <div class="masonry">
+        <div class="masonry-item" style="--masonry-span:5">span 5</div>
+        <div class="masonry-item" style="--masonry-span:10">span 10</div>
+        <div class="masonry-item" style="--masonry-span:7">span 7</div>
+        <div class="masonry-item" style="--masonry-span:12">span 12</div>
+        <div class="masonry-item" style="--masonry-span:8">span 8</div>
+        <div class="masonry-item" style="--masonry-span:6">span 6</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="presets">Columns + track presets</h2>
+  <div class="section">
+    <div>
+      <h3><code>masonry-cols-3 masonry-row-10 masonry-gap-10</code></h3>
+      <div class="masonry masonry-cols-3 masonry-row-10 masonry-gap-10">
+        <div class="masonry-item" style="--masonry-span:8">8 rows</div>
+        <div class="masonry-item" style="--masonry-span:14">14 rows</div>
+        <div class="masonry-item" style="--masonry-span:10">10 rows</div>
+        <div class="masonry-item" style="--masonry-span:18">18 rows</div>
+        <div class="masonry-item" style="--masonry-span:12">12 rows</div>
+        <div class="masonry-item" style="--masonry-span:6">6 rows</div>
+        <div class="masonry-item" style="--masonry-span:16">16 rows</div>
+        <div class="masonry-item" style="--masonry-span:9">9 rows</div>
+        <div class="masonry-item" style="--masonry-span:11">11 rows</div>
+      </div>
+    </div>
+  </div>
+  <h2 id="shorthand">Shorthand columns / track</h2>
+  <div class="section">
+    <div>
+      <h3><code>masonry-4/12 masonry-gap-12</code> — 4 columns, 12px track and gap</h3>
+      <div class="masonry masonry-4/12 masonry-gap-12">
+        <div class="masonry-item" style="--masonry-span:12">12 × 12px</div>
+        <div class="masonry-item" style="--masonry-span:24">24 × 12px</div>
+        <div class="masonry-item" style="--masonry-span:18">18 × 12px</div>
+        <div class="masonry-item" style="--masonry-span:36">36 × 12px</div>
+        <div class="masonry-item" style="--masonry-span:12">12 × 12px</div>
+        <div class="masonry-item" style="--masonry-span:24">24 × 12px</div>
+        <div class="masonry-item" style="--masonry-span:18">18 × 12px</div>
+        <div class="masonry-item" style="--masonry-span:12">12 × 12px</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="gap">Gap variants</h2>
+  <div class="section">
+    <div>
+      <h3><code>masonry-gap-[2rem]</code> — arbitrary length</h3>
+      <div class="masonry masonry-cols-3 masonry-row-10 masonry-gap-[2rem]">
+        <div class="masonry-item" style="--masonry-span:10">span 10</div>
+        <div class="masonry-item" style="--masonry-span:20">span 20</div>
+        <div class="masonry-item" style="--masonry-span:15">span 15</div>
+        <div class="masonry-item" style="--masonry-span:25">span 25</div>
+      </div>
+    </div>
+    <div>
+      <h3><code>masonry-gap-4</code> — 4px</h3>
+      <div class="masonry masonry-cols-3 masonry-row-10 masonry-gap-4">
+        <div class="masonry-item" style="--masonry-span:10">span 10</div>
+        <div class="masonry-item" style="--masonry-span:20">span 20</div>
+        <div class="masonry-item" style="--masonry-span:15">span 15</div>
+        <div class="masonry-item" style="--masonry-span:25">span 25</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="responsive">Responsive columns</h2>
+  <div class="section">
+    <div>
+      <h3>2 columns → 4 columns at 900px (via <code>--masonry-cols</code>)</h3>
+      <div class="masonry masonry-responsive masonry-row-10 masonry-gap-10">
+        <div class="masonry-item" style="--masonry-span:10">span 10</div>
+        <div class="masonry-item" style="--masonry-span:20">span 20</div>
+        <div class="masonry-item" style="--masonry-span:15">span 15</div>
+        <div class="masonry-item" style="--masonry-span:25">span 25</div>
+        <div class="masonry-item" style="--masonry-span:30">span 30</div>
+        <div class="masonry-item" style="--masonry-span:12">span 12</div>
+        <div class="masonry-item" style="--masonry-span:18">span 18</div>
+        <div class="masonry-item" style="--masonry-span:24">span 24</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="span-methods">Span methods</h2>
+  <div class="section">
+    <div>
+      <h3><code>--masonry-span</code> vs a manual <code>grid-row-end</code></h3>
+      <div class="masonry masonry-cols-2 masonry-row-10 masonry-gap-10">
+        <div class="masonry-item" style="--masonry-span:12">--masonry-span: 12</div>
+        <div class="masonry-item" style="grid-row-end:span 20;--masonry-span:20">grid-row-end: span 20</div>
+        <div class="masonry-item" style="--masonry-span:8">--masonry-span: 8</div>
+        <div class="masonry-item" style="grid-row-end:span 16;--masonry-span:16">grid-row-end: span 16</div>
+      </div>
+    </div>
+    <div>
+      <h3>Computing spans from content height</h3>
+      <p>Give every child a stable height first, then set the span as <code>Math.ceil(height / rowTrack)</code>:</p>
+      <pre><code>const cs = getComputedStyle(grid);
+const row = parseFloat(cs.getPropertyValue('--masonry-row'));
+const gap = parseFloat(cs.getPropertyValue('--masonry-gap'));
+for (const item of grid.children) {
+  item.style.setProperty('--masonry-span', Math.ceil((item.offsetHeight + gap) / row));
+}</code></pre>
+    </div>
+  </div>
+
+  <script src="./demo-utils.js"></script>
+</body>
+
+</html>
+
