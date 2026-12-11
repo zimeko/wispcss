@@ -2,13 +2,23 @@
 
 All changes to WispCSS including new features, updates, and removals are documented here.
 
+## [v1.0.12] - 2026-12-11
+
+#### Changed
+- Rename `shadow-bubble` to `shadow-overlay`. 将`shadow-bubble`改名为`shadow-overlay`。
+- Changed the `bubble`-related components to `popover`. 将`bubble`相关的组件改成了`popover`。
+
+
+
 ## [v1.0.11] - 2026-12-10
 #### Added
 - Added the `masony` component. 新增`masony`组件。
 - Added `dialog-top` / `dialog-bottom` / `dialog-start` / `dialog-end` shortcut classes, aliases of `dialog-top-center` / `dialog-bottom-center` / `dialog-center-start` / `dialog-center-end`. 新增对话框位置快捷类 `dialog-top` / `dialog-bottom` / `dialog-start` / `dialog-end`，分别是 `dialog-top-center` / `dialog-bottom-center` / `dialog-center-start` / `dialog-center-end` 的别名。
+- Added the `popover` component (renamed from the former `bubble`): pure-CSS overlay surface with a host-relative arrow, the `popover` → `popover-wrapper` → `popover-body` structure, shared `--overlay-*` variables, and no backdrop. 新增 `popover` 组件（由原 `bubble` 改名）：带宿主相对方向箭头的纯 CSS 浮层，结构为 `popover` → `popover-wrapper` → `popover-body`，使用共享的 `--overlay-*` 变量，且没有 backdrop 遮罩。
 
 #### Fixed
 - The label node of the `tree` component now supports appending `ellipisis-*` to achieve multi-line ellipsis. `tree`组件的label节点支持追加`ellipisis-*`实现多行省略。
+
 
 
 ## [v1.0.10] - 2026-12-08

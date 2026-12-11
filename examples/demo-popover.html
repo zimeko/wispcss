@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link id="wispcss-css" rel="stylesheet" href="../dist/wispcss.css">
+  <link rel="stylesheet" href="./demo-styles.css">
+  <style>
+    .popover-demo-box{
+      display:inline-block;
+      width:340px;
+      min-height:200px;
+      margin-block:40px;
+      margin-inline-end:40px;
+      vertical-align:top;
+    }
+    .popover-demo-box .popover{
+      --overlay-width:100%;
+      min-height:200px;
+    }
+  </style>
+  <title>Popover - WispCSS Demo</title>
+</head>
+
+<body>
+  <h1>Popover Component</h1>
+  <p>Pure-CSS floating surface with a shared <code>--overlay-*</code> variable set, an optional arrow, and the
+    <code>popover → popover-wrapper → popover-body</code> structure. No backdrop.</p>
+
+  <h2>Notes</h2>
+  <div class="section">
+    <ul>
+      <li>Structure: <code>.popover</code> → <code>.popover-wrapper</code> → <code>.popover-body</code> (plus optional header/tools/footer/note).</li>
+      <li>Unlike <code>dialog</code> / <code>drawer</code>, the popover has <strong>no backdrop</strong> layer.</li>
+      <li>All visual / arrow variables share the <code>--overlay-*</code> prefix with dialog and drawer.</li>
+      <li>Direction classes describe where the popover sits relative to its host; the arrow always points back at the host.</li>
+      <li>For static demos set <code>style="position:static"</code>; in real usage a positioning layer sets top/left (or use CSS anchor positioning).</li>
+      <li>Prefer shorthand color variants like <code>popover-outline-primary</code> over combining separate classes.</li>
+    </ul>
+  </div>
+
+  <h2 id="anatomy">Anatomy</h2>
+  <div class="section">
+    <div>
+      <h3>Full structure (tools + header + body + footer + note)</h3>
+      <div class="popover-demo-box" style="width:420px">
+        <div class="popover popover-top" style="position:static; --overlay-width:400px">
+          <div class="popover-wrapper">
+            <span class="popover-tools tools">
+              <span><span class="icon icon-x"></span></span>
+            </span>
+            <div class="popover-header">
+              <div class="popover-title">Popover title</div>
+            </div>
+            <div class="popover-body">
+              <div class="popover-content">
+                Body content goes here. The body scrolls when the content is taller than the available height.
+              </div>
+            </div>
+            <div class="popover-footer">
+              <div class="actions">
+                <div class="actions-end"><button class="btn btn-primary">Action</button></div>
+              </div>
+            </div>
+            <div class="popover-note">Optional note</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>Minimal structure (wrapper + body only)</h3>
+      <div class="popover-demo-box">
+        <div class="popover popover-top" style="position:static">
+          <div class="popover-wrapper">
+            <div class="popover-body">
+              <div class="popover-content">Just a body.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="directions">Directions</h2>
+  <p>All 16 placement utilities (4 sides × 4 arrow anchors). Direction is relative to the host; the arrow always points back at it.</p>
+  <div class="section">
+    <div>
+      <h3>Top — above the host</h3>
+      <div class="popover-demo-box">
+        <div class="popover popover-top" style="position:static">
+          <div class="popover-wrapper">
+            <div class="popover-body">
+              <div class="popover-content">popover-top · center (bare alias)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="popover-demo-box">
+        <div class="popover popover-top-center" style="position:static">
+          <div class="popover-wrapper">
+            <div class="popover-body">
+              <div class="popover-content">popover-top-center · center</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="popover-demo-box">
+        <div class="popover popover-top-start" style="position:static">
+          <div class="popover-wrapper">
+            <div class="popover-body">
+              <div class="popover-content">popover-top-start · start</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="popover-demo-box">
+        <div class="popover popover-top-end" style="position:static">
+          <div class="popover-wrapper">
+            <div class="popover-body">
+              <div class="popover-content">popover-top-end · end</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>Bottom — below the host</h3>
+      <div class="popover-demo-box">
+        <div class="popover popover-bottom" style="position:static">
+          <div class="popover-wrapper">
+            <div class="popover-body">
+              <div class="popover-content">popover-bottom · center (bare alias)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="popover-demo-box">
+        <div class="popover popover-bottom-center" style="position:static">
+          <div class="popover-wrapper">
+            <div class="popover-body">
+              <div class="popover-content">popover-bottom-center · center</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="popover-demo-box">
+        <div class="popover popover-bottom-start" style="position:static">
+          <div class="popover-wrapper">
+            <div class="popover-body">
+              <div class="popover-content">popover-bottom-start · start</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="popover-demo-box">
+        <div class="popover popover-bottom-end" style="position:static">
+          <div class="popover-wrapper">
+            <div class="popover-body">
+              <div class="popover-content">popover-bottom-end · end</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>Start — host inline-start</h3>
+      <div class="popover-demo-box">
+        <div class="popover popover-start" style="position:static">
+          <div class="popover-wrapper">
+            <div class="popover-body">
+              <div class="popover-content">popover-start · center (bare alias)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="popover-demo-box">
+        <div class="popover popover-start-center" style="position:static">
+          <div class="popover-wrapper">
+            <div class="popover-body">
+              <div class="popover-content">popover-start-center · center</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="popover-demo-box">
+        <div class="popover popover-start-top" style="position:static">
+          <div class="popover-wrapper">
+            <div class="popover-body">
+              <div class="popover-content">popover-start-top · top</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="popover-demo-box">
+        <div class="popover popover-start-bottom" style="position:static">
+          <div class="popover-wrapper">
+            <div class="popover-body">
+              <div class="popover-content">popover-start-bottom · bottom</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>End — host inline-end</h3>
+      <div class="popover-demo-box">
+        <div class="popover popover-end" style="position:static">
+          <div class="popover-wrapper">
+            <div class="popover-body">
+              <div class="popover-content">popover-end · center (bare alias)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="popover-demo-box">
+        <div class="popover popover-end-center" style="position:static">
+          <div class="popover-wrapper">
+            <div class="popover-body">
+              <div class="popover-content">popover-end-center · center</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="popover-demo-box">
+        <div class="popover popover-end-top" style="position:static">
+          <div class="popover-wrapper">
+            <div class="popover-body">
+              <div class="popover-content">popover-end-top · top</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="popover-demo-box">
+        <div class="popover popover-end-bottom" style="position:static">
+          <div class="popover-wrapper">
+            <div class="popover-body">
+              <div class="popover-content">popover-end-bottom · bottom</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>Center — detached (no arrow)</h3>
+      <div class="popover-demo-box">
+        <div class="popover popover-center" style="position:static">
+          <div class="popover-wrapper">
+            <div class="popover-body">
+              <div class="popover-content">popover-center</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <h2 id="variants">Variants</h2>
+  <div class="section">
+    <div>
+      <h3>Default</h3>
+      <div class="popover-demo-box">
+        <div class="popover popover-top" style="position:static">
+          <div class="popover-wrapper"><div class="popover-body"><div class="popover-content">Default</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3><code>.popover-outline</code></h3>
+      <div class="popover-demo-box">
+        <div class="popover popover-outline popover-top" style="position:static">
+          <div class="popover-wrapper"><div class="popover-body"><div class="popover-content">Outline</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3><code>.popover-solid</code></h3>
+      <div class="popover-demo-box">
+        <div class="popover popover-solid popover-primary popover-top" style="position:static">
+          <div class="popover-wrapper"><div class="popover-body"><div class="popover-content">Solid</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3><code>.popover-subtle</code></h3>
+      <div class="popover-demo-box">
+        <div class="popover popover-subtle popover-success popover-top" style="position:static">
+          <div class="popover-wrapper"><div class="popover-body"><div class="popover-content">Subtle</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="colors">Theme colors</h2>
+  <div class="section">
+    <div>
+      <h3>outline variants</h3>
+      <div class="popover-demo-box">
+        <div class="popover popover-outline popover-primary popover-top" style="position:static">
+          <div class="popover-wrapper"><div class="popover-body"><div class="popover-content">Primary</div></div></div>
+        </div>
+      </div>
+      <div class="popover-demo-box">
+        <div class="popover popover-outline popover-success popover-top" style="position:static">
+          <div class="popover-wrapper"><div class="popover-body"><div class="popover-content">Success</div></div></div>
+        </div>
+      </div>
+      <div class="popover-demo-box">
+        <div class="popover popover-outline popover-error popover-top" style="position:static">
+          <div class="popover-wrapper"><div class="popover-body"><div class="popover-content">Error</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>solid variants</h3>
+      <div class="popover-demo-box">
+        <div class="popover popover-solid popover-primary popover-top" style="position:static">
+          <div class="popover-wrapper"><div class="popover-body"><div class="popover-content">Primary</div></div></div>
+        </div>
+      </div>
+      <div class="popover-demo-box">
+        <div class="popover popover-solid popover-success popover-top" style="position:static">
+          <div class="popover-wrapper"><div class="popover-body"><div class="popover-content">Success</div></div></div>
+        </div>
+      </div>
+      <div class="popover-demo-box">
+        <div class="popover popover-solid popover-error popover-top" style="position:static">
+          <div class="popover-wrapper"><div class="popover-body"><div class="popover-content">Error</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="sizes">Sizes and detached mode</h2>
+  <div class="section">
+    <div>
+      <h3><code>.popover-scale</code> / <code>.popover-scale-2</code></h3>
+      <div class="popover-demo-box" style="width:900px">
+        <div class="popover popover-scale popover-top" style="position:static">
+          <div class="popover-wrapper"><div class="popover-body"><div class="popover-content">popover-scale</div></div></div>
+        </div>
+      </div>
+      <div class="popover-demo-box" style="width:900px">
+        <div class="popover popover-scale-2 popover-top" style="position:static">
+          <div class="popover-wrapper"><div class="popover-body"><div class="popover-content">popover-scale-2</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3><code>.popover-detached</code> — no arrow / bridge</h3>
+      <div class="popover-demo-box">
+        <div class="popover popover-detached popover-top" style="position:static">
+          <div class="popover-wrapper"><div class="popover-body"><div class="popover-content">Detached (no arrow)</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./demo-utils.js"></script>
+</body>
+
+</html>
+

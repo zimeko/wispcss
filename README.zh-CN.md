@@ -291,7 +291,7 @@ Enter Tailwind prefix (press Enter to use the default "tw"):
 | 导航 | `breadcrumb`（面包屑）、`pagination`（分页）、`step`（步骤条）、`dropmenu`（下拉菜单）、`droppanel`（下拉面板）、`lamp`（灯式指示 Tab）、`bookmark`（书签式 Tab）、`tools`（操作工具栏） |
 | 排版 | `link`（链接）、`code`（行内代码）、`pre`（代码块高亮）、`blockquote`（引用块）、`kbd`（键盘按键）、`ellipsis`（文本省略）、`underline`（下划线）、`emphasis`（着重号）、`gilt`（渐变文字） |
 | 布局 | `divider`（分割线）、`spacer`（间隔填充）、`comment`（评论列表）、`entry`（列表条目容器） |
-| 装饰 | `background`（纹理/渐变背景）、`blob`（有机形状）、`bubble`（带箭头气泡）、`callout`（提示框）、`alarm`（脉冲徽章）、`aura`（动态光晕边框）、`sketch`（手绘风格）、`shimmer`（流光效果）、`shadow`（阴影变量） |
+| 装饰 | `background`（纹理/渐变背景）、`blob`（有机形状）、`popover`（带箭头浮层）、`callout`（提示框）、`alarm`（脉冲徽章）、`aura`（动态光晕边框）、`sketch`（手绘风格）、`shimmer`（流光效果）、`shadow`（阴影变量） |
 | 状态 | `status`（状态指示点）、`deform`（可变形 CSS 图标）、`empty`（空状态占位） |
 | 动画 | `animation`（关键帧动画工具类）、`transition`（过渡工具类） |
 | 颜色 | `color`（基于 OKLCH 的设计令牌系统）、`theme`（主题切换工具类） |

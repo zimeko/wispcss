@@ -89,7 +89,6 @@
     --radius-2xl: 1rem;
     --drop-shadow-md: 0 3px 3px rgb(0 0 0 / 0.12);
     --ease-out: cubic-bezier(0, 0, 0.2, 1);
-    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
@@ -360,7 +359,7 @@
           var(--shadow-base);
     --shadow-border-inner: inset 0 0 0 1px var(--color-title-bd),
           var(--shadow-base);
-    --shadow-bubble: 1px 1px 0.75rem oklch(from var(--color-black) l c h / 0.12);
+    --shadow-overlay: 1px 1px 0.75rem oklch(from var(--color-black) l c h / 0.12);
     --shadow-card: 0 0.375rem 2rem oklch(from var(--color-black) l c h / 0.12);
     --shadow-desk: 0 4px 20px 0px oklch(from var(--color-black) l c h / 0.08),
           0 25px 25px -10px oklch(from var(--color-black) l c h / 0.24);
@@ -1188,37 +1187,38 @@
     }
   }
   .dialog {
-    --dialog-gap: calc(var(--default-gap)*2);
-    --dialog-width-full: 100dvw;
-    --dialog-height-full: 100dvh;
-    --dialog-width-max: var(--max-width-safe-full);
-    --dialog-height-max: var(--max-height-safe-full);
-    --dialog-row: center;
-    --dialog-col: center;
-    --dialog-border-radius: calc(var(--default-border-radius)*2);
-    --dialog-width-wrapper: auto;
-    --dialog-height-wrapper: auto;
-    --dialog-padding-body: 1rem;
-    --dialog-padding-footer: 1rem;
-    --dialog-opacity-backdrop: 0;
-    --dialog-opacity-wrapper: 0;
-    --dialog-duration: var(--duration-normal);
-    --dialog-tools-margin: calc(var(--spacing) * 2);
-    --dialog-pointer-events-backdrop: none;
-    --dialog-pointer-events-wrapper: none;
-    --dialog-zindex: 1600;
-    --dialog-background: var(--color-stage);
+    --overlay-gap: calc(var(--default-gap)*2);
+    --overlay-width-full: 100dvw;
+    --overlay-height-full: 100dvh;
+    --overlay-width-max: var(--max-width-safe-full);
+    --overlay-height-max: var(--max-height-safe-full);
+    --overlay-row: center;
+    --overlay-col: center;
+    --overlay-border-radius: calc(var(--default-border-radius)*2);
+    --overlay-width-wrapper: auto;
+    --overlay-height-wrapper: auto;
+    --overlay-padding-body: 1rem;
+    --overlay-padding-footer: 1rem;
+    --overlay-opacity-backdrop: 0;
+    --overlay-opacity-wrapper: 0;
+    --overlay-duration: var(--duration-normal);
+    --overlay-tools-margin: calc(var(--spacing) * 2);
+    --overlay-pointer-events-backdrop: none;
+    --overlay-pointer-events-wrapper: none;
+    --overlay-zindex: 1600;
+    --overlay-background: var(--color-stage);
+    --overlay-note-background: var(--color-title-bg);
     will-change: transform, opacity, width, height;
     contain: layout;
-    height: var(--dialog-height-full);
-    width: var(--dialog-width-full);
+    height: var(--overlay-height-full);
+    width: var(--overlay-width-full);
     display: flex;
-    justify-content: var(--dialog-row);
-    align-items: var(--dialog-col);
+    justify-content: var(--overlay-row);
+    align-items: var(--overlay-col);
     position: fixed;
     inset-inline-start: 0;
     inset-block-start: 0;
-    z-index: var(--dialog-zindex);
+    z-index: var(--overlay-zindex);
     pointer-events: none;
     &:where(:not(:has(.dialog-backdrop))) {
       .dialog-wrapper {
@@ -1232,57 +1232,58 @@
     width: 100%;
     height: 100%;
     background-color: var(--default-color-backdrop);
-    opacity: var(--dialog-opacity-backdrop);
+    opacity: var(--overlay-opacity-backdrop);
     position: absolute;
     inset-inline-start: 0;
     inset-block-start: 0;
     z-index: 4;
-    transition: opacity var(--dialog-duration) var(--default-transition-timing-function);
-    pointer-events: var(--dialog-pointer-events-backdrop);
+    transition: opacity var(--overlay-duration) var(--default-transition-timing-function);
+    pointer-events: var(--overlay-pointer-events-backdrop);
   }
   .drawer-backdrop {
     width: 100%;
     height: 100%;
     background-color: var(--default-color-backdrop);
-    opacity: var(--drawer-opacity-backdrop);
+    opacity: var(--overlay-opacity-backdrop);
     position: absolute;
     inset-inline-start: 0;
     inset-block-start: 0;
     z-index: 4;
-    transition: opacity var(--drawer-duration) var(--default-transition-timing-function);
-    pointer-events: var(--drawer-pointer-events-backdrop);
+    transition: opacity var(--overlay-duration) var(--default-transition-timing-function);
+    pointer-events: var(--overlay-pointer-events-backdrop);
   }
   .drawer {
-    --drawer-gap: calc(var(--default-gap)*2);
-    --drawer-width-full: 100dvw;
-    --drawer-height-full: 100dvh;
-    --drawer-width-max: calc(100% - var(--drawer-gap)*2);
-    --drawer-height-max: 100%;
-    --drawer-row: center;
-    --drawer-col: center;
-    --drawer-border-radius: calc(var(--default-border-radius)*2);
-    --drawer-width-wrapper: var(--default-width-input);
-    --drawer-height-wrapper: 100%;
-    --drawer-padding-body: 1rem;
-    --drawer-padding-footer: 1rem;
-    --drawer-opacity-backdrop: 0;
-    --drawer-opacity-wrapper: 0;
-    --drawer-duration: var(--duration-normal);
-    --drawer-tools-margin: calc(var(--spacing) * 2);
-    --drawer-pointer-events-backdrop: none;
-    --drawer-pointer-events-wrapper: none;
-    --drawer-zindex: 1400;
-    --drawer-background: var(--color-stage);
-    --drawer-translate: 100% 0;
-    --drawer-tools-translate: calc((-100% - var(--drawer-tools-margin)) * var(--direction-factor-1)) 0;
+    --overlay-gap: calc(var(--default-gap)*2);
+    --overlay-width-full: 100dvw;
+    --overlay-height-full: 100dvh;
+    --overlay-width-max: calc(100% - var(--overlay-gap)*2);
+    --overlay-height-max: 100%;
+    --overlay-row: center;
+    --overlay-col: center;
+    --overlay-border-radius: calc(var(--default-border-radius)*2);
+    --overlay-width-wrapper: var(--default-width-input);
+    --overlay-height-wrapper: 100%;
+    --overlay-padding-body: 1rem;
+    --overlay-padding-footer: 1rem;
+    --overlay-opacity-backdrop: 0;
+    --overlay-opacity-wrapper: 0;
+    --overlay-duration: var(--duration-normal);
+    --overlay-tools-margin: calc(var(--spacing) * 2);
+    --overlay-pointer-events-backdrop: none;
+    --overlay-pointer-events-wrapper: none;
+    --overlay-zindex: 1400;
+    --overlay-background: var(--color-stage);
+    --overlay-note-background: var(--color-title-bg);
+    --overlay-translate: 100% 0;
+    --overlay-tools-translate: calc((-100% - var(--overlay-tools-margin)) * var(--direction-factor-1)) 0;
     will-change: transform, opacity, width, height;
     contain: layout;
-    height: var(--drawer-height-full);
-    width: var(--drawer-width-full);
+    height: var(--overlay-height-full);
+    width: var(--overlay-width-full);
     position: fixed;
     inset-inline-start: 0;
     inset-block-start: 0;
-    z-index: var(--drawer-zindex);
+    z-index: var(--overlay-zindex);
     pointer-events: none;
     &:where(:not(:has(.drawer-backdrop))) {
       &:where(:not(.drawer-start, .drawer-top, .drawer-bottom)) {
@@ -1557,23 +1558,23 @@
     }
   }
   .drawer-wrapper {
-    --custom-duration: var(--drawer-duration);
-    width: var(--drawer-width-wrapper);
-    max-width: var(--drawer-width-max);
-    height: var(--drawer-height-wrapper);
-    max-height: var(--drawer-height-max);
-    background-color: var(--drawer-background);
-    opacity: var(--drawer-opacity-wrapper);
+    --custom-duration: var(--overlay-duration);
+    width: var(--overlay-width-wrapper);
+    max-width: var(--overlay-width-max);
+    height: var(--overlay-height-wrapper);
+    max-height: var(--overlay-height-max);
+    background-color: var(--overlay-background);
+    opacity: var(--overlay-opacity-wrapper);
     border-radius: 0;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    pointer-events: var(--drawer-pointer-events-wrapper);
+    pointer-events: var(--overlay-pointer-events-wrapper);
     position: absolute;
     inset-inline-end: 0;
     z-index: 9;
-    transition: all var(--drawer-duration) var(--default-transition-timing-function);
-    translate: var(--drawer-translate);
+    transition: all var(--overlay-duration) var(--default-transition-timing-function);
+    translate: var(--overlay-translate);
     &:where(:has(.drawer-tools):not(.drawer-tools-outside)) .drawer-header {
       min-height: calc(var(--spacing) * 8);
     }
@@ -1716,21 +1717,21 @@
     }
   }
   .dialog-wrapper {
-    --custom-duration: var(--dialog-duration);
-    width: var(--dialog-width-wrapper);
-    max-width: var(--dialog-width-max);
-    height: var(--dialog-height-wrapper);
-    max-height: var(--dialog-height-max);
-    background-color: var(--dialog-background);
-    opacity: var(--dialog-opacity-wrapper);
-    border-radius: var(--dialog-border-radius);
+    --custom-duration: var(--overlay-duration);
+    width: var(--overlay-width-wrapper);
+    max-width: var(--overlay-width-max);
+    height: var(--overlay-height-wrapper);
+    max-height: var(--overlay-height-max);
+    background-color: var(--overlay-background);
+    opacity: var(--overlay-opacity-wrapper);
+    border-radius: var(--overlay-border-radius);
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    pointer-events: var(--dialog-pointer-events-wrapper);
+    pointer-events: var(--overlay-pointer-events-wrapper);
     position: relative;
     z-index: 9;
-    transition: all var(--dialog-duration) var(--default-transition-timing-function);
+    transition: all var(--overlay-duration) var(--default-transition-timing-function);
     &:where(:has(.dialog-tools):not(.dialog-tools-outside)) .dialog-header {
       min-height: calc(var(--spacing) * 8);
     }
@@ -3067,66 +3068,65 @@
       }
     }
   }
-  .bubble {
-    :where(&) {
-      --bubble-width: fit-content;
-      --bubble-height: fit-content;
-      --bubble-width-max: var(--max-width-safe-full);
-      --bubble-height-max: var(--max-height-safe-full);
-      --bubble-background: var(--color-stage);
-      --bubble-border-radius: 0px;
-      --bubble-padding-x: 0;
-      --bubble-padding-y: var(--bubble-padding-x);
-      --bubble-box-shadow: var(--shadow-bubble);
-      --bubble-display: block;
-      --bubble-border-width: 1px;
-      --bubble-border-color: var(--color-title-bd);
-      --bubble-margin-offset: 0;
-      --bubble-arrow-size: calc(10px + round(down, calc(var(--bubble-border-radius)/8), 2px));
-      --bubble-arrow-radius: 0;
-      --bubble-arrow-offset: calc(2em + var(--bubble-border-radius) + var(--bubble-arrow-size));
-      --bubble-bridge-size: calc(var(--bubble-margin-offset) + var(--bubble-arrow-size)*0.75 + var(--bubble-border-width));
-      --bubble-margin-bridge: calc(var(--bubble-bridge-size) - var(--bubble-border-width));
-      will-change: transform, opacity, width, height;
-      contain: layout;
-      display: var(--bubble-display);
-      width: var(--bubble-width);
-      height: var(--bubble-height);
-      min-width: var(--default-height-input);
-      max-width: var(--bubble-width-max);
-      max-height: var(--bubble-height-max);
-      border: var(--bubble-border-width) solid var(--bubble-border-color);
-      border-radius: var(--bubble-border-radius);
-      background: var(--bubble-background);
-      color: var(--bubble-color, inherit);
-      filter: drop-shadow(var(--bubble-box-shadow));
-      padding: var(--bubble-padding-y) var(--bubble-padding-x);
-      margin-bottom: var(--bubble-margin-bridge);
-      --: ;
-      transition: var(--transition-all-normal);
-      &::after {
-        content: "";
-        border-bottom-right-radius: var(--bubble-arrow-radius);
-        display: block;
-        position: absolute;
-        inset-inline-start: calc(50% - var(--bubble-arrow-size)/2);
-        inset-block-end: calc(var(--bubble-arrow-size)/-2);
-        rotate: 45deg;
-        height: var(--bubble-arrow-size);
-        aspect-ratio: 1/1;
-        box-shadow: var(--bubble-border-width) var(--bubble-border-width) 0 var(--bubble-border-color);
-        background: inherit;
-      }
-      &::before {
-        content: "";
-        display: block;
-        opacity: 0;
-        height: var(--bubble-bridge-size);
-        width: 100%;
-        position: absolute;
-        inset-inline-start: 0;
-        bottom: calc(var(--bubble-bridge-size)*-1);
-      }
+  .popover {
+    --overlay-border-radius: calc(var(--default-border-radius)*2);
+    --overlay-width: var(--default-width-input);
+    --overlay-height: fit-content;
+    --overlay-width-max: var(--max-width-safe-full);
+    --overlay-height-max: var(--max-height-safe-full);
+    --overlay-background: var(--color-stage);
+    --overlay-box-shadow: var(--shadow-overlay);
+    --overlay-border-width: 1px;
+    --overlay-border-color: var(--color-title-bd);
+    --overlay-duration: var(--duration-normal);
+    --overlay-tools-margin: calc(var(--spacing) * 2);
+    --overlay-padding-body: 1rem;
+    --overlay-padding-footer: 1rem;
+    --overlay-opacity-wrapper: 1;
+    --overlay-margin-offset: 0;
+    --overlay-arrow-size: calc(10px + round(down, calc(var(--overlay-border-radius)/8), 2px));
+    --overlay-arrow-radius: 0;
+    --overlay-arrow-offset: calc(2em + var(--overlay-border-radius) + var(--overlay-arrow-size));
+    --overlay-bridge-size: calc(var(--overlay-margin-offset) + var(--overlay-arrow-size)*0.75 + var(--overlay-border-width));
+    --overlay-margin-bridge: calc(var(--overlay-bridge-size) - var(--overlay-border-width));
+    --custom-duration: var(--overlay-duration);
+    --overlay-note-background: var(--color-title-bg);
+    will-change: transform, opacity, width, height;
+    contain: layout;
+    width: var(--overlay-width);
+    height: var(--overlay-height);
+    min-width: var(--default-height-input);
+    max-width: var(--overlay-width-max);
+    max-height: var(--overlay-height-max);
+    border: var(--overlay-border-width) solid var(--overlay-border-color);
+    border-radius: var(--overlay-border-radius);
+    background: var(--overlay-background);
+    color: var(--overlay-color, inherit);
+    filter: drop-shadow(var(--overlay-box-shadow));
+    margin-bottom: var(--overlay-margin-bridge);
+    transition: all var(--overlay-duration) var(--default-transition-timing-function);
+    &::after {
+      content: "";
+      border-bottom-right-radius: var(--overlay-arrow-radius);
+      display: block;
+      position: absolute;
+      inset-inline-start: calc(50% - var(--overlay-arrow-size)/2);
+      inset-block-end: calc(var(--overlay-arrow-size)/-2);
+      rotate: 45deg;
+      height: var(--overlay-arrow-size);
+      aspect-ratio: 1/1;
+      box-shadow: var(--overlay-border-width) var(--overlay-border-width) 0 var(--overlay-border-color);
+      background: inherit;
+    }
+    &::before {
+      content: "";
+      display: block;
+      opacity: 0;
+      height: var(--overlay-bridge-size);
+      width: 100%;
+      position: absolute;
+      inset-inline-start: 0;
+      bottom: calc(var(--overlay-bridge-size)*-1);
     }
   }
   .poster-marker-start-bottom {
@@ -3772,14 +3772,20 @@
   .dialog-tools {
     --tools-color: var(--color-description);
     position: absolute;
-    inset-block-start: var(--dialog-tools-margin);
-    inset-inline-end: var(--dialog-tools-margin);
+    inset-block-start: var(--overlay-tools-margin);
+    inset-inline-end: var(--overlay-tools-margin);
   }
   .drawer-tools {
     --tools-color: var(--color-description);
     position: absolute;
-    inset-block-start: var(--drawer-tools-margin);
-    inset-inline-end: var(--drawer-tools-margin);
+    inset-block-start: var(--overlay-tools-margin);
+    inset-inline-end: var(--overlay-tools-margin);
+  }
+  .popover-tools {
+    --tools-color: var(--color-description);
+    position: absolute;
+    inset-block-start: var(--overlay-tools-margin);
+    inset-inline-end: var(--overlay-tools-margin);
   }
   .poster-marker-end-bottom {
     max-width: 80%;
@@ -4489,6 +4495,20 @@
       }
     }
   }
+  .popover-wrapper {
+    border-radius: inherit;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 9;
+    transition: all var(--overlay-duration) var(--default-transition-timing-function);
+    &:where(:has(.popover-tools):not(.popover-tools-outside)) .popover-header {
+      min-height: calc(var(--spacing) * 8);
+    }
+    &:where(:not(:has(.popover-tools))) .popover-header:empty, &:where(.popover-tools-outside:has(.popover-tools)) .popover-header:empty {
+      display: none;
+    }
+  }
   .poster-marker-center {
     max-width: 80%;
     position: absolute;
@@ -4934,13 +4954,13 @@
     transition: background-color var(--duration-faster) linear, box-shadow var(--duration-faster) linear, outline-color var(--duration-faster) linear;
   }
   .dialog-absolute {
-    --dialog-width-full: 100%;
-    --dialog-height-full: 100%;
+    --overlay-width-full: 100%;
+    --overlay-height-full: 100%;
     position: absolute;
   }
   .drawer-absolute {
-    --drawer-width-full: 100%;
-    --drawer-height-full: 100%;
+    --overlay-width-full: 100%;
+    --overlay-height-full: 100%;
     position: absolute;
   }
   .absolute {
@@ -4963,7 +4983,7 @@
   }
   .drawer-tools-outside {
     &:where(:has(.drawer-tools)) {
-      --drawer-gap: calc(var(--default-gap)*3);
+      --overlay-gap: calc(var(--default-gap)*3);
       &:where(:has(.drawer-backdrop)) {
         .drawer-tools {
           --tools-color: rgba(255, 255, 255, 0.5);
@@ -4974,7 +4994,7 @@
     .drawer-tools {
       inset: auto;
       inset-block-start: 0;
-      translate: var(--drawer-tools-translate);
+      translate: var(--overlay-tools-translate);
     }
     &:where(:not(.drawer-top, .drawer-bottom)) {
       .drawer-tools {
@@ -4992,240 +5012,240 @@
       }
     }
     &:where(.drawer-start) {
-      --drawer-tools-translate: calc((100% + var(--drawer-tools-margin)) * var(--direction-factor-1)) 0;
+      --overlay-tools-translate: calc((100% + var(--overlay-tools-margin)) * var(--direction-factor-1)) 0;
       .drawer-tools {
         inset-inline-end: 0;
       }
     }
     &:where(.drawer-top) {
-      --drawer-tools-translate: calc(-1*var(--drawer-tools-margin)) calc(100% + var(--drawer-tools-margin));
+      --overlay-tools-translate: calc(-1*var(--overlay-tools-margin)) calc(100% + var(--overlay-tools-margin));
       .drawer-tools {
         inset-block-start: auto;
         inset-block-end: 0;
       }
     }
     &:where(.drawer-bottom) {
-      --drawer-tools-translate: calc(-1*var(--drawer-tools-margin)) calc(-100% - var(--drawer-tools-margin));
+      --overlay-tools-translate: calc(-1*var(--overlay-tools-margin)) calc(-100% - var(--overlay-tools-margin));
     }
   }
-  .bubble-start {
+  .popover-start {
     margin-bottom: auto;
-    margin-inline-end: var(--bubble-margin-bridge);
+    margin-inline-end: var(--overlay-margin-bridge);
     &::after {
       inset: auto;
-      inset-block-start: calc(50% - var(--bubble-arrow-size)/2);
-      inset-inline-end: calc(var(--bubble-arrow-size)/-2);
-      box-shadow: var(--bubble-border-width) var(--bubble-border-width) 0 var(--bubble-border-color);
+      inset-block-start: calc(50% - var(--overlay-arrow-size)/2);
+      inset-inline-end: calc(var(--overlay-arrow-size)/-2);
+      box-shadow: var(--overlay-border-width) var(--overlay-border-width) 0 var(--overlay-border-color);
       rotate: -45deg;
-      border-bottom-right-radius: var(--bubble-arrow-radius);
+      border-bottom-right-radius: var(--overlay-arrow-radius);
     }
     &::before {
       height: 100%;
-      width: var(--bubble-bridge-size);
+      width: var(--overlay-bridge-size);
       bottom: 0;
       inset-inline-start: auto;
-      inset-inline-end: calc(var(--bubble-bridge-size)*-1);
+      inset-inline-end: calc(var(--overlay-bridge-size)*-1);
     }
   }
-  .bubble-start-center {
+  .popover-start-center {
     margin-bottom: auto;
-    margin-inline-end: var(--bubble-margin-bridge);
+    margin-inline-end: var(--overlay-margin-bridge);
     &::after {
       inset: auto;
-      inset-block-start: calc(50% - var(--bubble-arrow-size)/2);
-      inset-inline-end: calc(var(--bubble-arrow-size)/-2);
-      box-shadow: var(--bubble-border-width) var(--bubble-border-width) 0 var(--bubble-border-color);
+      inset-block-start: calc(50% - var(--overlay-arrow-size)/2);
+      inset-inline-end: calc(var(--overlay-arrow-size)/-2);
+      box-shadow: var(--overlay-border-width) var(--overlay-border-width) 0 var(--overlay-border-color);
       rotate: -45deg;
-      border-bottom-right-radius: var(--bubble-arrow-radius);
+      border-bottom-right-radius: var(--overlay-arrow-radius);
     }
     &::before {
       height: 100%;
-      width: var(--bubble-bridge-size);
+      width: var(--overlay-bridge-size);
       bottom: 0;
       inset-inline-start: auto;
-      inset-inline-end: calc(var(--bubble-bridge-size)*-1);
+      inset-inline-end: calc(var(--overlay-bridge-size)*-1);
     }
   }
-  .bubble-start-top {
+  .popover-start-top {
     margin-bottom: auto;
-    margin-inline-end: var(--bubble-margin-bridge);
+    margin-inline-end: var(--overlay-margin-bridge);
     &::after {
       inset: auto;
-      inset-block-start: var(--bubble-arrow-offset);
-      inset-inline-end: calc(var(--bubble-arrow-size)/-2);
-      box-shadow: var(--bubble-border-width) var(--bubble-border-width) 0 var(--bubble-border-color);
+      inset-block-start: var(--overlay-arrow-offset);
+      inset-inline-end: calc(var(--overlay-arrow-size)/-2);
+      box-shadow: var(--overlay-border-width) var(--overlay-border-width) 0 var(--overlay-border-color);
       rotate: -45deg;
-      border-bottom-right-radius: var(--bubble-arrow-radius);
+      border-bottom-right-radius: var(--overlay-arrow-radius);
     }
     &::before {
       height: 100%;
-      width: var(--bubble-bridge-size);
+      width: var(--overlay-bridge-size);
       bottom: 0;
       inset-inline-start: auto;
-      inset-inline-end: calc(var(--bubble-bridge-size)*-1);
+      inset-inline-end: calc(var(--overlay-bridge-size)*-1);
     }
   }
-  .bubble-start-bottom {
+  .popover-start-bottom {
     margin-bottom: auto;
-    margin-inline-end: var(--bubble-margin-bridge);
+    margin-inline-end: var(--overlay-margin-bridge);
     &::after {
       inset: auto;
-      inset-block-end: var(--bubble-arrow-offset);
-      inset-inline-end: calc(var(--bubble-arrow-size)/-2);
-      box-shadow: var(--bubble-border-width) var(--bubble-border-width) 0 var(--bubble-border-color);
+      inset-block-end: var(--overlay-arrow-offset);
+      inset-inline-end: calc(var(--overlay-arrow-size)/-2);
+      box-shadow: var(--overlay-border-width) var(--overlay-border-width) 0 var(--overlay-border-color);
       rotate: -45deg;
-      border-bottom-right-radius: var(--bubble-arrow-radius);
+      border-bottom-right-radius: var(--overlay-arrow-radius);
     }
     &::before {
       height: 100%;
-      width: var(--bubble-bridge-size);
+      width: var(--overlay-bridge-size);
       bottom: 0;
       inset-inline-start: auto;
-      inset-inline-end: calc(var(--bubble-bridge-size)*-1);
+      inset-inline-end: calc(var(--overlay-bridge-size)*-1);
     }
   }
-  .bubble-bottom {
+  .popover-bottom {
     margin-bottom: auto;
-    margin-top: var(--bubble-margin-bridge);
+    margin-top: var(--overlay-margin-bridge);
     &::after {
       inset: auto;
-      inset-inline-start: calc(50% - var(--bubble-arrow-size)/2);
-      inset-block-start: calc(var(--bubble-arrow-size)/-2);
-      box-shadow: calc(-1*var(--bubble-border-width)) calc(-1*var(--bubble-border-width)) 0 var(--bubble-border-color);
-      border-top-left-radius: var(--bubble-arrow-radius);
+      inset-inline-start: calc(50% - var(--overlay-arrow-size)/2);
+      inset-block-start: calc(var(--overlay-arrow-size)/-2);
+      box-shadow: calc(-1*var(--overlay-border-width)) calc(-1*var(--overlay-border-width)) 0 var(--overlay-border-color);
+      border-top-left-radius: var(--overlay-arrow-radius);
     }
     &::before {
       bottom: auto;
-      top: calc(var(--bubble-bridge-size)*-1);
+      top: calc(var(--overlay-bridge-size)*-1);
     }
   }
-  .bubble-bottom-center {
+  .popover-bottom-center {
     margin-bottom: auto;
-    margin-top: var(--bubble-margin-bridge);
+    margin-top: var(--overlay-margin-bridge);
     &::after {
       inset: auto;
-      inset-inline-start: calc(50% - var(--bubble-arrow-size)/2);
-      inset-block-start: calc(var(--bubble-arrow-size)/-2);
-      box-shadow: calc(-1*var(--bubble-border-width)) calc(-1*var(--bubble-border-width)) 0 var(--bubble-border-color);
-      border-top-left-radius: var(--bubble-arrow-radius);
+      inset-inline-start: calc(50% - var(--overlay-arrow-size)/2);
+      inset-block-start: calc(var(--overlay-arrow-size)/-2);
+      box-shadow: calc(-1*var(--overlay-border-width)) calc(-1*var(--overlay-border-width)) 0 var(--overlay-border-color);
+      border-top-left-radius: var(--overlay-arrow-radius);
     }
     &::before {
       bottom: auto;
-      top: calc(var(--bubble-bridge-size)*-1);
+      top: calc(var(--overlay-bridge-size)*-1);
     }
   }
-  .bubble-bottom-start {
+  .popover-bottom-start {
     margin-bottom: auto;
-    margin-top: var(--bubble-margin-bridge);
+    margin-top: var(--overlay-margin-bridge);
     &::after {
       inset: auto;
-      inset-inline-start: var(--bubble-arrow-offset);
-      inset-block-start: calc(var(--bubble-arrow-size)/-2);
-      box-shadow: calc(-1*var(--bubble-border-width)) calc(-1*var(--bubble-border-width)) 0 var(--bubble-border-color);
-      border-top-left-radius: var(--bubble-arrow-radius);
+      inset-inline-start: var(--overlay-arrow-offset);
+      inset-block-start: calc(var(--overlay-arrow-size)/-2);
+      box-shadow: calc(-1*var(--overlay-border-width)) calc(-1*var(--overlay-border-width)) 0 var(--overlay-border-color);
+      border-top-left-radius: var(--overlay-arrow-radius);
     }
     &::before {
       bottom: auto;
-      top: calc(var(--bubble-bridge-size)*-1);
+      top: calc(var(--overlay-bridge-size)*-1);
     }
   }
-  .bubble-end {
+  .popover-end {
     margin-bottom: auto;
-    margin-inline-start: var(--bubble-margin-bridge);
+    margin-inline-start: var(--overlay-margin-bridge);
     &::after {
       inset: auto;
-      inset-block-start: calc(50% - var(--bubble-arrow-size)/2);
-      inset-inline-start: calc(var(--bubble-arrow-size)/-2);
-      box-shadow: calc(-1*var(--bubble-border-width)) calc(-1*var(--bubble-border-width)) 0 var(--bubble-border-color);
+      inset-block-start: calc(50% - var(--overlay-arrow-size)/2);
+      inset-inline-start: calc(var(--overlay-arrow-size)/-2);
+      box-shadow: calc(-1*var(--overlay-border-width)) calc(-1*var(--overlay-border-width)) 0 var(--overlay-border-color);
       rotate: -45deg;
-      border-top-left-radius: var(--bubble-arrow-radius);
+      border-top-left-radius: var(--overlay-arrow-radius);
     }
     &::before {
       height: 100%;
-      width: var(--bubble-bridge-size);
+      width: var(--overlay-bridge-size);
       bottom: 0;
-      inset-inline-start: calc(var(--bubble-bridge-size)*-1);
+      inset-inline-start: calc(var(--overlay-bridge-size)*-1);
     }
   }
-  .bubble-end-center {
+  .popover-end-center {
     margin-bottom: auto;
-    margin-inline-start: var(--bubble-margin-bridge);
+    margin-inline-start: var(--overlay-margin-bridge);
     &::after {
       inset: auto;
-      inset-block-start: calc(50% - var(--bubble-arrow-size)/2);
-      inset-inline-start: calc(var(--bubble-arrow-size)/-2);
-      box-shadow: calc(-1*var(--bubble-border-width)) calc(-1*var(--bubble-border-width)) 0 var(--bubble-border-color);
+      inset-block-start: calc(50% - var(--overlay-arrow-size)/2);
+      inset-inline-start: calc(var(--overlay-arrow-size)/-2);
+      box-shadow: calc(-1*var(--overlay-border-width)) calc(-1*var(--overlay-border-width)) 0 var(--overlay-border-color);
       rotate: -45deg;
-      border-top-left-radius: var(--bubble-arrow-radius);
+      border-top-left-radius: var(--overlay-arrow-radius);
     }
     &::before {
       height: 100%;
-      width: var(--bubble-bridge-size);
+      width: var(--overlay-bridge-size);
       bottom: 0;
-      inset-inline-start: calc(var(--bubble-bridge-size)*-1);
+      inset-inline-start: calc(var(--overlay-bridge-size)*-1);
     }
   }
-  .bubble-end-top {
+  .popover-end-top {
     margin-bottom: auto;
-    margin-inline-start: var(--bubble-margin-bridge);
+    margin-inline-start: var(--overlay-margin-bridge);
     &::after {
       inset: auto;
-      inset-block-start: var(--bubble-arrow-offset);
-      inset-inline-start: calc(var(--bubble-arrow-size)/-2);
-      box-shadow: calc(-1*var(--bubble-border-width)) calc(-1*var(--bubble-border-width)) 0 var(--bubble-border-color);
+      inset-block-start: var(--overlay-arrow-offset);
+      inset-inline-start: calc(var(--overlay-arrow-size)/-2);
+      box-shadow: calc(-1*var(--overlay-border-width)) calc(-1*var(--overlay-border-width)) 0 var(--overlay-border-color);
       rotate: -45deg;
-      border-top-left-radius: var(--bubble-arrow-radius);
+      border-top-left-radius: var(--overlay-arrow-radius);
     }
     &::before {
       height: 100%;
-      width: var(--bubble-bridge-size);
+      width: var(--overlay-bridge-size);
       bottom: 0;
-      inset-inline-start: calc(var(--bubble-bridge-size)*-1);
+      inset-inline-start: calc(var(--overlay-bridge-size)*-1);
     }
   }
-  .bubble-end-bottom {
+  .popover-end-bottom {
     margin-bottom: auto;
-    margin-inline-start: var(--bubble-margin-bridge);
+    margin-inline-start: var(--overlay-margin-bridge);
     &::after {
       inset: auto;
-      inset-block-end: var(--bubble-arrow-offset);
-      inset-inline-start: calc(var(--bubble-arrow-size)/-2);
-      box-shadow: calc(-1*var(--bubble-border-width)) calc(-1*var(--bubble-border-width)) 0 var(--bubble-border-color);
+      inset-block-end: var(--overlay-arrow-offset);
+      inset-inline-start: calc(var(--overlay-arrow-size)/-2);
+      box-shadow: calc(-1*var(--overlay-border-width)) calc(-1*var(--overlay-border-width)) 0 var(--overlay-border-color);
       rotate: -45deg;
-      border-top-left-radius: var(--bubble-arrow-radius);
+      border-top-left-radius: var(--overlay-arrow-radius);
     }
     &::before {
       height: 100%;
-      width: var(--bubble-bridge-size);
+      width: var(--overlay-bridge-size);
       bottom: 0;
-      inset-inline-start: calc(var(--bubble-bridge-size)*-1);
+      inset-inline-start: calc(var(--overlay-bridge-size)*-1);
     }
   }
-  .bubble-top {
+  .popover-top {
     &::after {
       inset: auto;
-      inset-inline-start: calc(50% - var(--bubble-arrow-size)/2);
-      inset-block-end: calc(var(--bubble-arrow-size)/-2);
-      box-shadow: var(--bubble-border-width) var(--bubble-border-width) 0 var(--bubble-border-color);
-      border-bottom-right-radius: var(--bubble-arrow-radius);
+      inset-inline-start: calc(50% - var(--overlay-arrow-size)/2);
+      inset-block-end: calc(var(--overlay-arrow-size)/-2);
+      box-shadow: var(--overlay-border-width) var(--overlay-border-width) 0 var(--overlay-border-color);
+      border-bottom-right-radius: var(--overlay-arrow-radius);
     }
   }
-  .bubble-top-center {
+  .popover-top-center {
     &::after {
       inset: auto;
-      inset-inline-start: calc(50% - var(--bubble-arrow-size)/2);
-      inset-block-end: calc(var(--bubble-arrow-size)/-2);
-      box-shadow: var(--bubble-border-width) var(--bubble-border-width) 0 var(--bubble-border-color);
-      border-bottom-right-radius: var(--bubble-arrow-radius);
+      inset-inline-start: calc(50% - var(--overlay-arrow-size)/2);
+      inset-block-end: calc(var(--overlay-arrow-size)/-2);
+      box-shadow: var(--overlay-border-width) var(--overlay-border-width) 0 var(--overlay-border-color);
+      border-bottom-right-radius: var(--overlay-arrow-radius);
     }
   }
-  .bubble-top-start {
+  .popover-top-start {
     &::after {
       inset: auto;
-      inset-inline-start: var(--bubble-arrow-offset);
-      inset-block-end: calc(var(--bubble-arrow-size)/-2);
-      box-shadow: var(--bubble-border-width) var(--bubble-border-width) 0 var(--bubble-border-color);
-      border-bottom-right-radius: var(--bubble-arrow-radius);
+      inset-inline-start: var(--overlay-arrow-offset);
+      inset-block-end: calc(var(--overlay-arrow-size)/-2);
+      box-shadow: var(--overlay-border-width) var(--overlay-border-width) 0 var(--overlay-border-color);
+      border-bottom-right-radius: var(--overlay-arrow-radius);
     }
   }
   .bookmark-start {
@@ -5279,34 +5299,34 @@
     }
   }
   .drawer-start {
-    --drawer-translate: -100% 0;
+    --overlay-translate: -100% 0;
     .drawer-wrapper {
       inset: auto;
       inset-inline-start: 0;
     }
   }
-  .bubble-bottom-end {
+  .popover-bottom-end {
     margin-bottom: auto;
-    margin-top: var(--bubble-margin-bridge);
+    margin-top: var(--overlay-margin-bridge);
     &::after {
       inset: auto;
-      inset-inline-end: var(--bubble-arrow-offset);
-      inset-block-start: calc(var(--bubble-arrow-size)/-2);
-      box-shadow: calc(-1*var(--bubble-border-width)) calc(-1*var(--bubble-border-width)) 0 var(--bubble-border-color);
-      border-top-left-radius: var(--bubble-arrow-radius);
+      inset-inline-end: var(--overlay-arrow-offset);
+      inset-block-start: calc(var(--overlay-arrow-size)/-2);
+      box-shadow: calc(-1*var(--overlay-border-width)) calc(-1*var(--overlay-border-width)) 0 var(--overlay-border-color);
+      border-top-left-radius: var(--overlay-arrow-radius);
     }
     &::before {
       bottom: auto;
-      top: calc(var(--bubble-bridge-size)*-1);
+      top: calc(var(--overlay-bridge-size)*-1);
     }
   }
-  .bubble-top-end {
+  .popover-top-end {
     &::after {
       inset: auto;
-      inset-inline-end: var(--bubble-arrow-offset);
-      inset-block-end: calc(var(--bubble-arrow-size)/-2);
-      box-shadow: var(--bubble-border-width) var(--bubble-border-width) 0 var(--bubble-border-color);
-      border-bottom-right-radius: var(--bubble-arrow-radius);
+      inset-inline-end: var(--overlay-arrow-offset);
+      inset-block-end: calc(var(--overlay-arrow-size)/-2);
+      box-shadow: var(--overlay-border-width) var(--overlay-border-width) 0 var(--overlay-border-color);
+      border-bottom-right-radius: var(--overlay-arrow-radius);
     }
   }
   .bookmark-end {
@@ -5360,17 +5380,17 @@
     }
   }
   .drawer-end {
-    --drawer-translate: 100% 0;
+    --overlay-translate: 100% 0;
     .drawer-wrapper {
       inset: auto;
       inset-inline-end: 0;
     }
   }
   .drawer-bottom {
-    --drawer-width-wrapper: var(--drawer-width-max);
-    --drawer-width-max: 100%;
-    --drawer-height-max: calc(100% - var(--drawer-gap)*2);
-    --drawer-translate: 0 100%;
+    --overlay-width-wrapper: var(--overlay-width-max);
+    --overlay-width-max: 100%;
+    --overlay-height-max: calc(100% - var(--overlay-gap)*2);
+    --overlay-translate: 0 100%;
     .drawer-wrapper {
       width: 100%;
       height: auto;
@@ -5720,7 +5740,7 @@
   }
   .dialog-tools-outside {
     &:where(:has(.dialog-tools)) {
-      --dialog-gap: calc(var(--default-gap)*3);
+      --overlay-gap: calc(var(--default-gap)*3);
       &:where(:has(.dialog-backdrop)) {
         .dialog-tools {
           --tools-color: rgba(255, 255, 255, 0.5);
@@ -5731,7 +5751,18 @@
         inset-block-start: 0;
         inset-inline-end: 0;
         flex-direction: column;
-        transform: translateX(calc((100% + var(--dialog-tools-margin)) * var(--direction-factor-1)));
+        transform: translateX(calc((100% + var(--overlay-tools-margin)) * var(--direction-factor-1)));
+      }
+    }
+  }
+  .popover-tools-outside {
+    &:where(:has(.popover-tools)) {
+      --overlay-gap: calc(var(--default-gap)*3);
+      .popover-tools {
+        inset-block-start: 0;
+        inset-inline-end: 0;
+        flex-direction: column;
+        transform: translateX(calc((100% + var(--overlay-tools-margin)) * var(--direction-factor-1)));
       }
     }
   }
@@ -6356,9 +6387,9 @@
       }
     }
   }
-  .bubble-center {
+  .popover-center {
     margin: auto;
-    --bubble-margin-bridge: 0;
+    --overlay-margin-bridge: 0;
     &::after, &::before {
       display: none;
     }
@@ -9816,49 +9847,49 @@
     }
   }
   .dialog-top-start {
-    --dialog-row: flex-start;
-    --dialog-col: flex-start;
+    --overlay-row: flex-start;
+    --overlay-col: flex-start;
     .dialog-wrapper {
-      margin-inline-start: var(--dialog-gap);
-      margin-block-start: var(--dialog-gap);
+      margin-inline-start: var(--overlay-gap);
+      margin-block-start: var(--overlay-gap);
     }
   }
   .dialog-bottom-start {
-    --dialog-row: flex-start;
-    --dialog-col: flex-end;
+    --overlay-row: flex-start;
+    --overlay-col: flex-end;
     .dialog-wrapper {
-      margin-inline-start: var(--dialog-gap);
-      margin-block-end: var(--dialog-gap);
+      margin-inline-start: var(--overlay-gap);
+      margin-block-end: var(--overlay-gap);
     }
   }
   .dialog-center-start {
-    --dialog-row: flex-start;
-    --dialog-col: center;
+    --overlay-row: flex-start;
+    --overlay-col: center;
     .dialog-wrapper {
-      margin-inline-start: var(--dialog-gap);
+      margin-inline-start: var(--overlay-gap);
     }
   }
   .dialog-start {
-    --dialog-row: flex-start;
-    --dialog-col: center;
+    --overlay-row: flex-start;
+    --overlay-col: center;
     .dialog-wrapper {
-      margin-inline-start: var(--dialog-gap);
+      margin-inline-start: var(--overlay-gap);
     }
   }
   .dialog-top-end {
-    --dialog-row: flex-end;
-    --dialog-col: flex-start;
+    --overlay-row: flex-end;
+    --overlay-col: flex-start;
     .dialog-wrapper {
-      margin-inline-end: var(--dialog-gap);
-      margin-block-start: var(--dialog-gap);
+      margin-inline-end: var(--overlay-gap);
+      margin-block-start: var(--overlay-gap);
     }
   }
   .dialog-bottom-end {
-    --dialog-row: flex-end;
-    --dialog-col: flex-end;
+    --overlay-row: flex-end;
+    --overlay-col: flex-end;
     .dialog-wrapper {
-      margin-inline-end: var(--dialog-gap);
-      margin-block-end: var(--dialog-gap);
+      margin-inline-end: var(--overlay-gap);
+      margin-block-end: var(--overlay-gap);
     }
   }
   .tree-btns {
@@ -9902,17 +9933,17 @@
     }
   }
   .dialog-center-end {
-    --dialog-row: flex-end;
-    --dialog-col: center;
+    --overlay-row: flex-end;
+    --overlay-col: center;
     .dialog-wrapper {
-      margin-inline-end: var(--dialog-gap);
+      margin-inline-end: var(--overlay-gap);
     }
   }
   .dialog-end {
-    --dialog-row: flex-end;
-    --dialog-col: center;
+    --overlay-row: flex-end;
+    --overlay-col: center;
     .dialog-wrapper {
-      margin-inline-end: var(--dialog-gap);
+      margin-inline-end: var(--overlay-gap);
     }
   }
   .reset-ol {
@@ -9940,31 +9971,31 @@
     }
   }
   .dialog-top {
-    --dialog-row: center;
-    --dialog-col: flex-start;
+    --overlay-row: center;
+    --overlay-col: flex-start;
     .dialog-wrapper {
-      margin-block-start: var(--dialog-gap);
+      margin-block-start: var(--overlay-gap);
     }
   }
   .dialog-top-center {
-    --dialog-row: center;
-    --dialog-col: flex-start;
+    --overlay-row: center;
+    --overlay-col: flex-start;
     .dialog-wrapper {
-      margin-block-start: var(--dialog-gap);
+      margin-block-start: var(--overlay-gap);
     }
   }
   .dialog-bottom {
-    --dialog-row: center;
-    --dialog-col: flex-end;
+    --overlay-row: center;
+    --overlay-col: flex-end;
     .dialog-wrapper {
-      margin-block-end: var(--dialog-gap);
+      margin-block-end: var(--overlay-gap);
     }
   }
   .dialog-bottom-center {
-    --dialog-row: center;
-    --dialog-col: flex-end;
+    --overlay-row: center;
+    --overlay-col: flex-end;
     .dialog-wrapper {
-      margin-block-end: var(--dialog-gap);
+      margin-block-end: var(--overlay-gap);
     }
   }
   .comment-end {
@@ -9984,7 +10015,7 @@
     line-height: calc(var(--spacing) * 8);
     height: 1lh;
     padding: 0 1rem;
-    margin-top: var(--dialog-tools-margin);
+    margin-top: var(--overlay-tools-margin);
     display: flex;
     align-items: center;
     gap: 0.5em;
@@ -9995,7 +10026,18 @@
     line-height: calc(var(--spacing) * 8);
     height: 1lh;
     padding: 0 1rem;
-    margin-top: var(--drawer-tools-margin);
+    margin-top: var(--overlay-tools-margin);
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+  }
+  .popover-header {
+    line-height: calc(var(--spacing) * 8);
+    height: 1lh;
+    padding: 0 1rem;
+    margin-top: var(--overlay-tools-margin);
     display: flex;
     align-items: center;
     gap: 0.5em;
@@ -10072,6 +10114,12 @@
       >:first-child [data-role=track]>:first-child, >:last-child [data-role=track]>:last-child {
         opacity: 0;
       }
+    }
+  }
+  .dialog-content {
+    border-radius: inherit;
+    + textarea {
+      margin-top: 1rem;
     }
   }
   .stats-4 {
@@ -10448,7 +10496,7 @@
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior: contain;
-    padding: var(--dialog-padding-body);
+    padding: var(--overlay-padding-body);
     &:where(:last-child) {
       border-end-start-radius: inherit;
       border-end-end-radius: inherit;
@@ -10465,7 +10513,24 @@
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior: contain;
-    padding: var(--drawer-padding-body);
+    padding: var(--overlay-padding-body);
+    &:where(:last-child) {
+      border-end-start-radius: inherit;
+      border-end-end-radius: inherit;
+    }
+    &:where(:first-child) {
+      border-start-start-radius: inherit;
+      border-start-end-radius: inherit;
+    }
+  }
+  .popover-body {
+    flex: auto;
+    box-sizing: border-box;
+    display: block;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    padding: var(--overlay-padding-body);
     &:where(:last-child) {
       border-end-start-radius: inherit;
       border-end-end-radius: inherit;
@@ -11042,8 +11107,8 @@
     }
   }
   .dialog-fullscreen {
-    --dialog-width-wrapper: var(--dialog-width-max);
-    --dialog-height-wrapper: var(--dialog-height-max);
+    --overlay-width-wrapper: var(--overlay-width-max);
+    --overlay-height-wrapper: var(--overlay-height-max);
     .dialog-wrapper {
       display: flex;
       flex-direction: column;
@@ -11577,16 +11642,10 @@
       display: inline-flex;
     }
   }
-  .bubble-fullscreen {
-    --bubble-width: var(--bubble-width-max);
-    --bubble-height: var(--bubble-height-max);
-    --bubble-margin-bridge: 0;
-    &::after, &::before {
-      display: none;
-    }
-  }
-  .bubble-detached {
-    --bubble-margin-bridge: 0;
+  .popover-fullscreen {
+    --overlay-width: var(--overlay-width-max);
+    --overlay-height: var(--overlay-height-max);
+    --overlay-margin-bridge: 0;
     &::after, &::before {
       display: none;
     }
@@ -11594,6 +11653,12 @@
   .input-inline {
     --input-width: auto;
     display: inline-flex;
+  }
+  .popover-detached {
+    --overlay-margin-bridge: 0;
+    &::after, &::before {
+      display: none;
+    }
   }
   .block {
     display: block;
@@ -12374,10 +12439,10 @@
     border-radius: inherit;
   }
   .drawer-top {
-    --drawer-translate: 0 -100%;
-    --drawer-width-wrapper: var(--drawer-width-max);
-    --drawer-width-max: 100%;
-    --drawer-height-max: calc(100% - var(--drawer-gap)*2);
+    --overlay-translate: 0 -100%;
+    --overlay-width-wrapper: var(--overlay-width-max);
+    --overlay-width-max: 100%;
+    --overlay-height-max: calc(100% - var(--overlay-gap)*2);
     .drawer-wrapper {
       width: 100%;
       height: auto;
@@ -12777,6 +12842,13 @@
     white-space: nowrap;
     overflow: hidden;
   }
+  .popover-title {
+    font-weight: bolder;
+    flex: auto;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
   .field-borderless {
     --field-padding-y: var(--field-gap);
     --field-padding-x: var(--default-gap);
@@ -12916,10 +12988,10 @@
     }
   }
   .drawer-open {
-    --drawer-pointer-events-wrapper: auto;
-    --drawer-pointer-events-backdrop: auto;
-    --drawer-opacity-wrapper: 1;
-    --drawer-opacity-backdrop: 1;
+    --overlay-pointer-events-wrapper: auto;
+    --overlay-pointer-events-backdrop: auto;
+    --overlay-opacity-wrapper: 1;
+    --overlay-opacity-backdrop: 1;
     .drawer-wrapper {
       translate: 0 0;
     }
@@ -13099,10 +13171,6 @@
   .scale-in {
     --: ;
     scale: 1;
-  }
-  .scale-out {
-    --: ;
-    scale: 0.6;
   }
   .scale-up {
     --: ;
@@ -13888,9 +13956,9 @@
     gap: calc(var(--spacing) * 4);
   }
   .dialog-media {
-    --dialog-padding-body: 0;
+    --overlay-padding-body: 0;
     &:where(:has(.dialog-backdrop):not(:has(.dialog-header)):not(:has(.dialog-footer))) {
-      --dialog-background: var(--color-stage-dark);
+      --overlay-background: var(--color-stage-dark);
     }
     .dialog-body {
       overflow: hidden;
@@ -13912,9 +13980,9 @@
     }
   }
   .drawer-media {
-    --drawer-padding-body: 0;
+    --overlay-padding-body: 0;
     &:where(:has(.drawer-backdrop):not(:has(.drawer-header)):not(:has(.drawer-footer))) {
-      --drawer-background: var(--color-stage-dark);
+      --overlay-background: var(--color-stage-dark);
     }
     .drawer-body {
       overflow: hidden;
@@ -15288,10 +15356,10 @@
     --: ;
     border-radius: 15px 120px 35px 80px / 90px 25px 110px 45px;
   }
-  .dialog-content {
+  .drawer-content {
     border-radius: inherit;
   }
-  .drawer-content {
+  .popover-content {
     border-radius: inherit;
   }
   .rounded {
@@ -15325,26 +15393,26 @@
   .drawer-rounded {
     &:where(:not(.drawer-start, .drawer-top, .drawer-bottom)) {
       .drawer-wrapper {
-        border-start-start-radius: var(--drawer-border-radius);
-        border-end-start-radius: var(--drawer-border-radius);
+        border-start-start-radius: var(--overlay-border-radius);
+        border-end-start-radius: var(--overlay-border-radius);
       }
     }
     &:where(.drawer-start) {
       .drawer-wrapper {
-        border-start-end-radius: var(--drawer-border-radius);
-        border-end-end-radius: var(--drawer-border-radius);
+        border-start-end-radius: var(--overlay-border-radius);
+        border-end-end-radius: var(--overlay-border-radius);
       }
     }
     &:where(.drawer-top) {
       .drawer-wrapper {
-        border-end-start-radius: var(--drawer-border-radius);
-        border-end-end-radius: var(--drawer-border-radius);
+        border-end-start-radius: var(--overlay-border-radius);
+        border-end-end-radius: var(--overlay-border-radius);
       }
     }
     &:where(.drawer-bottom) {
       .drawer-wrapper {
-        border-start-start-radius: var(--drawer-border-radius);
-        border-start-end-radius: var(--drawer-border-radius);
+        border-start-start-radius: var(--overlay-border-radius);
+        border-start-end-radius: var(--overlay-border-radius);
       }
     }
   }
@@ -15411,7 +15479,7 @@
   .dialog-note {
     color: var(--color-caption);
     border-top: 1px solid var(--color-title-bd);
-    background-color: var(--color-title-bg);
+    background-color: var(--overlay-note-background);
     font-size: var(--text-xs);
     text-align: center;
     padding: 0.75em;
@@ -15421,7 +15489,17 @@
   .drawer-note {
     color: var(--color-caption);
     border-top: 1px solid var(--color-title-bd);
-    background-color: var(--color-title-bg);
+    background-color: var(--overlay-note-background);
+    font-size: var(--text-xs);
+    text-align: center;
+    padding: 0.75em;
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+  }
+  .popover-note {
+    color: var(--color-caption);
+    border-top: 1px solid var(--color-title-bd);
+    background-color: var(--overlay-note-background);
     font-size: var(--text-xs);
     text-align: center;
     padding: 0.75em;
@@ -15434,7 +15512,7 @@
       border-end-end-radius: inherit;
     }
     &:where(:not(:has(.btns, .btns-flush))) {
-      padding: var(--dialog-padding-body);
+      padding: var(--overlay-padding-body);
     }
   }
   .drawer-footer {
@@ -15443,7 +15521,16 @@
       border-end-end-radius: inherit;
     }
     &:where(:not(:has(.btns, .btns-flush))) {
-      padding: var(--drawer-padding-body);
+      padding: var(--overlay-padding-body);
+    }
+  }
+  .popover-footer {
+    &:where(:last-child) {
+      border-end-start-radius: inherit;
+      border-end-end-radius: inherit;
+    }
+    &:where(:not(:has(.btns, .btns-flush))) {
+      padding: var(--overlay-padding-body);
     }
   }
   .border {
@@ -19603,9 +19690,6 @@
   .bg-amber-500 {
     background-color: var(--color-amber-500);
   }
-  .bg-black {
-    background-color: var(--color-black);
-  }
   .bg-black\/40 {
     background-color: color-mix(in srgb, #000 40%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -22663,13 +22747,10 @@
       opacity: 0;
     }
   }
-  .poster-marker-hidden {
-    opacity: 0;
-  }
   .dialog-alert {
-    --dialog-opacity-backdrop: 0;
-    --dialog-pointer-events-backdrop: none;
-    --dialog-zindex: 1700;
+    --overlay-opacity-backdrop: 0;
+    --overlay-pointer-events-backdrop: none;
+    --overlay-zindex: 1700;
     .dialog-wrapper {
       border: 1px solid var(--color-title-bd);
       --tw-shadow: 1px 1px 0.75rem var(--tw-shadow-color, oklch(from var(--color-black) l c h / 0.12));
@@ -22677,9 +22758,9 @@
     }
   }
   .dialog-confirm {
-    --dialog-opacity-backdrop: 0;
-    --dialog-pointer-events-backdrop: none;
-    --dialog-zindex: 1700;
+    --overlay-opacity-backdrop: 0;
+    --overlay-pointer-events-backdrop: none;
+    --overlay-zindex: 1700;
     .dialog-wrapper {
       border: 1px solid var(--color-title-bd);
       --tw-shadow: 1px 1px 0.75rem var(--tw-shadow-color, oklch(from var(--color-black) l c h / 0.12));
@@ -22687,9 +22768,9 @@
     }
   }
   .dialog-prompt {
-    --dialog-opacity-backdrop: 0;
-    --dialog-pointer-events-backdrop: none;
-    --dialog-zindex: 1700;
+    --overlay-opacity-backdrop: 0;
+    --overlay-pointer-events-backdrop: none;
+    --overlay-zindex: 1700;
     .dialog-wrapper {
       border: 1px solid var(--color-title-bd);
       --tw-shadow: 1px 1px 0.75rem var(--tw-shadow-color, oklch(from var(--color-black) l c h / 0.12));
@@ -22732,6 +22813,10 @@
   }
   .shadow-none {
     --tw-shadow: 0 0 #0000;
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-overlay {
+    --tw-shadow: 1px 1px 0.75rem var(--tw-shadow-color, oklch(from var(--color-black) l c h / 0.12));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .shadow-sm {
@@ -24298,34 +24383,16 @@
       box-shadow: inset calc(-1px * var(--direction-factor-1)) 0 0 0 var(--table-border-color);
     }
   }
-  .shadow-blue-500 {
-    --tw-shadow-color: oklch(62.3% 0.214 259.815);
-    @supports (color: color-mix(in lab, red, red)) {
-      --tw-shadow-color: color-mix(in oklab, var(--color-blue-500) var(--tw-shadow-alpha), transparent);
-    }
-  }
   .shadow-blue-500\/50 {
     --tw-shadow-color: color-mix(in srgb, oklch(62.3% 0.214 259.815) 50%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-blue-500) 50%, transparent) var(--tw-shadow-alpha), transparent);
     }
   }
-  .shadow-green-500 {
-    --tw-shadow-color: oklch(72.3% 0.219 149.579);
-    @supports (color: color-mix(in lab, red, red)) {
-      --tw-shadow-color: color-mix(in oklab, var(--color-green-500) var(--tw-shadow-alpha), transparent);
-    }
-  }
   .shadow-green-500\/40 {
     --tw-shadow-color: color-mix(in srgb, oklch(72.3% 0.219 149.579) 40%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-green-500) 40%, transparent) var(--tw-shadow-alpha), transparent);
-    }
-  }
-  .shadow-red-500 {
-    --tw-shadow-color: oklch(63.7% 0.237 25.331);
-    @supports (color: color-mix(in lab, red, red)) {
-      --tw-shadow-color: color-mix(in oklab, var(--color-red-500) var(--tw-shadow-alpha), transparent);
     }
   }
   .shadow-red-500\/40 {
@@ -25413,10 +25480,6 @@
   .duration-slowest {
     --: ;
     transition-duration: var(--duration-slowest);
-  }
-  .ease-in-out {
-    --tw-ease: var(--ease-in-out);
-    transition-timing-function: var(--ease-in-out);
   }
   .ease-out {
     --tw-ease: var(--ease-out);
@@ -29979,419 +30042,131 @@
     --chroma-bd-active: 0.085;
     --chroma-body: 0.056;
   }
-  .bubble-caption {
-    &:where(:not(.bubble-solid, .bubble-outline, .bubble-subtle)) {
-      --bubble-border-color: oklch(from var(--color-caption) var(--light-threshold-bd) calc(c * var(--color-c-factor)) h);
-      --bubble-border-color: var(--color-caption-bd);
+  .popover-error {
+    &:where(:not(.popover-solid, .popover-outline, .popover-subtle)) {
+      --overlay-border-color: oklch(from var(--color-error) var(--light-threshold-bd) calc(c * var(--color-c-factor)) h);
+      --overlay-border-color: var(--color-error-bd);
     }
-    &:where(.bubble-outline) {
-      --bubble-border-color: var(--color-caption);
-      --bubble-background: oklch(from var(--color-caption) var(--light-threshold-surface) calc(min(c, var(--chroma-surface)) * var(--color-c-factor)) h);
-      --bubble-color: oklch(from var(--color-caption) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-caption-fg);
+    &:where(.popover-outline) {
+      --overlay-border-color: var(--color-error);
+      --overlay-background: oklch(from var(--color-error) var(--light-threshold-surface) calc(min(c, var(--chroma-surface)) * var(--color-c-factor)) h);
+      --overlay-color: oklch(from var(--color-error) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+      --overlay-color: var(--color-error-fg);
     }
-    &:where(.bubble-solid) {
-      --bubble-background: var(--color-caption);
-      --bubble-color: oklch(from var(--color-caption) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-      --bubble-color: var(--color-caption-contrast);
+    &:where(.popover-solid) {
+      --overlay-background: var(--color-error);
+      --overlay-color: oklch(from var(--color-error) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
+      --overlay-color: var(--color-error-contrast);
     }
-    &:where(.bubble-subtle) {
-      --bubble-border-color: transparent;
-      --bubble-background: oklch(from var(--color-caption-base) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
-      --bubble-background: var(--color-caption-surface);
-      --bubble-color: oklch(from var(--color-caption) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-caption-fg);
-      --tmp-bubble-background: oklch(from var(--color-caption-base) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
-      --tmp-bubble-background: var(--color-caption-bg);
+    &:where(.popover-subtle) {
+      --overlay-border-color: transparent;
+      --overlay-background: oklch(from var(--color-error-base) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
+      --overlay-background: var(--color-error-surface);
+      --overlay-color: oklch(from var(--color-error) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+      --overlay-color: var(--color-error-fg);
+      --tmp-popover-background: oklch(from var(--color-error-base) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
+      --tmp-popover-background: var(--color-error-bg);
       &:where(.dark, .dark *) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
+        --overlay-background: linear-gradient(var(--tmp-popover-background), var(--tmp-popover-background)), var(--color-stage);
       }
       @media (prefers-color-scheme: dark) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
+        --overlay-background: linear-gradient(var(--tmp-popover-background), var(--tmp-popover-background)), var(--color-stage);
       }
     }
   }
-  .bubble-description {
-    &:where(:not(.bubble-solid, .bubble-outline, .bubble-subtle)) {
-      --bubble-border-color: oklch(from var(--color-description) var(--light-threshold-bd) calc(c * var(--color-c-factor)) h);
-      --bubble-border-color: var(--color-description-bd);
+  .popover-primary {
+    &:where(:not(.popover-solid, .popover-outline, .popover-subtle)) {
+      --overlay-border-color: oklch(from var(--color-primary) var(--light-threshold-bd) calc(c * var(--color-c-factor)) h);
+      --overlay-border-color: var(--color-primary-bd);
     }
-    &:where(.bubble-outline) {
-      --bubble-border-color: var(--color-description);
-      --bubble-background: oklch(from var(--color-description) var(--light-threshold-surface) calc(min(c, var(--chroma-surface)) * var(--color-c-factor)) h);
-      --bubble-color: oklch(from var(--color-description) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-description-fg);
+    &:where(.popover-outline) {
+      --overlay-border-color: var(--color-primary);
+      --overlay-background: oklch(from var(--color-primary) var(--light-threshold-surface) calc(min(c, var(--chroma-surface)) * var(--color-c-factor)) h);
+      --overlay-color: oklch(from var(--color-primary) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+      --overlay-color: var(--color-primary-fg);
     }
-    &:where(.bubble-solid) {
-      --bubble-background: var(--color-description);
-      --bubble-color: oklch(from var(--color-description) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-      --bubble-color: var(--color-description-contrast);
+    &:where(.popover-solid) {
+      --overlay-background: var(--color-primary);
+      --overlay-color: oklch(from var(--color-primary) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
+      --overlay-color: var(--color-primary-contrast);
     }
-    &:where(.bubble-subtle) {
-      --bubble-border-color: transparent;
-      --bubble-background: oklch(from var(--color-description-base) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
-      --bubble-background: var(--color-description-surface);
-      --bubble-color: oklch(from var(--color-description) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-description-fg);
-      --tmp-bubble-background: oklch(from var(--color-description-base) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
-      --tmp-bubble-background: var(--color-description-bg);
+    &:where(.popover-subtle) {
+      --overlay-border-color: transparent;
+      --overlay-background: oklch(from var(--color-primary-base) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
+      --overlay-background: var(--color-primary-surface);
+      --overlay-color: oklch(from var(--color-primary) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+      --overlay-color: var(--color-primary-fg);
+      --tmp-popover-background: oklch(from var(--color-primary-base) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
+      --tmp-popover-background: var(--color-primary-bg);
       &:where(.dark, .dark *) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
+        --overlay-background: linear-gradient(var(--tmp-popover-background), var(--tmp-popover-background)), var(--color-stage);
       }
       @media (prefers-color-scheme: dark) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
+        --overlay-background: linear-gradient(var(--tmp-popover-background), var(--tmp-popover-background)), var(--color-stage);
       }
     }
   }
-  .bubble-error {
-    &:where(:not(.bubble-solid, .bubble-outline, .bubble-subtle)) {
-      --bubble-border-color: oklch(from var(--color-error) var(--light-threshold-bd) calc(c * var(--color-c-factor)) h);
-      --bubble-border-color: var(--color-error-bd);
+  .popover-success {
+    &:where(:not(.popover-solid, .popover-outline, .popover-subtle)) {
+      --overlay-border-color: oklch(from var(--color-success) var(--light-threshold-bd) calc(c * var(--color-c-factor)) h);
+      --overlay-border-color: var(--color-success-bd);
     }
-    &:where(.bubble-outline) {
-      --bubble-border-color: var(--color-error);
-      --bubble-background: oklch(from var(--color-error) var(--light-threshold-surface) calc(min(c, var(--chroma-surface)) * var(--color-c-factor)) h);
-      --bubble-color: oklch(from var(--color-error) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-error-fg);
+    &:where(.popover-outline) {
+      --overlay-border-color: var(--color-success);
+      --overlay-background: oklch(from var(--color-success) var(--light-threshold-surface) calc(min(c, var(--chroma-surface)) * var(--color-c-factor)) h);
+      --overlay-color: oklch(from var(--color-success) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+      --overlay-color: var(--color-success-fg);
     }
-    &:where(.bubble-solid) {
-      --bubble-background: var(--color-error);
-      --bubble-color: oklch(from var(--color-error) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-      --bubble-color: var(--color-error-contrast);
+    &:where(.popover-solid) {
+      --overlay-background: var(--color-success);
+      --overlay-color: oklch(from var(--color-success) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
+      --overlay-color: var(--color-success-contrast);
     }
-    &:where(.bubble-subtle) {
-      --bubble-border-color: transparent;
-      --bubble-background: oklch(from var(--color-error-base) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
-      --bubble-background: var(--color-error-surface);
-      --bubble-color: oklch(from var(--color-error) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-error-fg);
-      --tmp-bubble-background: oklch(from var(--color-error-base) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
-      --tmp-bubble-background: var(--color-error-bg);
+    &:where(.popover-subtle) {
+      --overlay-border-color: transparent;
+      --overlay-background: oklch(from var(--color-success-base) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
+      --overlay-background: var(--color-success-surface);
+      --overlay-color: oklch(from var(--color-success) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+      --overlay-color: var(--color-success-fg);
+      --tmp-popover-background: oklch(from var(--color-success-base) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
+      --tmp-popover-background: var(--color-success-bg);
       &:where(.dark, .dark *) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
+        --overlay-background: linear-gradient(var(--tmp-popover-background), var(--tmp-popover-background)), var(--color-stage);
       }
       @media (prefers-color-scheme: dark) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
+        --overlay-background: linear-gradient(var(--tmp-popover-background), var(--tmp-popover-background)), var(--color-stage);
       }
     }
   }
-  .bubble-highlight {
-    &:where(:not(.bubble-solid, .bubble-outline, .bubble-subtle)) {
-      --bubble-border-color: oklch(from var(--color-highlight) var(--light-threshold-bd) calc(c * var(--color-c-factor)) h);
-      --bubble-border-color: var(--color-highlight-bd);
+  .popover-title {
+    &:where(:not(.popover-solid, .popover-outline, .popover-subtle)) {
+      --overlay-border-color: oklch(from var(--color-title) var(--light-threshold-bd) calc(c * var(--color-c-factor)) h);
+      --overlay-border-color: var(--color-title-bd);
     }
-    &:where(.bubble-outline) {
-      --bubble-border-color: var(--color-highlight);
-      --bubble-background: oklch(from var(--color-highlight) var(--light-threshold-surface) calc(min(c, var(--chroma-surface)) * var(--color-c-factor)) h);
-      --bubble-color: oklch(from var(--color-highlight) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-highlight-fg);
+    &:where(.popover-outline) {
+      --overlay-border-color: var(--color-title);
+      --overlay-background: oklch(from var(--color-title) var(--light-threshold-surface) calc(min(c, var(--chroma-surface)) * var(--color-c-factor)) h);
+      --overlay-color: oklch(from var(--color-title) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+      --overlay-color: var(--color-title-fg);
     }
-    &:where(.bubble-solid) {
-      --bubble-background: var(--color-highlight);
-      --bubble-color: oklch(from var(--color-highlight) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-      --bubble-color: var(--color-highlight-contrast);
+    &:where(.popover-solid) {
+      --overlay-background: var(--color-title);
+      --overlay-color: oklch(from var(--color-title) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
+      --overlay-color: var(--color-title-contrast);
     }
-    &:where(.bubble-subtle) {
-      --bubble-border-color: transparent;
-      --bubble-background: oklch(from var(--color-highlight-base) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
-      --bubble-background: var(--color-highlight-surface);
-      --bubble-color: oklch(from var(--color-highlight) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-highlight-fg);
-      --tmp-bubble-background: oklch(from var(--color-highlight-base) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
-      --tmp-bubble-background: var(--color-highlight-bg);
+    &:where(.popover-subtle) {
+      --overlay-border-color: transparent;
+      --overlay-background: oklch(from var(--color-title-base) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
+      --overlay-background: var(--color-title-surface);
+      --overlay-color: oklch(from var(--color-title) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+      --overlay-color: var(--color-title-fg);
+      --tmp-popover-background: oklch(from var(--color-title-base) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
+      --tmp-popover-background: var(--color-title-bg);
       &:where(.dark, .dark *) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
+        --overlay-background: linear-gradient(var(--tmp-popover-background), var(--tmp-popover-background)), var(--color-stage);
       }
       @media (prefers-color-scheme: dark) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-    }
-  }
-  .bubble-info {
-    &:where(:not(.bubble-solid, .bubble-outline, .bubble-subtle)) {
-      --bubble-border-color: oklch(from var(--color-info) var(--light-threshold-bd) calc(c * var(--color-c-factor)) h);
-      --bubble-border-color: var(--color-info-bd);
-    }
-    &:where(.bubble-outline) {
-      --bubble-border-color: var(--color-info);
-      --bubble-background: oklch(from var(--color-info) var(--light-threshold-surface) calc(min(c, var(--chroma-surface)) * var(--color-c-factor)) h);
-      --bubble-color: oklch(from var(--color-info) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-info-fg);
-    }
-    &:where(.bubble-solid) {
-      --bubble-background: var(--color-info);
-      --bubble-color: oklch(from var(--color-info) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-      --bubble-color: var(--color-info-contrast);
-    }
-    &:where(.bubble-subtle) {
-      --bubble-border-color: transparent;
-      --bubble-background: oklch(from var(--color-info-base) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
-      --bubble-background: var(--color-info-surface);
-      --bubble-color: oklch(from var(--color-info) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-info-fg);
-      --tmp-bubble-background: oklch(from var(--color-info-base) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
-      --tmp-bubble-background: var(--color-info-bg);
-      &:where(.dark, .dark *) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-      @media (prefers-color-scheme: dark) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-    }
-  }
-  .bubble-ink {
-    &:where(:not(.bubble-solid, .bubble-outline, .bubble-subtle)) {
-      --bubble-border-color: oklch(from var(--color-ink) var(--light-threshold-bd) calc(c * var(--color-c-factor)) h);
-      --bubble-border-color: var(--color-ink-bd);
-    }
-    &:where(.bubble-outline) {
-      --bubble-border-color: var(--color-ink);
-      --bubble-background: oklch(from var(--color-ink) var(--light-threshold-surface) calc(min(c, var(--chroma-surface)) * var(--color-c-factor)) h);
-      --bubble-color: oklch(from var(--color-ink) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-ink-fg);
-    }
-    &:where(.bubble-solid) {
-      --bubble-background: var(--color-ink);
-      --bubble-color: oklch(from var(--color-ink) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-      --bubble-color: var(--color-ink-contrast);
-    }
-    &:where(.bubble-subtle) {
-      --bubble-border-color: transparent;
-      --bubble-background: oklch(from var(--color-ink-base) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
-      --bubble-background: var(--color-ink-surface);
-      --bubble-color: oklch(from var(--color-ink) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-ink-fg);
-      --tmp-bubble-background: oklch(from var(--color-ink-base) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
-      --tmp-bubble-background: var(--color-ink-bg);
-      &:where(.dark, .dark *) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-      @media (prefers-color-scheme: dark) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-    }
-  }
-  .bubble-placeholder {
-    &:where(:not(.bubble-solid, .bubble-outline, .bubble-subtle)) {
-      --bubble-border-color: oklch(from var(--color-placeholder) var(--light-threshold-bd) calc(c * var(--color-c-factor)) h);
-      --bubble-border-color: var(--color-placeholder-bd);
-    }
-    &:where(.bubble-outline) {
-      --bubble-border-color: var(--color-placeholder);
-      --bubble-background: oklch(from var(--color-placeholder) var(--light-threshold-surface) calc(min(c, var(--chroma-surface)) * var(--color-c-factor)) h);
-      --bubble-color: oklch(from var(--color-placeholder) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-placeholder-fg);
-    }
-    &:where(.bubble-solid) {
-      --bubble-background: var(--color-placeholder);
-      --bubble-color: oklch(from var(--color-placeholder) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-      --bubble-color: var(--color-placeholder-contrast);
-    }
-    &:where(.bubble-subtle) {
-      --bubble-border-color: transparent;
-      --bubble-background: oklch(from var(--color-placeholder-base) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
-      --bubble-background: var(--color-placeholder-surface);
-      --bubble-color: oklch(from var(--color-placeholder) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-placeholder-fg);
-      --tmp-bubble-background: oklch(from var(--color-placeholder-base) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
-      --tmp-bubble-background: var(--color-placeholder-bg);
-      &:where(.dark, .dark *) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-      @media (prefers-color-scheme: dark) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-    }
-  }
-  .bubble-primary {
-    &:where(:not(.bubble-solid, .bubble-outline, .bubble-subtle)) {
-      --bubble-border-color: oklch(from var(--color-primary) var(--light-threshold-bd) calc(c * var(--color-c-factor)) h);
-      --bubble-border-color: var(--color-primary-bd);
-    }
-    &:where(.bubble-outline) {
-      --bubble-border-color: var(--color-primary);
-      --bubble-background: oklch(from var(--color-primary) var(--light-threshold-surface) calc(min(c, var(--chroma-surface)) * var(--color-c-factor)) h);
-      --bubble-color: oklch(from var(--color-primary) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-primary-fg);
-    }
-    &:where(.bubble-solid) {
-      --bubble-background: var(--color-primary);
-      --bubble-color: oklch(from var(--color-primary) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-      --bubble-color: var(--color-primary-contrast);
-    }
-    &:where(.bubble-subtle) {
-      --bubble-border-color: transparent;
-      --bubble-background: oklch(from var(--color-primary-base) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
-      --bubble-background: var(--color-primary-surface);
-      --bubble-color: oklch(from var(--color-primary) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-primary-fg);
-      --tmp-bubble-background: oklch(from var(--color-primary-base) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
-      --tmp-bubble-background: var(--color-primary-bg);
-      &:where(.dark, .dark *) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-      @media (prefers-color-scheme: dark) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-    }
-  }
-  .bubble-secondary {
-    &:where(:not(.bubble-solid, .bubble-outline, .bubble-subtle)) {
-      --bubble-border-color: oklch(from var(--color-secondary) var(--light-threshold-bd) calc(c * var(--color-c-factor)) h);
-      --bubble-border-color: var(--color-secondary-bd);
-    }
-    &:where(.bubble-outline) {
-      --bubble-border-color: var(--color-secondary);
-      --bubble-background: oklch(from var(--color-secondary) var(--light-threshold-surface) calc(min(c, var(--chroma-surface)) * var(--color-c-factor)) h);
-      --bubble-color: oklch(from var(--color-secondary) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-secondary-fg);
-    }
-    &:where(.bubble-solid) {
-      --bubble-background: var(--color-secondary);
-      --bubble-color: oklch(from var(--color-secondary) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-      --bubble-color: var(--color-secondary-contrast);
-    }
-    &:where(.bubble-subtle) {
-      --bubble-border-color: transparent;
-      --bubble-background: oklch(from var(--color-secondary-base) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
-      --bubble-background: var(--color-secondary-surface);
-      --bubble-color: oklch(from var(--color-secondary) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-secondary-fg);
-      --tmp-bubble-background: oklch(from var(--color-secondary-base) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
-      --tmp-bubble-background: var(--color-secondary-bg);
-      &:where(.dark, .dark *) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-      @media (prefers-color-scheme: dark) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-    }
-  }
-  .bubble-success {
-    &:where(:not(.bubble-solid, .bubble-outline, .bubble-subtle)) {
-      --bubble-border-color: oklch(from var(--color-success) var(--light-threshold-bd) calc(c * var(--color-c-factor)) h);
-      --bubble-border-color: var(--color-success-bd);
-    }
-    &:where(.bubble-outline) {
-      --bubble-border-color: var(--color-success);
-      --bubble-background: oklch(from var(--color-success) var(--light-threshold-surface) calc(min(c, var(--chroma-surface)) * var(--color-c-factor)) h);
-      --bubble-color: oklch(from var(--color-success) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-success-fg);
-    }
-    &:where(.bubble-solid) {
-      --bubble-background: var(--color-success);
-      --bubble-color: oklch(from var(--color-success) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-      --bubble-color: var(--color-success-contrast);
-    }
-    &:where(.bubble-subtle) {
-      --bubble-border-color: transparent;
-      --bubble-background: oklch(from var(--color-success-base) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
-      --bubble-background: var(--color-success-surface);
-      --bubble-color: oklch(from var(--color-success) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-success-fg);
-      --tmp-bubble-background: oklch(from var(--color-success-base) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
-      --tmp-bubble-background: var(--color-success-bg);
-      &:where(.dark, .dark *) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-      @media (prefers-color-scheme: dark) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-    }
-  }
-  .bubble-tertiary {
-    &:where(:not(.bubble-solid, .bubble-outline, .bubble-subtle)) {
-      --bubble-border-color: oklch(from var(--color-tertiary) var(--light-threshold-bd) calc(c * var(--color-c-factor)) h);
-      --bubble-border-color: var(--color-tertiary-bd);
-    }
-    &:where(.bubble-outline) {
-      --bubble-border-color: var(--color-tertiary);
-      --bubble-background: oklch(from var(--color-tertiary) var(--light-threshold-surface) calc(min(c, var(--chroma-surface)) * var(--color-c-factor)) h);
-      --bubble-color: oklch(from var(--color-tertiary) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-tertiary-fg);
-    }
-    &:where(.bubble-solid) {
-      --bubble-background: var(--color-tertiary);
-      --bubble-color: oklch(from var(--color-tertiary) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-      --bubble-color: var(--color-tertiary-contrast);
-    }
-    &:where(.bubble-subtle) {
-      --bubble-border-color: transparent;
-      --bubble-background: oklch(from var(--color-tertiary-base) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
-      --bubble-background: var(--color-tertiary-surface);
-      --bubble-color: oklch(from var(--color-tertiary) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-tertiary-fg);
-      --tmp-bubble-background: oklch(from var(--color-tertiary-base) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
-      --tmp-bubble-background: var(--color-tertiary-bg);
-      &:where(.dark, .dark *) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-      @media (prefers-color-scheme: dark) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-    }
-  }
-  .bubble-title {
-    &:where(:not(.bubble-solid, .bubble-outline, .bubble-subtle)) {
-      --bubble-border-color: oklch(from var(--color-title) var(--light-threshold-bd) calc(c * var(--color-c-factor)) h);
-      --bubble-border-color: var(--color-title-bd);
-    }
-    &:where(.bubble-outline) {
-      --bubble-border-color: var(--color-title);
-      --bubble-background: oklch(from var(--color-title) var(--light-threshold-surface) calc(min(c, var(--chroma-surface)) * var(--color-c-factor)) h);
-      --bubble-color: oklch(from var(--color-title) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-title-fg);
-    }
-    &:where(.bubble-solid) {
-      --bubble-background: var(--color-title);
-      --bubble-color: oklch(from var(--color-title) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-      --bubble-color: var(--color-title-contrast);
-    }
-    &:where(.bubble-subtle) {
-      --bubble-border-color: transparent;
-      --bubble-background: oklch(from var(--color-title-base) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
-      --bubble-background: var(--color-title-surface);
-      --bubble-color: oklch(from var(--color-title) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-title-fg);
-      --tmp-bubble-background: oklch(from var(--color-title-base) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
-      --tmp-bubble-background: var(--color-title-bg);
-      &:where(.dark, .dark *) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-      @media (prefers-color-scheme: dark) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-    }
-  }
-  .bubble-warning {
-    &:where(:not(.bubble-solid, .bubble-outline, .bubble-subtle)) {
-      --bubble-border-color: oklch(from var(--color-warning) var(--light-threshold-bd) calc(c * var(--color-c-factor)) h);
-      --bubble-border-color: var(--color-warning-bd);
-    }
-    &:where(.bubble-outline) {
-      --bubble-border-color: var(--color-warning);
-      --bubble-background: oklch(from var(--color-warning) var(--light-threshold-surface) calc(min(c, var(--chroma-surface)) * var(--color-c-factor)) h);
-      --bubble-color: oklch(from var(--color-warning) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-warning-fg);
-    }
-    &:where(.bubble-solid) {
-      --bubble-background: var(--color-warning);
-      --bubble-color: oklch(from var(--color-warning) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-      --bubble-color: var(--color-warning-contrast);
-    }
-    &:where(.bubble-subtle) {
-      --bubble-border-color: transparent;
-      --bubble-background: oklch(from var(--color-warning-base) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
-      --bubble-background: var(--color-warning-surface);
-      --bubble-color: oklch(from var(--color-warning) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --bubble-color: var(--color-warning-fg);
-      --tmp-bubble-background: oklch(from var(--color-warning-base) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
-      --tmp-bubble-background: var(--color-warning-bg);
-      &:where(.dark, .dark *) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-      @media (prefers-color-scheme: dark) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
+        --overlay-background: linear-gradient(var(--tmp-popover-background), var(--tmp-popover-background)), var(--color-stage);
       }
     }
   }
@@ -32775,58 +32550,6 @@
       --callout-background: var(--color-warning-bg-hover);
     }
   }
-  .bubble-red-500 {
-    &:where(:not(.bubble-solid, .bubble-outline, .bubble-subtle)) {
-      --bubble-border-color: oklch(from var(--color-red-500) var(--light-threshold-bd) calc(c * var(--color-c-factor)) h);
-    }
-    &:where(.bubble-outline) {
-      --bubble-border-color: var(--color-red-500);
-      --bubble-background: oklch(from var(--color-red-500) var(--light-threshold-surface) calc(min(c, var(--chroma-surface)) * var(--color-c-factor)) h);
-      --bubble-color: oklch(from var(--color-red-500) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    }
-    &:where(.bubble-solid) {
-      --bubble-background: var(--color-red-500);
-      --bubble-color: oklch(from var(--color-red-500) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-    }
-    &:where(.bubble-subtle) {
-      --bubble-border-color: transparent;
-      --bubble-background: oklch(from var(--color-red-500) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
-      --bubble-color: oklch(from var(--color-red-500) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --tmp-bubble-background: oklch(from var(--color-red-500) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
-      &:where(.dark, .dark *) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-      @media (prefers-color-scheme: dark) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-    }
-  }
-  .bubble-red-800 {
-    &:where(:not(.bubble-solid, .bubble-outline, .bubble-subtle)) {
-      --bubble-border-color: oklch(from var(--color-red-800) var(--light-threshold-bd) calc(c * var(--color-c-factor)) h);
-    }
-    &:where(.bubble-outline) {
-      --bubble-border-color: var(--color-red-800);
-      --bubble-background: oklch(from var(--color-red-800) var(--light-threshold-surface) calc(min(c, var(--chroma-surface)) * var(--color-c-factor)) h);
-      --bubble-color: oklch(from var(--color-red-800) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    }
-    &:where(.bubble-solid) {
-      --bubble-background: var(--color-red-800);
-      --bubble-color: oklch(from var(--color-red-800) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-    }
-    &:where(.bubble-subtle) {
-      --bubble-border-color: transparent;
-      --bubble-background: oklch(from var(--color-red-800) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
-      --bubble-color: oklch(from var(--color-red-800) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      --tmp-bubble-background: oklch(from var(--color-red-800) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
-      &:where(.dark, .dark *) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-      @media (prefers-color-scheme: dark) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-    }
-  }
   .shell-ghost-error {
     --shell-border-color: transparent;
     --shell-border-color-hover: transparent;
@@ -34001,51 +33724,6 @@
         --btn-background: oklch(from var(--color-title) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
         --btn-background: var(--color-title-bg-hover);
       }
-    }
-  }
-  .bubble-subtle-error {
-    --bubble-border-color: transparent;
-    --bubble-background: oklch(from var(--color-error-base) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
-    --bubble-background: var(--color-error-surface);
-    --bubble-color: oklch(from var(--color-error) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --bubble-color: var(--color-error-fg);
-    --tmp-bubble-background: oklch(from var(--color-error-base) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
-    --tmp-bubble-background: var(--color-error-bg);
-    &:where(.dark, .dark *) {
-      --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-    }
-    @media (prefers-color-scheme: dark) {
-      --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-    }
-  }
-  .bubble-subtle-primary {
-    --bubble-border-color: transparent;
-    --bubble-background: oklch(from var(--color-primary-base) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
-    --bubble-background: var(--color-primary-surface);
-    --bubble-color: oklch(from var(--color-primary) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --bubble-color: var(--color-primary-fg);
-    --tmp-bubble-background: oklch(from var(--color-primary-base) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
-    --tmp-bubble-background: var(--color-primary-bg);
-    &:where(.dark, .dark *) {
-      --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-    }
-    @media (prefers-color-scheme: dark) {
-      --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-    }
-  }
-  .bubble-subtle-success {
-    --bubble-border-color: transparent;
-    --bubble-background: oklch(from var(--color-success-base) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
-    --bubble-background: var(--color-success-surface);
-    --bubble-color: oklch(from var(--color-success) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --bubble-color: var(--color-success-fg);
-    --tmp-bubble-background: oklch(from var(--color-success-base) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
-    --tmp-bubble-background: var(--color-success-bg);
-    &:where(.dark, .dark *) {
-      --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-    }
-    @media (prefers-color-scheme: dark) {
-      --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
     }
   }
   .rank-\[\#a7dcdf\] {
@@ -36555,30 +36233,6 @@
       }
     }
   }
-  .bubble-subtle-blue-100 {
-    --bubble-border-color: transparent;
-    --bubble-background: oklch(from var(--color-blue-100) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
-    --bubble-color: oklch(from var(--color-blue-100) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --tmp-bubble-background: oklch(from var(--color-blue-100) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
-    &:where(.dark, .dark *) {
-      --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-    }
-    @media (prefers-color-scheme: dark) {
-      --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-    }
-  }
-  .bubble-subtle-blue-500 {
-    --bubble-border-color: transparent;
-    --bubble-background: oklch(from var(--color-blue-500) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
-    --bubble-color: oklch(from var(--color-blue-500) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --tmp-bubble-background: oklch(from var(--color-blue-500) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
-    &:where(.dark, .dark *) {
-      --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-    }
-    @media (prefers-color-scheme: dark) {
-      --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-    }
-  }
   .buoy-muted-error {
     --buoy-color-label: oklch(from var(--color-error) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
     --buoy-color-label: var(--color-error-fg);
@@ -37425,102 +37079,6 @@
       --blockquote-border-color: oklch(from var(--color-green-800) var(--light-threshold-bd) calc(var(--chroma-bd) * var(--color-c-factor)) h);
     }
   }
-  .bubble-48 {
-    &:where(.bubble-subtle) {
-      --bubble-border-color: transparent;
-      &:where(.dark, .dark *) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-      @media (prefers-color-scheme: dark) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-    }
-    --bubble-width: calc(calc(var(--spacing) * 1) * 48);
-  }
-  .bubble-64 {
-    &:where(.bubble-subtle) {
-      --bubble-border-color: transparent;
-      &:where(.dark, .dark *) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-      @media (prefers-color-scheme: dark) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-    }
-    --bubble-width: calc(calc(var(--spacing) * 1) * 64);
-  }
-  .bubble-\[20rem\] {
-    &:where(.bubble-subtle) {
-      --bubble-border-color: transparent;
-      &:where(.dark, .dark *) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-      @media (prefers-color-scheme: dark) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-    }
-    --bubble-width: 20rem;
-  }
-  .bubble-\[24rem\] {
-    &:where(.bubble-subtle) {
-      --bubble-border-color: transparent;
-      &:where(.dark, .dark *) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-      @media (prefers-color-scheme: dark) {
-        --bubble-background: linear-gradient(var(--tmp-bubble-background), var(--tmp-bubble-background)), var(--color-stage);
-      }
-    }
-    --bubble-width: 24rem;
-  }
-  .bubble-muted-error {
-    --bubble-border-color: oklch(from var(--color-error) var(--light-threshold-bd) calc(c * var(--color-c-factor)) h);
-    --bubble-border-color: var(--color-error-bd);
-    --bubble-color: oklch(from var(--color-error) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --bubble-color: var(--color-error-fg);
-  }
-  .bubble-muted-primary {
-    --bubble-border-color: oklch(from var(--color-primary) var(--light-threshold-bd) calc(c * var(--color-c-factor)) h);
-    --bubble-border-color: var(--color-primary-bd);
-    --bubble-color: oklch(from var(--color-primary) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --bubble-color: var(--color-primary-fg);
-  }
-  .bubble-muted-success {
-    --bubble-border-color: oklch(from var(--color-success) var(--light-threshold-bd) calc(c * var(--color-c-factor)) h);
-    --bubble-border-color: var(--color-success-bd);
-    --bubble-color: oklch(from var(--color-success) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --bubble-color: var(--color-success-fg);
-  }
-  .bubble-outline-error {
-    --bubble-border-color: var(--color-error);
-    --bubble-background: oklch(from var(--color-error) var(--light-threshold-surface) calc(min(c, var(--chroma-surface)) * var(--color-c-factor)) h);
-    --bubble-color: oklch(from var(--color-error) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --bubble-color: var(--color-error-fg);
-  }
-  .bubble-outline-primary {
-    --bubble-border-color: var(--color-primary);
-    --bubble-background: oklch(from var(--color-primary) var(--light-threshold-surface) calc(min(c, var(--chroma-surface)) * var(--color-c-factor)) h);
-    --bubble-color: oklch(from var(--color-primary) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --bubble-color: var(--color-primary-fg);
-  }
-  .bubble-outline-success {
-    --bubble-border-color: var(--color-success);
-    --bubble-background: oklch(from var(--color-success) var(--light-threshold-surface) calc(min(c, var(--chroma-surface)) * var(--color-c-factor)) h);
-    --bubble-color: oklch(from var(--color-success) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --bubble-color: var(--color-success-fg);
-  }
-  .bubble-subtle {
-    :where(&) {
-      --bubble-border-color: transparent;
-      --bubble-background: var(--color-title-surface);
-      &:where(.dark, .dark *) {
-        --bubble-background: linear-gradient(var(--color-title-bg), var(--color-title-bg)), var(--color-stage);
-      }
-      @media (prefers-color-scheme: dark) {
-        --bubble-background: linear-gradient(var(--color-title-bg), var(--color-title-bg)), var(--color-stage);
-      }
-    }
-  }
   .buoy-solid-error {
     --buoy-background-label: var(--color-error);
     --buoy-border-color: var(--buoy-background-label);
@@ -37564,11 +37122,11 @@
     }
   }
   .dialog-open {
-    --dialog-pointer-events-wrapper: auto;
-    --dialog-pointer-events-backdrop: auto;
-    --dialog-opacity-wrapper: 1;
+    --overlay-pointer-events-wrapper: auto;
+    --overlay-pointer-events-backdrop: auto;
+    --overlay-opacity-wrapper: 1;
     &:where(:not(.dialog-confirm, .dialog-alert, .dialog-prompt)) {
-      --dialog-opacity-backdrop: 1;
+      --overlay-opacity-backdrop: 1;
     }
   }
   .divider-caption {
@@ -37685,6 +37243,24 @@
     --pagination-background-hover: oklch(from var(--color-indigo-500) var(--light-threshold-bg) calc(var(--chroma-bg) * var(--color-c-factor)) h / var(--opacity-bg));
     &:where(.pagination-plain) {
       --pagination-background-hover: oklch(from var(--color-indigo-500) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
+    }
+  }
+  .popover-outline-primary {
+    --overlay-border-color: var(--color-primary);
+    --overlay-background: oklch(from var(--color-primary) var(--light-threshold-surface) calc(min(c, var(--chroma-surface)) * var(--color-c-factor)) h);
+    --overlay-color: oklch(from var(--color-primary) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+    --overlay-color: var(--color-primary-fg);
+  }
+  .popover-subtle {
+    :where(&) {
+      --overlay-border-color: transparent;
+      --overlay-background: var(--color-title-surface);
+      &:where(.dark, .dark *) {
+        --overlay-background: linear-gradient(var(--color-title-bg), var(--color-title-bg)), var(--color-stage);
+      }
+      @media (prefers-color-scheme: dark) {
+        --overlay-background: linear-gradient(var(--color-title-bg), var(--color-title-bg)), var(--color-stage);
+      }
     }
   }
   .progress-\[\#ff0000\] {
@@ -38126,33 +37702,6 @@
       --btn-height: calc(var(--spacing) * 6);
     }
   }
-  .bubble-solid {
-    :where(&) {
-      --bubble-border-width: 0;
-      --bubble-background: var(--color-title);
-      --bubble-color: var(--color-title-contrast);
-    }
-  }
-  .bubble-solid-error {
-    --bubble-background: var(--color-error);
-    --bubble-color: oklch(from var(--color-error) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-    --bubble-color: var(--color-error-contrast);
-  }
-  .bubble-solid-highlight {
-    --bubble-background: var(--color-highlight);
-    --bubble-color: oklch(from var(--color-highlight) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-    --bubble-color: var(--color-highlight-contrast);
-  }
-  .bubble-solid-primary {
-    --bubble-background: var(--color-primary);
-    --bubble-color: oklch(from var(--color-primary) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-    --bubble-color: var(--color-primary-contrast);
-  }
-  .bubble-solid-success {
-    --bubble-background: var(--color-success);
-    --bubble-color: oklch(from var(--color-success) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-    --bubble-color: var(--color-success-contrast);
-  }
   .buoy-muted-\[blue\] {
     --buoy-color-label: oklch(from blue clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
     --buoy-border-color: oklch(from blue var(--light-threshold-bd) calc(c * var(--color-c-factor)) h);
@@ -38452,6 +38001,13 @@
     --pagination-height: calc(var(--spacing) * 15);
     --pagination-font-size: 1rem;
     --pagination-margin-x: 10px;
+  }
+  .popover-solid {
+    :where(&) {
+      --overlay-border-width: 0;
+      --overlay-background: var(--color-title);
+      --overlay-color: var(--color-title-contrast);
+    }
   }
   .pre-muted-\[\#ff6b6b\] {
     --pre-color: oklch(from #ff6b6b clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
@@ -39162,36 +38718,6 @@
       }
     }
   }
-  .bubble-muted-red-100 {
-    --bubble-border-color: oklch(from var(--color-red-100) var(--light-threshold-bd) calc(c * var(--color-c-factor)) h);
-    --bubble-color: oklch(from var(--color-red-100) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-  }
-  .bubble-muted-red-500 {
-    --bubble-border-color: oklch(from var(--color-red-500) var(--light-threshold-bd) calc(c * var(--color-c-factor)) h);
-    --bubble-color: oklch(from var(--color-red-500) clamp(var(--light-threshold-fg) * var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-  }
-  .bubble-outline {
-    :where(&) {
-      --bubble-border-color: var(--color-title);
-      --bubble-background: oklch(from var(--color-title) var(--light-threshold-surface) calc(min(c, var(--chroma-surface)) * var(--color-c-factor)) h);
-    }
-  }
-  .bubble-solid-\[\#ff0000\] {
-    --bubble-background: #ff0000;
-    --bubble-color: oklch(from #ff0000 clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-  }
-  .bubble-solid-\[blue\] {
-    --bubble-background: blue;
-    --bubble-color: oklch(from blue clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-  }
-  .bubble-solid-green-500 {
-    --bubble-background: var(--color-green-500);
-    --bubble-color: oklch(from var(--color-green-500) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-  }
-  .bubble-solid-green-800 {
-    --bubble-background: var(--color-green-800);
-    --bubble-color: oklch(from var(--color-green-800) clamp(var(--light-min), (var(--light-threshold-contrast) - l) * 100, var(--light-max)) 0 0);
-  }
   .buoy-4 {
     --buoy-font-size: var(--text-3xs);
     --buoy-height: calc(var(--spacing) * 4);
@@ -39307,12 +38833,12 @@
     --code-background: var(--color-indigo-500);
   }
   .dialog-center {
-    --dialog-row: center;
-    --dialog-col: center;
+    --overlay-row: center;
+    --overlay-col: center;
   }
   .dialog-center-center {
-    --dialog-row: center;
-    --dialog-col: center;
+    --overlay-row: center;
+    --overlay-col: center;
   }
   .divider-1 {
     --divider-size: 1px;
@@ -39368,34 +38894,34 @@
   }
   .drawer-100 {
     &:where(:not(.drawer-top, .drawer-bottom)) {
-      --drawer-width-wrapper: calc(calc(var(--spacing) * 1) * 100);
+      --overlay-width-wrapper: calc(calc(var(--spacing) * 1) * 100);
     }
     &:where(.drawer-top, .drawer-bottom) {
-      --drawer-height-wrapper: calc(calc(var(--spacing) * 1) * 100);
+      --overlay-height-wrapper: calc(calc(var(--spacing) * 1) * 100);
     }
   }
   .drawer-full {
     &:where(:not(.drawer-top, .drawer-bottom)) {
-      --drawer-width-wrapper: var(--drawer-width-max);
+      --overlay-width-wrapper: var(--overlay-width-max);
     }
     &:where(.drawer-top, .drawer-bottom) {
-      --drawer-height-wrapper: var(--drawer-height-max);
+      --overlay-height-wrapper: var(--overlay-height-max);
     }
   }
   .drawer-scale {
     &:where(:not(.drawer-top, .drawer-bottom)) {
-      --drawer-width-wrapper: var(--default-width-input);
+      --overlay-width-wrapper: var(--default-width-input);
     }
     &:where(.drawer-top, .drawer-bottom) {
-      --drawer-height-wrapper: var(--default-height-input);
+      --overlay-height-wrapper: var(--default-height-input);
     }
   }
   .drawer-scale-2 {
     &:where(:not(.drawer-top, .drawer-bottom)) {
-      --drawer-width-wrapper: calc(var(--default-width-input) * 2);
+      --overlay-width-wrapper: calc(var(--default-width-input) * 2);
     }
     &:where(.drawer-top, .drawer-bottom) {
-      --drawer-height-wrapper: calc(var(--default-height-input) * 2);
+      --overlay-height-wrapper: calc(var(--default-height-input) * 2);
     }
   }
   .emphasis-\[\#ff0000\] {
@@ -39623,6 +39149,12 @@
   .pagination-13 {
     --pagination-height: calc(var(--spacing) * 13);
     --pagination-margin-x: 8px;
+  }
+  .popover-outline {
+    :where(&) {
+      --overlay-border-color: var(--color-title);
+      --overlay-background: oklch(from var(--color-title) var(--light-threshold-surface) calc(min(c, var(--chroma-surface)) * var(--color-c-factor)) h);
+    }
   }
   .poster-rounded {
     &:where(:not(.poster-1, .poster-2, .poster-3, .poster-4, .poster-5)) {
@@ -40289,21 +39821,6 @@
       --btn-border-radius: 0;
     }
   }
-  .bubble-full {
-    --bubble-width: var(--bubble-width-max);
-  }
-  .bubble-scale {
-    --bubble-width: var(--default-width-input);
-  }
-  .bubble-scale-2 {
-    --bubble-width: calc(var(--default-width-input) * 2);
-  }
-  .bubble-scale-3 {
-    --bubble-width: calc(var(--default-width-input) * 3);
-  }
-  .bubble-scale-\[1\.5\] {
-    --bubble-width: calc(var(--default-width-input) * 1.5);
-  }
   .buoy-fluid {
     --buoy-border-radius: calc(var(--buoy-height)/6);
   }
@@ -40379,16 +39896,16 @@
     }
   }
   .dialog-100 {
-    --dialog-width-wrapper: calc(calc(var(--spacing) * 1) * 100);
+    --overlay-width-wrapper: calc(calc(var(--spacing) * 1) * 100);
   }
   .dialog-full {
-    --dialog-width-wrapper: var(--dialog-width-max);
+    --overlay-width-wrapper: var(--overlay-width-max);
   }
   .dialog-scale {
-    --dialog-width-wrapper: var(--default-width-input);
+    --overlay-width-wrapper: var(--default-width-input);
   }
   .dialog-scale-2 {
-    --dialog-width-wrapper: calc(var(--default-width-input) * 2);
+    --overlay-width-wrapper: calc(var(--default-width-input) * 2);
   }
   .dropmenu-downward-end {
     --: ;
@@ -41527,9 +41044,6 @@
   .masonry-2 {
     --masonry-cols: 2;
   }
-  .masonry-3 {
-    --masonry-cols: 3;
-  }
   .masonry-4 {
     --masonry-cols: 4;
   }
@@ -41585,6 +41099,18 @@
   }
   .pagination-square {
     --pagination-border-radius: 0;
+  }
+  .popover-full {
+    --overlay-width: var(--overlay-width-max);
+  }
+  .popover-open {
+    --overlay-opacity: 1;
+  }
+  .popover-scale {
+    --overlay-width: var(--default-width-input);
+  }
+  .popover-scale-2 {
+    --overlay-width: calc(var(--default-width-input) * 2);
   }
   .poster-1x1 {
     --poster-aspect-ratio: 1/1;
@@ -42232,20 +41758,6 @@
   }
   .tree-square {
     --tree-node-border-radius: 0;
-  }
-  .\[data-role\=main\]\:empty {
-    &:is(data-role=main) {
-      color: var(--color-caption);
-      font-size: 0.85rem;
-      flex-direction: column;
-      gap: 1em;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      &::before {
-        content: attr(data-empty, var(--i18n-no-data));
-      }
-    }
   }
   .\[\:where\(\.dialog\.dialog-close\)_\&\]\:animate-fly-out-start {
     :where(.dialog.dialog-close) & {
@@ -43305,7 +42817,7 @@
     display: flex;
     flex-direction: column;
     border: 1px solid var(--default-border-color);
-    box-shadow: var(--shadow-bubble);
+    box-shadow: var(--shadow-overlay);
     pointer-events: none;
     position: fixed;
     top: 50%;

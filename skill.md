@@ -257,6 +257,29 @@ masonry
 - CSS cannot measure content: set `--masonry-span` per child manually, or compute from `scrollHeight` with JS
 - Normal (non-dense) grid flow: strongly varying spans may leave small holes
 
+#### Popover (`src/popover.css` / `examples/demo-popover.html`)
+
+Pure-CSS overlay surface with a directional arrow and the shared `--overlay-*` tokens. Unlike dialog / drawer it has **no backdrop**.
+
+```
+popover                          # surface + arrow
+  └── popover-wrapper            # required layout layer (flex column)
+        ├── popover-tools        # absolutely positioned tool actions
+        ├── popover-header
+        │     └── popover-title
+        ├── popover-body
+        │     └── popover-content
+        ├── popover-footer
+        └── popover-note
+```
+
+- Direction: `popover-top/bottom/start/end` plus `-start/-center/-end` (shortcuts `popover-top/bottom/start/end`)
+- Visual: `popover-outline` / `popover-solid` / `popover-subtle` + shorthand color variants
+- Size: `popover-*` / `popover-scale` / `popover-scale-*` / `popover-full` / `popover-fullscreen`
+- Detached: `popover-detached` hides the arrow + hover bridge
+- No backdrop; coordinates come from the caller / JS / CSS anchor positioning
+- Tools: `popover-tools-outside` moves the tools bar outside the card
+
 #### Step (`src/step.css` / `examples/demo-step.html`)
 
 ```
@@ -428,7 +451,7 @@ tree
 | ---------- | -------------------- | ---------------------------------------------------------------------------------------------- |
 | Background | `src/background.css` | Geometric textures (dot/hatch/grid/stripes/chessboard) + gradient blends (`bg-whisper` series) |
 | Blob       | `src/blob.css`       | Organic shapes (circle/triangle/diamond/drop/kidney); supports morph animation                 |
-| Bubble     | `src/bubble.css`     | Arrow bubble — host-relative `bubble-top/bottom/start/end`; `bubble-scale*/full/fullscreen` sizes |
+| Popover    | `src/popover.css`    | Arrow surface — `popover` → `popover-wrapper` → `popover-body`; host-relative directions, variants, sizes, `--overlay-*` vars |
 | Callout    | `src/callout.css`    | Alert/notice box                                                                               |
 | Alarm      | `src/alarm.css`      | Pulsing alert dot/badge with dual ripple animation                                             |
 | Aura       | `src/aura.css`       | Glowing animated border — conic-gradient rotation                                              |
