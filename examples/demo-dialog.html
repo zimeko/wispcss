@@ -22,7 +22,7 @@
 <body>
   <h1>Dialog Component</h1>
   <p>Native <code>&lt;dialog></code> component. Supports <code>:target</code> (anchor), <code>show()</code> and
-    <code>showModal()</code> open methods. Structure: <code>dialog > [data-role="header"] > [data-role="title"]</code> +
+    <code>showModal()</code> open methods. Structure: <code>dialog > [data-role="header"] > [data-role="heading"]</code> +
     <code>[data-role="tools"]</code> + <code>[data-role="body"]</code> + <code>[data-role="footer"]</code>.
   </p>
 
@@ -33,7 +33,7 @@
       <li>Three open methods: <code>:target</code> (anchor link), <code>dialog.show()</code> (no backdrop),
         <code>dialog.showModal()</code> (with backdrop).
       </li>
-      <li>Required slots: <code>data-role="header"</code> / <code>data-role="title"</code>,
+      <li>Required slots: <code>data-role="header"</code> / <code>data-role="heading"</code>,
         <code>data-role="tools"</code>, <code>data-role="body"</code>, <code>data-role="footer"</code>.
       </li>
       <li>Anchor links use <code>&lt;a href="#dialogId"></code> to open and <code>&lt;a href="##"></code> to close.</li>
@@ -82,7 +82,7 @@
       <a href="##" data-risk="neutral"><span class="icon icon-x"></span></a>
     </span>
     <header data-role="header">
-      <h4 data-role="title">Dialog Title</h4>
+      <h4 data-role="heading">Dialog Title</h4>
     </header>
     <div data-role="body">
       <p>Standard dialog with full header, body, and footer.</p>
@@ -112,7 +112,7 @@
       <a href="##" data-risk="neutral"><span class="icon icon-x"></span></a>
     </span>
     <header data-role="header">
-      <h4 data-role="title">Long Content</h4>
+      <h4 data-role="heading">Long Content</h4>
     </header>
     <div data-role="body">
       <p>Demonstrating scrollable content inside a dialog.</p>
@@ -136,7 +136,7 @@
       <a href="##" data-risk="neutral"><span class="icon icon-x"></span></a>
     </span>
     <header data-role="header">
-      <h4 data-role="title">JS show() Dialog</h4>
+      <h4 data-role="heading">JS show() Dialog</h4>
     </header>
     <div data-role="body">
       <p>Opened via <code>dialog.show()</code> — no backdrop.</p>
@@ -154,7 +154,7 @@
       <a href="##" data-risk="neutral"><span class="icon icon-x"></span></a>
     </span>
     <header data-role="header">
-      <h4 data-role="title">showModal() Dialog</h4>
+      <h4 data-role="heading">showModal() Dialog</h4>
     </header>
     <div data-role="body">
       <p>Opened via <code>dialog.showModal()</code> — with backdrop overlay.</p>
@@ -187,7 +187,7 @@
       <li>
         <code>.dialog-header</code> — header container (optional; auto-hidden when empty)
         <ul>
-          <li><code>.dialog-title</code> — title, child of header (optional, ellipsis truncation)</li>
+          <li><code>.dialog-heading</code> — title, child of header (optional, ellipsis truncation)</li>
         </ul>
       </li>
       <li>
@@ -219,7 +219,7 @@
     <div class="dialog-wrapper">
       <span class="dialog-tools tools"><a href="##"><span class="icon icon-x"></span></a></span>
       <div class="dialog-header">
-        <div class="dialog-title">Dialog Title</div>
+        <div class="dialog-heading">Dialog Title</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -276,7 +276,7 @@
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-header">
-        <div class="dialog-title">center (default)</div>
+        <div class="dialog-heading">center (default)</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -295,7 +295,7 @@
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-header">
-        <div class="dialog-title">top-start</div>
+        <div class="dialog-heading">top-start</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -314,7 +314,7 @@
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-header">
-        <div class="dialog-title">top-center</div>
+        <div class="dialog-heading">top-center</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -333,7 +333,7 @@
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-header">
-        <div class="dialog-title">top-end</div>
+        <div class="dialog-heading">top-end</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -353,7 +353,7 @@
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-header">
-        <div class="dialog-title">center-start</div>
+        <div class="dialog-heading">center-start</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -372,7 +372,7 @@
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-header">
-        <div class="dialog-title">center-center</div>
+        <div class="dialog-heading">center-center</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -391,7 +391,7 @@
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-header">
-        <div class="dialog-title">center-end</div>
+        <div class="dialog-heading">center-end</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -410,7 +410,7 @@
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-header">
-        <div class="dialog-title">bottom-start</div>
+        <div class="dialog-heading">bottom-start</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -429,7 +429,7 @@
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-header">
-        <div class="dialog-title">bottom-center</div>
+        <div class="dialog-heading">bottom-center</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -448,7 +448,7 @@
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-header">
-        <div class="dialog-title">bottom-end</div>
+        <div class="dialog-heading">bottom-end</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -469,7 +469,7 @@
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-header">
-        <div class="dialog-title">top (dialog-top-center)</div>
+        <div class="dialog-heading">top (dialog-top-center)</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -488,7 +488,7 @@
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-header">
-        <div class="dialog-title">bottom (dialog-bottom-center)</div>
+        <div class="dialog-heading">bottom (dialog-bottom-center)</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -507,7 +507,7 @@
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-header">
-        <div class="dialog-title">start (dialog-center-start)</div>
+        <div class="dialog-heading">start (dialog-center-start)</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -526,7 +526,7 @@
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-header">
-        <div class="dialog-title">end (dialog-center-end)</div>
+        <div class="dialog-heading">end (dialog-center-end)</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -565,7 +565,7 @@
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-header">
-        <div class="dialog-title">dialog-100</div>
+        <div class="dialog-heading">dialog-100</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -584,7 +584,7 @@
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-header">
-        <div class="dialog-title">dialog-scale</div>
+        <div class="dialog-heading">dialog-scale</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -603,7 +603,7 @@
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-header">
-        <div class="dialog-title">dialog-scale-2</div>
+        <div class="dialog-heading">dialog-scale-2</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -622,7 +622,7 @@
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-header">
-        <div class="dialog-title">dialog-full</div>
+        <div class="dialog-heading">dialog-full</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -649,7 +649,7 @@
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-header">
-        <div class="dialog-title">fullscreen</div>
+        <div class="dialog-heading">fullscreen</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -740,7 +740,7 @@
     <div class="dialog-wrapper">
       <span class="dialog-tools tools"><a href="##"><span class="icon icon-x"></span></a></span>
       <div class="dialog-header">
-        <div class="dialog-title">Tools outside</div>
+        <div class="dialog-heading">Tools outside</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -767,7 +767,7 @@
         <div class="dialog-backdrop"></div>
         <div class="dialog-wrapper">
           <div class="dialog-header">
-            <div class="dialog-title">Absolute dialog</div>
+            <div class="dialog-heading">Absolute dialog</div>
           </div>
           <div class="dialog-body">
             <div class="dialog-content">
@@ -857,7 +857,7 @@
     <div
       class="dialog-wrapper [:where(.dialog.dialog-open)_&]:animate-scale-in [:where(.dialog.dialog-close)_&]:animate-scale-out">
       <div class="dialog-header">
-        <div class="dialog-title">Scale dialog</div>
+        <div class="dialog-heading">Scale dialog</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -877,7 +877,7 @@
     <div
       class="dialog-wrapper [:where(.dialog.dialog-open)_&]:animate-fly-in-start [:where(.dialog.dialog-close)_&]:animate-fly-out-start">
       <div class="dialog-header">
-        <div class="dialog-title">Fly dialog</div>
+        <div class="dialog-heading">Fly dialog</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -903,7 +903,7 @@
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-header">
-        <div class="dialog-title">Actions footer</div>
+        <div class="dialog-heading">Actions footer</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -934,7 +934,7 @@
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-header">
-        <div class="dialog-title">Btns flush footer</div>
+        <div class="dialog-heading">Btns flush footer</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -952,25 +952,25 @@
   </div>
 
   <h3>Simplified structure</h3>
-  <p><code>.dialog-title</code>, <code>.dialog-header</code>, <code>.dialog-tools</code>, <code>.dialog-footer</code>,
+  <p><code>.dialog-heading</code>, <code>.dialog-header</code>, <code>.dialog-tools</code>, <code>.dialog-footer</code>,
     <code>.dialog-backdrop</code> and <code>.dialog-note</code> are all optional.
   </p>
   <div class="section">
-    <button class="btn btn-primary" onclick="openDialog('cd-no-title')">No dialog-title</button>
+    <button class="btn btn-primary" onclick="openDialog('cd-no-title')">No dialog-heading</button>
     <button class="btn btn-primary" onclick="openDialog('cd-no-header')">No dialog-header</button>
     <button class="btn btn-primary" onclick="openDialog('cd-no-tools')">No dialog-tools</button>
     <button class="btn btn-primary" onclick="openDialog('cd-no-footer')">No dialog-footer</button>
     <button class="btn btn-primary" onclick="openDialog('cd-no-backdrop')">No dialog-backdrop</button>
   </div>
 
-  <!-- No dialog-title: empty header collapses automatically -->
+  <!-- No dialog-heading: empty header collapses automatically -->
   <div id="cd-no-title" class="dialog dialog-scale">
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-header"></div>
       <div class="dialog-body">
         <div class="dialog-content">
-          <p>Dialog without <code>.dialog-title</code> — the empty header collapses.</p>
+          <p>Dialog without <code>.dialog-heading</code> — the empty header collapses.</p>
         </div>
       </div>
       <div class="dialog-footer">
@@ -1003,7 +1003,7 @@
     <div class="dialog-backdrop"></div>
     <div class="dialog-wrapper">
       <div class="dialog-header">
-        <div class="dialog-title">No tools</div>
+        <div class="dialog-heading">No tools</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">
@@ -1024,7 +1024,7 @@
     <div class="dialog-wrapper">
       <span class="dialog-tools tools"><a href="##"><span class="icon icon-x"></span></a></span>
       <div class="dialog-header">
-        <div class="dialog-title">No footer</div>
+        <div class="dialog-heading">No footer</div>
       </div>
       <div class="dialog-body">
         <div class="dialog-content">

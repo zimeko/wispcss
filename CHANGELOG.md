@@ -2,6 +2,15 @@
 
 All changes to WispCSS including new features, updates, and removals are documented here.
 
+## [v1.0.13] - 2026-12-17
+
+#### Changed
+- Rename `popover-title`, `dialog-title`, and `drawer-title` to `popover-heading`, `dialog-heading`, and `drawer-heading`, respectively. 将`popover-title`、`dialog-title`、`drawer-title`分别改为`popover-heading`、`dialog-heading`和`drawer-heading`。
+- Change all `data-role=title` attributes to `data-role=heading`. 将所有的`data-role=title`属性改成`data-role=heading`。
+- Add `data-role=content` and `data-role=description` attributes to the `callout` component, and add `data-role=loading` and `data-role=close` nodes. 对`callout`组件新增`data-role=content`和`data-role=description`属性，并增加`data-role=loading`和`data-role=close`节点。
+- Use `--ease-out` instead of `--default-transition-timing-function`. 使用`--ease-out`代替`--default-transition-timing-function`。
+
+
 ## [v1.0.12] - 2026-12-11
 
 #### Changed
