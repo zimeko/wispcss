@@ -89,7 +89,6 @@
     --radius-2xl: 1rem;
     --drop-shadow-md: 0 3px 3px rgb(0 0 0 / 0.12);
     --ease-out: cubic-bezier(0, 0, 0.2, 1);
-    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
@@ -523,6 +522,7 @@
     --poster-display: inline-flex;
     color: var(--poster-color);
     height: var(--poster-height);
+    min-height: 2lh;
     aspect-ratio: var(--poster-aspect-ratio);
     overflow: hidden;
     border-radius: var(--poster-border-radius);
@@ -950,6 +950,7 @@
     --shell-font-size: 0.875rem;
     --shell-width: var(--default-width-input);
     --shell-row-height: var(--default-height-input);
+    --shell-row-height-offset: -2px;
     --shell-outline-width: 1px;
     --shell-gap: 0.571em;
     --shell-padding-x: 0.571em;
@@ -1006,7 +1007,7 @@
     }
     &:where(:has([disabled])) {
       opacity: var(--default-opacity-disabled);
-      input {
+      input, textarea {
         opacity: 1;
       }
     }
@@ -1014,9 +1015,9 @@
       border-color: var(--shell-border-color-invalid);
       background-color: var(--shell-background-invalid);
     }
-    input {
+    input, textarea {
       --input-font-size: inherit;
-      --input-row-height: var(--shell-row-height);
+      --input-row-height: calc(var(--shell-row-height) + var(--shell-row-height-offset));
       --input-border-width: 0px;
       --input-border-color-focus: transparent;
       --input-padding-x: 0;
@@ -1029,12 +1030,12 @@
       border-radius: 0;
       box-shadow: none;
     }
-    >*:where(:not(input)) {
+    >*:where(:not(input, textarea)) {
       display: inline-flex;
       align-items: center;
       gap: 0.5em;
     }
-    &:where(:not(.shell-v,:has(textarea))) {
+    &:where(:not(.shell-v, :has(textarea))) {
       [data-role=placeholder] {
         position: absolute;
         top: 50%;
@@ -1054,7 +1055,7 @@
         }
       }
     }
-    &>*:where(:last-child:not(input)) {
+    &>*:where(:last-child:not(input, textarea)) {
       position: absolute;
       inset-inline-end: var(--shell-padding-x);
     }
@@ -1345,6 +1346,7 @@
     --shell-font-size: 0.875rem;
     --shell-width: var(--default-width-input);
     --shell-row-height: var(--default-height-input);
+    --shell-row-height-offset: -2px;
     --shell-outline-width: 1px;
     --shell-gap: 0.571em;
     --shell-padding-x: 0.571em;
@@ -1400,7 +1402,7 @@
     }
     &:where(:has([disabled])) {
       opacity: var(--default-opacity-disabled);
-      input {
+      input, textarea {
         opacity: 1;
       }
     }
@@ -1408,9 +1410,9 @@
       border-color: var(--shell-border-color-invalid);
       background-color: var(--shell-background-invalid);
     }
-    input {
+    input, textarea {
       --input-font-size: inherit;
-      --input-row-height: var(--shell-row-height);
+      --input-row-height: calc(var(--shell-row-height) + var(--shell-row-height-offset));
       --input-border-width: 0px;
       --input-border-color-focus: transparent;
       --input-padding-x: 0;
@@ -1423,12 +1425,12 @@
       border-radius: 0;
       box-shadow: none;
     }
-    >*:where(:not(input)) {
+    >*:where(:not(input, textarea)) {
       display: inline-flex;
       align-items: center;
       gap: 0.5em;
     }
-    &:where(:not(.shell-v,:has(textarea))) {
+    &:where(:not(.shell-v, :has(textarea))) {
       [data-role=placeholder] {
         position: absolute;
         top: 50%;
@@ -1454,6 +1456,7 @@
     --shell-font-size: 0.875rem;
     --shell-width: var(--default-width-input);
     --shell-row-height: var(--default-height-input);
+    --shell-row-height-offset: -2px;
     --shell-outline-width: 1px;
     --shell-gap: 0.571em;
     --shell-padding-x: 0.571em;
@@ -1509,7 +1512,7 @@
     }
     &:where(:has([disabled])) {
       opacity: var(--default-opacity-disabled);
-      input {
+      input, textarea {
         opacity: 1;
       }
     }
@@ -1517,9 +1520,9 @@
       border-color: var(--shell-border-color-invalid);
       background-color: var(--shell-background-invalid);
     }
-    input {
+    input, textarea {
       --input-font-size: inherit;
-      --input-row-height: var(--shell-row-height);
+      --input-row-height: calc(var(--shell-row-height) + var(--shell-row-height-offset));
       --input-border-width: 0px;
       --input-border-color-focus: transparent;
       --input-padding-x: 0;
@@ -1532,12 +1535,12 @@
       border-radius: 0;
       box-shadow: none;
     }
-    >*:where(:not(input)) {
+    >*:where(:not(input, textarea)) {
       display: inline-flex;
       align-items: center;
       gap: 0.5em;
     }
-    &:where(:not(.shell-v,:has(textarea))) {
+    &:where(:not(.shell-v, :has(textarea))) {
       [data-role=placeholder] {
         position: absolute;
         top: 50%;
@@ -1618,6 +1621,13 @@
       mask-size: 100% 1lh;
       pointer-events: none;
     }
+  }
+  .hidden-position {
+    position: fixed;
+    left: -9999px;
+    top: -9999px;
+    opacity: 0;
+    pointer-events: none;
   }
   .sketch-underline {
     --sketch-underline-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 24' preserveAspectRatio='none'%3E%3Cpath d='M1,22c5.37.74,9.78,1.22,17,1,8.57-.27,13.18-1.98,21-2,9.66-.03,10.09,2.17,19,2,8.68-.16,10.34-1.28,19-2,4.81-.4,12-1,22,1' stroke='black' stroke-width='2px' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
@@ -2627,6 +2637,73 @@
     }
     >ul>li::before, >ul>li::after {
       display: none;
+    }
+  }
+  .request-loading {
+    --request-loading-height: 4rem;
+    &:before {
+      content: '';
+    }
+    &:where(:empty) {
+      min-height: var(--request-loading-height);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      &:before {
+        max-height: 100%;
+        --spinner-height: calc(var(--spacing) * 6);
+        --spinner-thumb-color: var(--color-primary);
+        --spinner-track-color: var(--spinner-thumb-color);
+        @supports (color: color-mix(in lab, red, red)) {
+          --spinner-track-color: color-mix(in oklab, var(--spinner-thumb-color) 20%, transparent);
+        }
+        --spinner-track-width: 3px;
+        height: var(--spinner-height);
+        aspect-ratio: 1/1;
+        border-radius: calc(infinity * 1px);
+        border: var(--spinner-track-width) solid var(--spinner-track-color);
+        border-block-end-color: var(--spinner-thumb-color);
+        display: inline-flex;
+        --: ;
+        animation: rotate-cw-360 var(--custom-duration, 1s) linear infinite both;
+      }
+    }
+    &:where(:not(:empty)) {
+      position: relative;
+      &:before {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 9;
+        --spinner-height: calc(var(--spacing) * 6);
+        --spinner-thumb-color: var(--color-primary);
+        --spinner-track-color: var(--spinner-thumb-color);
+        @supports (color: color-mix(in lab, red, red)) {
+          --spinner-track-color: color-mix(in oklab, var(--spinner-thumb-color) 20%, transparent);
+        }
+        --spinner-track-width: 3px;
+        height: var(--spinner-height);
+        aspect-ratio: 1/1;
+        border-radius: calc(infinity * 1px);
+        border: var(--spinner-track-width) solid var(--spinner-track-color);
+        border-block-end-color: var(--spinner-thumb-color);
+        display: inline-flex;
+        --: ;
+        animation: rotate-cw-360 var(--custom-duration, 1s) linear infinite both;
+      }
+      &:after {
+        content: '';
+        background-color: var(--default-color-overlay);
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset-inline-start: 0;
+        inset-block-start: 0;
+        z-index: 8;
+        --: ;
+        transition: var(--transition-all-normal);
+      }
     }
   }
   .flag-ribbon {
@@ -4826,7 +4903,7 @@
   .entry {
     --entry-height: var(--default-height-input);
     --entry-gap: calc(var(--spacing) * 2);
-    --entry-leading: var(--leading-tight);
+    --entry-leading: var(--leading-normal);
     --entry-color: currentColor;
     --entry-color-hover: var(--color-primary);
     --entry-color-disabled: var(--color-placeholder);
@@ -4835,7 +4912,7 @@
     --entry-padding-x: 0;
     --entry-padding-y: calc(var(--entry-padding-x)/2);
     --entry-border-radius: 0;
-    --entry-font-size: 0.875rem;
+    --entry-font-size: 1rem;
     font-size: var(--entry-font-size);
     color: var(--entry-color);
     min-height: var(--entry-height);
@@ -4849,20 +4926,32 @@
     --: ;
     transition: var(--transition-all-normal);
     position: relative;
-    >.entry-body {
-      flex: auto;
-      display: flex;
-      align-items: var(--entry-align-items);
-      &:has(>.entry-label) {
-        width: 0;
-      }
-    }
     >.entry-label, >.entry-body>.entry-label {
       flex: auto;
-      width: 0;
       max-width: 100%;
       --: ;
       transition: var(--transition-all-normal);
+    }
+    >.entry-description, >.entry-body>.entry-description {
+      color: var(--color-description);
+      font-size: calc(var(--entry-font-size)*0.875);
+    }
+    >.entry-body {
+      flex: auto;
+      display: flex;
+      &:has(>.entry-label, >.entry-description) {
+        width: 0;
+      }
+      &:has(>.entry-description) {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      &:where(:not(:has(.entry-description))) {
+        align-items: var(--entry-align-items);
+        >.entry-label, >.entry-body>.entry-label {
+          width: 0;
+        }
+      }
     }
     &:where(:has(:checked)) {
       >.entry-label, >.entry-body>.entry-label {
@@ -13246,10 +13335,6 @@
     --: ;
     scale: 1;
   }
-  .scale-out {
-    --: ;
-    scale: 0.6;
-  }
   .scale-up {
     --: ;
     scale: 1.05;
@@ -19878,9 +19963,6 @@
   .bg-amber-500 {
     background-color: var(--color-amber-500);
   }
-  .bg-black {
-    background-color: var(--color-black);
-  }
   .bg-black\/40 {
     background-color: color-mix(in srgb, #000 40%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -19982,6 +20064,24 @@
     background-size: 100% 100%;
     background-clip: text;
     -webkit-text-fill-color: transparent;
+  }
+  .bg-spinner {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10' stroke-opacity='.2'/%3E%3Cpath d='M12 2a10 10 0 0 1 10 10'%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 12 12' to='360 12 12' dur='1s' repeatCount='indefinite'/%3E%3C/path%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: auto min(var(--default-height-input), 100%);
+  }
+  .bg-spinner-dark {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10' stroke-opacity='.2'/%3E%3Cpath d='M12 2a10 10 0 0 1 10 10'%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 12 12' to='360 12 12' dur='1s' repeatCount='indefinite'/%3E%3C/path%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: auto min(var(--default-height-input), 100%);
+  }
+  .bg-spinner-light {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10' stroke-opacity='.2'/%3E%3Cpath d='M12 2a10 10 0 0 1 10 10'%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 12 12' to='360 12 12' dur='1s' repeatCount='indefinite'/%3E%3C/path%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: auto min(var(--default-height-input), 100%);
   }
   .bg-blueprint {
     --bg-color: var(--color-title-bg);
@@ -20224,8 +20324,129 @@
   }
   .ellipsis-fadeout {
     &:where(:not(.ellipsis)) {
-      mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+      --fade-width: 50%;
+      mask-image: linear-gradient(to bottom, black calc(100% - var(--fade-width)), transparent 100%);
     }
+  }
+  .fade-bottom {
+    --fade-width: 50%;
+    mask-image: linear-gradient(to bottom, black calc(100% - var(--fade-width)), transparent 100%);
+  }
+  .fade-bottom-\[2rem\] {
+    --fade-width: calc(100% - 2rem);
+    mask-image: linear-gradient(to bottom, black var(--fade-width), transparent 100%);
+  }
+  .fade-bottom-end {
+    --fade-width: 25%;
+    mask-image: linear-gradient(calc(315deg + 90deg * var(--direction-factor-2)), transparent 0%, black var(--fade-width));
+  }
+  .fade-bottom-left {
+    --fade-width: 25%;
+    mask-image: linear-gradient(to top right, transparent 0%, black var(--fade-width));
+  }
+  .fade-bottom-left-24 {
+    --fade-width: calc(24 * 1px);
+    mask-image: linear-gradient(to top right, transparent 0%, black var(--fade-width));
+  }
+  .fade-bottom-right {
+    --fade-width: 25%;
+    mask-image: linear-gradient(to top left, transparent 0%, black var(--fade-width));
+  }
+  .fade-bottom-right-\[2rem\] {
+    --fade-width: 2rem;
+    mask-image: linear-gradient(to top left, transparent 0%, black var(--fade-width));
+  }
+  .fade-bottom-start {
+    --fade-width: 25%;
+    mask-image: linear-gradient(calc(45deg - 90deg * var(--direction-factor-2)), transparent 0%, black var(--fade-width));
+  }
+  .fade-bottom-start-\[15\%\] {
+    --fade-width: 15%;
+    mask-image: linear-gradient(calc(45deg - 90deg * var(--direction-factor-2)), transparent 0%, black var(--fade-width));
+  }
+  .fade-end {
+    --fade-width: 50%;
+    mask-image: linear-gradient(calc(90deg + var(--direction-factor-4)), black calc(100% - var(--fade-width)), transparent 100%);
+  }
+  .fade-end-\[15\%\] {
+    --fade-width: calc(100% - 15%);
+    mask-image: linear-gradient(calc(90deg + var(--direction-factor-4)), black var(--fade-width), transparent 100%);
+  }
+  .fade-left {
+    --fade-width: 50%;
+    mask-image: linear-gradient(to left, black calc(100% - var(--fade-width)), transparent 100%);
+  }
+  .fade-left-40 {
+    --fade-width: calc(100% - 40 * 1px);
+    mask-image: linear-gradient(to left, black var(--fade-width), transparent 100%);
+  }
+  .fade-left-\[20\%\] {
+    --fade-width: calc(100% - 20%);
+    mask-image: linear-gradient(to left, black var(--fade-width), transparent 100%);
+  }
+  .fade-right {
+    --fade-width: 50%;
+    mask-image: linear-gradient(to right, black calc(100% - var(--fade-width)), transparent 100%);
+  }
+  .fade-right-\[30\%\] {
+    --fade-width: calc(100% - 30%);
+    mask-image: linear-gradient(to right, black var(--fade-width), transparent 100%);
+  }
+  .fade-start {
+    --fade-width: 50%;
+    mask-image: linear-gradient(calc(-90deg + var(--direction-factor-4)), black calc(100% - var(--fade-width)), transparent 100%);
+  }
+  .fade-start-36 {
+    --fade-width: calc(100% - 36 * 1px);
+    mask-image: linear-gradient(calc(-90deg + var(--direction-factor-4)), black var(--fade-width), transparent 100%);
+  }
+  .fade-top {
+    --fade-width: 50%;
+    mask-image: linear-gradient(to top, black calc(100% - var(--fade-width)), transparent 100%);
+  }
+  .fade-top-24 {
+    --fade-width: calc(100% - 24 * 1px);
+    mask-image: linear-gradient(to top, black var(--fade-width), transparent 100%);
+  }
+  .fade-top-end {
+    --fade-width: 25%;
+    mask-image: linear-gradient(calc(225deg - 90deg * var(--direction-factor-2)), transparent 0%, black var(--fade-width));
+  }
+  .fade-top-left {
+    --fade-width: 25%;
+    mask-image: linear-gradient(to bottom right, transparent 0%, black var(--fade-width));
+  }
+  .fade-top-left-40 {
+    --fade-width: calc(40 * 1px);
+    mask-image: linear-gradient(to bottom right, transparent 0%, black var(--fade-width));
+  }
+  .fade-top-right {
+    --fade-width: 25%;
+    mask-image: linear-gradient(to bottom left, transparent 0%, black var(--fade-width));
+  }
+  .fade-top-right-\[30\%\] {
+    --fade-width: 30%;
+    mask-image: linear-gradient(to bottom left, transparent 0%, black var(--fade-width));
+  }
+  .fade-top-start {
+    --fade-width: 25%;
+    mask-image: linear-gradient(calc(135deg + 90deg * var(--direction-factor-2)), transparent 0%, black var(--fade-width));
+  }
+  .fade-x {
+    --fade-width: 25%;
+    mask-image: linear-gradient(to right, transparent 0%, black var(--fade-width), black calc(100% - var(--fade-width)), transparent 100%);
+  }
+  .fade-x-20 {
+    --fade-width: calc(20 * 1px);
+    mask-image: linear-gradient(to right, transparent 0%, black var(--fade-width), black calc(100% - var(--fade-width)), transparent 100%);
+  }
+  .fade-y {
+    --fade-width: 25%;
+    mask-image: linear-gradient(to bottom, transparent 0%, black var(--fade-width), black calc(100% - var(--fade-width)), transparent 100%);
+  }
+  .fade-y-\[10\%\] {
+    --fade-width: 10%;
+    mask-image: linear-gradient(to bottom, transparent 0%, black var(--fade-width), black calc(100% - var(--fade-width)), transparent 100%);
   }
   .divider-dashed {
     &::before {
@@ -20352,7 +20573,7 @@
   .shell-ratio {
     --shell-width: var(--default-height-input);
     --shell-padding-x: 0;
-    input {
+    input, textarea {
       --input-padding-x: 0;
       text-align: center;
     }
@@ -22938,9 +23159,6 @@
       opacity: 0;
     }
   }
-  .poster-marker-hidden {
-    opacity: 0;
-  }
   .dialog-alert {
     --overlay-opacity-backdrop: 0;
     --overlay-pointer-events-backdrop: none;
@@ -23048,7 +23266,7 @@
       --shell-background-hover: var(--color-caption-bg-hover);
       --shell-color: oklch(from var(--color-caption) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-caption-fg);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-caption) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23064,7 +23282,8 @@
       --shell-color: var(--color-caption-fg);
       --shell-border-width: 0;
       --shell-outline-width: 2px;
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-caption) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23077,7 +23296,8 @@
       --shell-border-color-focus: var(--shell-border-color-hover);
       --shell-color: oklch(from var(--color-caption) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-caption-fg);
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-caption) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23089,7 +23309,7 @@
       --shell-color: oklch(from var(--color-caption) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-caption-fg);
       --shell-background: var(--color-caption-surface);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-caption) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23103,8 +23323,9 @@
       --shell-color: var(--color-caption-fg);
       --shell-border-width: 0;
       --shell-border-radius: 0;
+      --shell-row-height-offset: 0px;
       box-shadow: 0 calc(var(--shell-shadow-width) + var(--shell-shadow-width-offset)) 0 0 var(--shell-shadow-color);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-caption) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
       &:where(:has([placeholder]:not(:placeholder-shown))), &:where(:not(:has([disabled])):hover) {
@@ -23131,7 +23352,7 @@
       --shell-background-hover: var(--color-caution-bg-hover);
       --shell-color: oklch(from var(--color-caution) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-caution-fg);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-caution) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23147,7 +23368,8 @@
       --shell-color: var(--color-caution-fg);
       --shell-border-width: 0;
       --shell-outline-width: 2px;
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-caution) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23160,7 +23382,8 @@
       --shell-border-color-focus: var(--shell-border-color-hover);
       --shell-color: oklch(from var(--color-caution) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-caution-fg);
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-caution) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23172,7 +23395,7 @@
       --shell-color: oklch(from var(--color-caution) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-caution-fg);
       --shell-background: var(--color-caution-surface);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-caution) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23186,8 +23409,9 @@
       --shell-color: var(--color-caution-fg);
       --shell-border-width: 0;
       --shell-border-radius: 0;
+      --shell-row-height-offset: 0px;
       box-shadow: 0 calc(var(--shell-shadow-width) + var(--shell-shadow-width-offset)) 0 0 var(--shell-shadow-color);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-caution) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
       &:where(:has([placeholder]:not(:placeholder-shown))), &:where(:not(:has([disabled])):hover) {
@@ -23214,7 +23438,7 @@
       --shell-background-hover: var(--color-description-bg-hover);
       --shell-color: oklch(from var(--color-description) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-description-fg);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-description) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23230,7 +23454,8 @@
       --shell-color: var(--color-description-fg);
       --shell-border-width: 0;
       --shell-outline-width: 2px;
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-description) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23243,7 +23468,8 @@
       --shell-border-color-focus: var(--shell-border-color-hover);
       --shell-color: oklch(from var(--color-description) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-description-fg);
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-description) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23255,7 +23481,7 @@
       --shell-color: oklch(from var(--color-description) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-description-fg);
       --shell-background: var(--color-description-surface);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-description) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23269,8 +23495,9 @@
       --shell-color: var(--color-description-fg);
       --shell-border-width: 0;
       --shell-border-radius: 0;
+      --shell-row-height-offset: 0px;
       box-shadow: 0 calc(var(--shell-shadow-width) + var(--shell-shadow-width-offset)) 0 0 var(--shell-shadow-color);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-description) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
       &:where(:has([placeholder]:not(:placeholder-shown))), &:where(:not(:has([disabled])):hover) {
@@ -23297,7 +23524,7 @@
       --shell-background-hover: var(--color-error-bg-hover);
       --shell-color: oklch(from var(--color-error) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-error-fg);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-error) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23313,7 +23540,8 @@
       --shell-color: var(--color-error-fg);
       --shell-border-width: 0;
       --shell-outline-width: 2px;
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-error) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23326,7 +23554,8 @@
       --shell-border-color-focus: var(--shell-border-color-hover);
       --shell-color: oklch(from var(--color-error) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-error-fg);
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-error) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23338,7 +23567,7 @@
       --shell-color: oklch(from var(--color-error) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-error-fg);
       --shell-background: var(--color-error-surface);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-error) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23352,8 +23581,9 @@
       --shell-color: var(--color-error-fg);
       --shell-border-width: 0;
       --shell-border-radius: 0;
+      --shell-row-height-offset: 0px;
       box-shadow: 0 calc(var(--shell-shadow-width) + var(--shell-shadow-width-offset)) 0 0 var(--shell-shadow-color);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-error) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
       &:where(:has([placeholder]:not(:placeholder-shown))), &:where(:not(:has([disabled])):hover) {
@@ -23380,7 +23610,7 @@
       --shell-background-hover: var(--color-highlight-bg-hover);
       --shell-color: oklch(from var(--color-highlight) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-highlight-fg);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-highlight) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23396,7 +23626,8 @@
       --shell-color: var(--color-highlight-fg);
       --shell-border-width: 0;
       --shell-outline-width: 2px;
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-highlight) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23409,7 +23640,8 @@
       --shell-border-color-focus: var(--shell-border-color-hover);
       --shell-color: oklch(from var(--color-highlight) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-highlight-fg);
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-highlight) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23421,7 +23653,7 @@
       --shell-color: oklch(from var(--color-highlight) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-highlight-fg);
       --shell-background: var(--color-highlight-surface);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-highlight) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23435,8 +23667,9 @@
       --shell-color: var(--color-highlight-fg);
       --shell-border-width: 0;
       --shell-border-radius: 0;
+      --shell-row-height-offset: 0px;
       box-shadow: 0 calc(var(--shell-shadow-width) + var(--shell-shadow-width-offset)) 0 0 var(--shell-shadow-color);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-highlight) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
       &:where(:has([placeholder]:not(:placeholder-shown))), &:where(:not(:has([disabled])):hover) {
@@ -23463,7 +23696,7 @@
       --shell-background-hover: var(--color-info-bg-hover);
       --shell-color: oklch(from var(--color-info) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-info-fg);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-info) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23479,7 +23712,8 @@
       --shell-color: var(--color-info-fg);
       --shell-border-width: 0;
       --shell-outline-width: 2px;
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-info) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23492,7 +23726,8 @@
       --shell-border-color-focus: var(--shell-border-color-hover);
       --shell-color: oklch(from var(--color-info) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-info-fg);
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-info) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23504,7 +23739,7 @@
       --shell-color: oklch(from var(--color-info) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-info-fg);
       --shell-background: var(--color-info-surface);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-info) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23518,8 +23753,9 @@
       --shell-color: var(--color-info-fg);
       --shell-border-width: 0;
       --shell-border-radius: 0;
+      --shell-row-height-offset: 0px;
       box-shadow: 0 calc(var(--shell-shadow-width) + var(--shell-shadow-width-offset)) 0 0 var(--shell-shadow-color);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-info) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
       &:where(:has([placeholder]:not(:placeholder-shown))), &:where(:not(:has([disabled])):hover) {
@@ -23546,7 +23782,7 @@
       --shell-background-hover: var(--color-ink-bg-hover);
       --shell-color: oklch(from var(--color-ink) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-ink-fg);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-ink) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23562,7 +23798,8 @@
       --shell-color: var(--color-ink-fg);
       --shell-border-width: 0;
       --shell-outline-width: 2px;
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-ink) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23575,7 +23812,8 @@
       --shell-border-color-focus: var(--shell-border-color-hover);
       --shell-color: oklch(from var(--color-ink) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-ink-fg);
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-ink) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23587,7 +23825,7 @@
       --shell-color: oklch(from var(--color-ink) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-ink-fg);
       --shell-background: var(--color-ink-surface);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-ink) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23601,8 +23839,9 @@
       --shell-color: var(--color-ink-fg);
       --shell-border-width: 0;
       --shell-border-radius: 0;
+      --shell-row-height-offset: 0px;
       box-shadow: 0 calc(var(--shell-shadow-width) + var(--shell-shadow-width-offset)) 0 0 var(--shell-shadow-color);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-ink) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
       &:where(:has([placeholder]:not(:placeholder-shown))), &:where(:not(:has([disabled])):hover) {
@@ -23629,7 +23868,7 @@
       --shell-background-hover: var(--color-placeholder-bg-hover);
       --shell-color: oklch(from var(--color-placeholder) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-placeholder-fg);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-placeholder) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23645,7 +23884,8 @@
       --shell-color: var(--color-placeholder-fg);
       --shell-border-width: 0;
       --shell-outline-width: 2px;
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-placeholder) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23658,7 +23898,8 @@
       --shell-border-color-focus: var(--shell-border-color-hover);
       --shell-color: oklch(from var(--color-placeholder) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-placeholder-fg);
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-placeholder) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23670,7 +23911,7 @@
       --shell-color: oklch(from var(--color-placeholder) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-placeholder-fg);
       --shell-background: var(--color-placeholder-surface);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-placeholder) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23684,8 +23925,9 @@
       --shell-color: var(--color-placeholder-fg);
       --shell-border-width: 0;
       --shell-border-radius: 0;
+      --shell-row-height-offset: 0px;
       box-shadow: 0 calc(var(--shell-shadow-width) + var(--shell-shadow-width-offset)) 0 0 var(--shell-shadow-color);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-placeholder) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
       &:where(:has([placeholder]:not(:placeholder-shown))), &:where(:not(:has([disabled])):hover) {
@@ -23712,7 +23954,7 @@
       --shell-background-hover: var(--color-primary-bg-hover);
       --shell-color: oklch(from var(--color-primary) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-primary-fg);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-primary) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23728,7 +23970,8 @@
       --shell-color: var(--color-primary-fg);
       --shell-border-width: 0;
       --shell-outline-width: 2px;
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-primary) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23741,7 +23984,8 @@
       --shell-border-color-focus: var(--shell-border-color-hover);
       --shell-color: oklch(from var(--color-primary) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-primary-fg);
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-primary) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23753,7 +23997,7 @@
       --shell-color: oklch(from var(--color-primary) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-primary-fg);
       --shell-background: var(--color-primary-surface);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-primary) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23767,8 +24011,9 @@
       --shell-color: var(--color-primary-fg);
       --shell-border-width: 0;
       --shell-border-radius: 0;
+      --shell-row-height-offset: 0px;
       box-shadow: 0 calc(var(--shell-shadow-width) + var(--shell-shadow-width-offset)) 0 0 var(--shell-shadow-color);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-primary) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
       &:where(:has([placeholder]:not(:placeholder-shown))), &:where(:not(:has([disabled])):hover) {
@@ -23795,7 +24040,7 @@
       --shell-background-hover: var(--color-secondary-bg-hover);
       --shell-color: oklch(from var(--color-secondary) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-secondary-fg);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-secondary) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23811,7 +24056,8 @@
       --shell-color: var(--color-secondary-fg);
       --shell-border-width: 0;
       --shell-outline-width: 2px;
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-secondary) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23824,7 +24070,8 @@
       --shell-border-color-focus: var(--shell-border-color-hover);
       --shell-color: oklch(from var(--color-secondary) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-secondary-fg);
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-secondary) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23836,7 +24083,7 @@
       --shell-color: oklch(from var(--color-secondary) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-secondary-fg);
       --shell-background: var(--color-secondary-surface);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-secondary) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23850,8 +24097,9 @@
       --shell-color: var(--color-secondary-fg);
       --shell-border-width: 0;
       --shell-border-radius: 0;
+      --shell-row-height-offset: 0px;
       box-shadow: 0 calc(var(--shell-shadow-width) + var(--shell-shadow-width-offset)) 0 0 var(--shell-shadow-color);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-secondary) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
       &:where(:has([placeholder]:not(:placeholder-shown))), &:where(:not(:has([disabled])):hover) {
@@ -23878,7 +24126,7 @@
       --shell-background-hover: var(--color-success-bg-hover);
       --shell-color: oklch(from var(--color-success) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-success-fg);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-success) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23894,7 +24142,8 @@
       --shell-color: var(--color-success-fg);
       --shell-border-width: 0;
       --shell-outline-width: 2px;
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-success) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23907,7 +24156,8 @@
       --shell-border-color-focus: var(--shell-border-color-hover);
       --shell-color: oklch(from var(--color-success) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-success-fg);
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-success) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23919,7 +24169,7 @@
       --shell-color: oklch(from var(--color-success) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-success-fg);
       --shell-background: var(--color-success-surface);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-success) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23933,8 +24183,9 @@
       --shell-color: var(--color-success-fg);
       --shell-border-width: 0;
       --shell-border-radius: 0;
+      --shell-row-height-offset: 0px;
       box-shadow: 0 calc(var(--shell-shadow-width) + var(--shell-shadow-width-offset)) 0 0 var(--shell-shadow-color);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-success) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
       &:where(:has([placeholder]:not(:placeholder-shown))), &:where(:not(:has([disabled])):hover) {
@@ -23961,7 +24212,7 @@
       --shell-background-hover: var(--color-tertiary-bg-hover);
       --shell-color: oklch(from var(--color-tertiary) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-tertiary-fg);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-tertiary) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23977,7 +24228,8 @@
       --shell-color: var(--color-tertiary-fg);
       --shell-border-width: 0;
       --shell-outline-width: 2px;
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-tertiary) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -23990,7 +24242,8 @@
       --shell-border-color-focus: var(--shell-border-color-hover);
       --shell-color: oklch(from var(--color-tertiary) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-tertiary-fg);
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-tertiary) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -24002,7 +24255,7 @@
       --shell-color: oklch(from var(--color-tertiary) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-tertiary-fg);
       --shell-background: var(--color-tertiary-surface);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-tertiary) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -24016,8 +24269,9 @@
       --shell-color: var(--color-tertiary-fg);
       --shell-border-width: 0;
       --shell-border-radius: 0;
+      --shell-row-height-offset: 0px;
       box-shadow: 0 calc(var(--shell-shadow-width) + var(--shell-shadow-width-offset)) 0 0 var(--shell-shadow-color);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-tertiary) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
       &:where(:has([placeholder]:not(:placeholder-shown))), &:where(:not(:has([disabled])):hover) {
@@ -24044,7 +24298,7 @@
       --shell-background-hover: var(--color-title-bg-hover);
       --shell-color: oklch(from var(--color-title) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-title-fg);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-title) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -24060,7 +24314,8 @@
       --shell-color: var(--color-title-fg);
       --shell-border-width: 0;
       --shell-outline-width: 2px;
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-title) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -24073,7 +24328,8 @@
       --shell-border-color-focus: var(--shell-border-color-hover);
       --shell-color: oklch(from var(--color-title) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-title-fg);
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-title) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -24085,7 +24341,7 @@
       --shell-color: oklch(from var(--color-title) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-title-fg);
       --shell-background: var(--color-title-surface);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-title) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -24099,8 +24355,9 @@
       --shell-color: var(--color-title-fg);
       --shell-border-width: 0;
       --shell-border-radius: 0;
+      --shell-row-height-offset: 0px;
       box-shadow: 0 calc(var(--shell-shadow-width) + var(--shell-shadow-width-offset)) 0 0 var(--shell-shadow-color);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-title) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
       &:where(:has([placeholder]:not(:placeholder-shown))), &:where(:not(:has([disabled])):hover) {
@@ -24127,7 +24384,7 @@
       --shell-background-hover: var(--color-warning-bg-hover);
       --shell-color: oklch(from var(--color-warning) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-warning-fg);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-warning) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -24143,7 +24400,8 @@
       --shell-color: var(--color-warning-fg);
       --shell-border-width: 0;
       --shell-outline-width: 2px;
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-warning) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -24156,7 +24414,8 @@
       --shell-border-color-focus: var(--shell-border-color-hover);
       --shell-color: oklch(from var(--color-warning) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-warning-fg);
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-warning) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -24168,7 +24427,7 @@
       --shell-color: oklch(from var(--color-warning) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-color: var(--color-warning-fg);
       --shell-background: var(--color-warning-surface);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-warning) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -24182,8 +24441,9 @@
       --shell-color: var(--color-warning-fg);
       --shell-border-width: 0;
       --shell-border-radius: 0;
+      --shell-row-height-offset: 0px;
       box-shadow: 0 calc(var(--shell-shadow-width) + var(--shell-shadow-width-offset)) 0 0 var(--shell-shadow-color);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-warning) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
       &:where(:has([placeholder]:not(:placeholder-shown))), &:where(:not(:has([disabled])):hover) {
@@ -24207,7 +24467,7 @@
       --shell-background: oklch(from var(--color-blue-500) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
       --shell-background-hover: oklch(from var(--color-blue-500) var(--light-threshold-bg) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
       --shell-color: oklch(from var(--color-blue-500) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-blue-500) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -24221,7 +24481,8 @@
       --shell-color: oklch(from var(--color-blue-500) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-border-width: 0;
       --shell-outline-width: 2px;
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-blue-500) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -24232,7 +24493,8 @@
       --shell-border-color-hover: oklch(from var(--color-blue-500) min(l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-border-color-focus: var(--shell-border-color-hover);
       --shell-color: oklch(from var(--color-blue-500) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-blue-500) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -24241,7 +24503,7 @@
       --shell-border-color-hover: oklch(from var(--color-blue-500) min(l, var(--light-threshold-bd-hover) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-border-color-focus: var(--shell-border-color-hover);
       --shell-color: oklch(from var(--color-blue-500) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-blue-500) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -24254,8 +24516,9 @@
       --shell-color: oklch(from var(--color-blue-500) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-border-width: 0;
       --shell-border-radius: 0;
+      --shell-row-height-offset: 0px;
       box-shadow: 0 calc(var(--shell-shadow-width) + var(--shell-shadow-width-offset)) 0 0 var(--shell-shadow-color);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-blue-500) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
       &:where(:has([placeholder]:not(:placeholder-shown))), &:where(:not(:has([disabled])):hover) {
@@ -24279,7 +24542,7 @@
       --shell-background: oklch(from var(--color-teal-500) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
       --shell-background-hover: oklch(from var(--color-teal-500) var(--light-threshold-bg) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
       --shell-color: oklch(from var(--color-teal-500) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-teal-500) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -24293,7 +24556,8 @@
       --shell-color: oklch(from var(--color-teal-500) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-border-width: 0;
       --shell-outline-width: 2px;
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-teal-500) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -24304,7 +24568,8 @@
       --shell-border-color-hover: oklch(from var(--color-teal-500) min(l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-border-color-focus: var(--shell-border-color-hover);
       --shell-color: oklch(from var(--color-teal-500) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      input:where([readonly]) {
+      --shell-row-height-offset: 0px;
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-teal-500) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -24313,7 +24578,7 @@
       --shell-border-color-hover: oklch(from var(--color-teal-500) min(l, var(--light-threshold-bd-hover) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-border-color-focus: var(--shell-border-color-hover);
       --shell-color: oklch(from var(--color-teal-500) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-teal-500) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
     }
@@ -24326,8 +24591,9 @@
       --shell-color: oklch(from var(--color-teal-500) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
       --shell-border-width: 0;
       --shell-border-radius: 0;
+      --shell-row-height-offset: 0px;
       box-shadow: 0 calc(var(--shell-shadow-width) + var(--shell-shadow-width-offset)) 0 0 var(--shell-shadow-color);
-      input:where([readonly]) {
+      input:where([readonly]), textarea:where([readonly]) {
         --input-color: oklch(from var(--color-teal-500) calc(l* var(--light-readonly)) calc(c * 0.8) h);
       }
       &:where(:has([placeholder]:not(:placeholder-shown))), &:where(:not(:has([disabled])):hover) {
@@ -24353,8 +24619,9 @@
     --shell-color: var(--color-error-fg);
     --shell-border-width: 0;
     --shell-border-radius: 0;
+    --shell-row-height-offset: 0px;
     box-shadow: 0 calc(var(--shell-shadow-width) + var(--shell-shadow-width-offset)) 0 0 var(--shell-shadow-color);
-    input:where([readonly]) {
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-error) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
     &:where(:has([placeholder]:not(:placeholder-shown))), &:where(:not(:has([disabled])):hover) {
@@ -24379,8 +24646,9 @@
     --shell-color: var(--color-highlight-fg);
     --shell-border-width: 0;
     --shell-border-radius: 0;
+    --shell-row-height-offset: 0px;
     box-shadow: 0 calc(var(--shell-shadow-width) + var(--shell-shadow-width-offset)) 0 0 var(--shell-shadow-color);
-    input:where([readonly]) {
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-highlight) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
     &:where(:has([placeholder]:not(:placeholder-shown))), &:where(:not(:has([disabled])):hover) {
@@ -24405,8 +24673,9 @@
     --shell-color: var(--color-info-fg);
     --shell-border-width: 0;
     --shell-border-radius: 0;
+    --shell-row-height-offset: 0px;
     box-shadow: 0 calc(var(--shell-shadow-width) + var(--shell-shadow-width-offset)) 0 0 var(--shell-shadow-color);
-    input:where([readonly]) {
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-info) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
     &:where(:has([placeholder]:not(:placeholder-shown))), &:where(:not(:has([disabled])):hover) {
@@ -24431,8 +24700,9 @@
     --shell-color: var(--color-primary-fg);
     --shell-border-width: 0;
     --shell-border-radius: 0;
+    --shell-row-height-offset: 0px;
     box-shadow: 0 calc(var(--shell-shadow-width) + var(--shell-shadow-width-offset)) 0 0 var(--shell-shadow-color);
-    input:where([readonly]) {
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-primary) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
     &:where(:has([placeholder]:not(:placeholder-shown))), &:where(:not(:has([disabled])):hover) {
@@ -24457,8 +24727,9 @@
     --shell-color: var(--color-success-fg);
     --shell-border-width: 0;
     --shell-border-radius: 0;
+    --shell-row-height-offset: 0px;
     box-shadow: 0 calc(var(--shell-shadow-width) + var(--shell-shadow-width-offset)) 0 0 var(--shell-shadow-color);
-    input:where([readonly]) {
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-success) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
     &:where(:has([placeholder]:not(:placeholder-shown))), &:where(:not(:has([disabled])):hover) {
@@ -24483,8 +24754,9 @@
     --shell-color: var(--color-warning-fg);
     --shell-border-width: 0;
     --shell-border-radius: 0;
+    --shell-row-height-offset: 0px;
     box-shadow: 0 calc(var(--shell-shadow-width) + var(--shell-shadow-width-offset)) 0 0 var(--shell-shadow-color);
-    input:where([readonly]) {
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-warning) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
     &:where(:has([placeholder]:not(:placeholder-shown))), &:where(:not(:has([disabled])):hover) {
@@ -24508,8 +24780,9 @@
     --shell-color: oklch(from var(--color-blue-200) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
     --shell-border-width: 0;
     --shell-border-radius: 0;
+    --shell-row-height-offset: 0px;
     box-shadow: 0 calc(var(--shell-shadow-width) + var(--shell-shadow-width-offset)) 0 0 var(--shell-shadow-color);
-    input:where([readonly]) {
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-blue-200) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
     &:where(:has([placeholder]:not(:placeholder-shown))), &:where(:not(:has([disabled])):hover) {
@@ -24533,8 +24806,9 @@
     --shell-color: oklch(from var(--color-blue-500) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
     --shell-border-width: 0;
     --shell-border-radius: 0;
+    --shell-row-height-offset: 0px;
     box-shadow: 0 calc(var(--shell-shadow-width) + var(--shell-shadow-width-offset)) 0 0 var(--shell-shadow-color);
-    input:where([readonly]) {
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-blue-500) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
     &:where(:has([placeholder]:not(:placeholder-shown))), &:where(:not(:has([disabled])):hover) {
@@ -24557,6 +24831,7 @@
     --shell-shadow-color: var(--shell-border-color);
     --shell-border-width: 0;
     --shell-border-radius: 0;
+    --shell-row-height-offset: 0px;
     box-shadow: 0 calc(var(--shell-shadow-width) + var(--shell-shadow-width-offset)) 0 0 var(--shell-shadow-color);
     &:where(:has([placeholder]:not(:placeholder-shown))), &:where(:not(:has([disabled])):hover) {
       --shell-shadow-color: var(--shell-border-color-hover);
@@ -24577,34 +24852,16 @@
       box-shadow: inset calc(-1px * var(--direction-factor-1)) 0 0 0 var(--table-border-color);
     }
   }
-  .shadow-blue-500 {
-    --tw-shadow-color: oklch(62.3% 0.214 259.815);
-    @supports (color: color-mix(in lab, red, red)) {
-      --tw-shadow-color: color-mix(in oklab, var(--color-blue-500) var(--tw-shadow-alpha), transparent);
-    }
-  }
   .shadow-blue-500\/50 {
     --tw-shadow-color: color-mix(in srgb, oklch(62.3% 0.214 259.815) 50%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-blue-500) 50%, transparent) var(--tw-shadow-alpha), transparent);
     }
   }
-  .shadow-green-500 {
-    --tw-shadow-color: oklch(72.3% 0.219 149.579);
-    @supports (color: color-mix(in lab, red, red)) {
-      --tw-shadow-color: color-mix(in oklab, var(--color-green-500) var(--tw-shadow-alpha), transparent);
-    }
-  }
   .shadow-green-500\/40 {
     --tw-shadow-color: color-mix(in srgb, oklch(72.3% 0.219 149.579) 40%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-green-500) 40%, transparent) var(--tw-shadow-alpha), transparent);
-    }
-  }
-  .shadow-red-500 {
-    --tw-shadow-color: oklch(63.7% 0.237 25.331);
-    @supports (color: color-mix(in lab, red, red)) {
-      --tw-shadow-color: color-mix(in oklab, var(--color-red-500) var(--tw-shadow-alpha), transparent);
     }
   }
   .shadow-red-500\/40 {
@@ -25692,10 +25949,6 @@
   .duration-slowest {
     --: ;
     transition-duration: var(--duration-slowest);
-  }
-  .ease-in-out {
-    --tw-ease: var(--ease-in-out);
-    transition-timing-function: var(--ease-in-out);
   }
   .ease-out {
     --tw-ease: var(--ease-out);
@@ -32778,7 +33031,8 @@
     --shell-color: var(--color-error-fg);
     --shell-border-width: 0;
     --shell-outline-width: 2px;
-    input:where([readonly]) {
+    --shell-row-height-offset: 0px;
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-error) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
   }
@@ -32794,7 +33048,8 @@
     --shell-color: var(--color-highlight-fg);
     --shell-border-width: 0;
     --shell-outline-width: 2px;
-    input:where([readonly]) {
+    --shell-row-height-offset: 0px;
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-highlight) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
   }
@@ -32810,7 +33065,8 @@
     --shell-color: var(--color-info-fg);
     --shell-border-width: 0;
     --shell-outline-width: 2px;
-    input:where([readonly]) {
+    --shell-row-height-offset: 0px;
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-info) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
   }
@@ -32826,7 +33082,8 @@
     --shell-color: var(--color-primary-fg);
     --shell-border-width: 0;
     --shell-outline-width: 2px;
-    input:where([readonly]) {
+    --shell-row-height-offset: 0px;
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-primary) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
   }
@@ -32842,7 +33099,8 @@
     --shell-color: var(--color-success-fg);
     --shell-border-width: 0;
     --shell-outline-width: 2px;
-    input:where([readonly]) {
+    --shell-row-height-offset: 0px;
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-success) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
   }
@@ -32858,7 +33116,8 @@
     --shell-color: var(--color-warning-fg);
     --shell-border-width: 0;
     --shell-outline-width: 2px;
-    input:where([readonly]) {
+    --shell-row-height-offset: 0px;
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-warning) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
   }
@@ -33338,6 +33597,36 @@
       --btn-background: oklch(from var(--tmp-btn-background) calc(l - 0.04) c h);
     }
   }
+  .shell-ghost-blue-200 {
+    --shell-border-color: transparent;
+    --shell-border-color-hover: transparent;
+    --shell-border-color-focus: oklch(from var(--color-blue-200) min(l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+    --shell-background-hover: oklch(from var(--color-blue-200) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
+    --shell-background-focus: var(--shell-background-hover);
+    --shell-background-invalid: var(--color-error-bg-hover);
+    --shell-color: oklch(from var(--color-blue-200) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+    --shell-border-width: 0;
+    --shell-outline-width: 2px;
+    --shell-row-height-offset: 0px;
+    input:where([readonly]), textarea:where([readonly]) {
+      --input-color: oklch(from var(--color-blue-200) calc(l* var(--light-readonly)) calc(c * 0.8) h);
+    }
+  }
+  .shell-ghost-blue-500 {
+    --shell-border-color: transparent;
+    --shell-border-color-hover: transparent;
+    --shell-border-color-focus: oklch(from var(--color-blue-500) min(l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+    --shell-background-hover: oklch(from var(--color-blue-500) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
+    --shell-background-focus: var(--shell-background-hover);
+    --shell-background-invalid: var(--color-error-bg-hover);
+    --shell-color: oklch(from var(--color-blue-500) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+    --shell-border-width: 0;
+    --shell-outline-width: 2px;
+    --shell-row-height-offset: 0px;
+    input:where([readonly]), textarea:where([readonly]) {
+      --input-color: oklch(from var(--color-blue-500) calc(l* var(--light-readonly)) calc(c * 0.8) h);
+    }
+  }
   .btn-ghost-caption {
     --btn-color: oklch(from var(--color-caption) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
     --btn-color: var(--color-caption-fg);
@@ -33680,34 +33969,6 @@
       --pre-background: var(--color-red-500);
     }
   }
-  .shell-ghost-blue-200 {
-    --shell-border-color: transparent;
-    --shell-border-color-hover: transparent;
-    --shell-border-color-focus: oklch(from var(--color-blue-200) min(l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --shell-background-hover: oklch(from var(--color-blue-200) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
-    --shell-background-focus: var(--shell-background-hover);
-    --shell-background-invalid: var(--color-error-bg-hover);
-    --shell-color: oklch(from var(--color-blue-200) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --shell-border-width: 0;
-    --shell-outline-width: 2px;
-    input:where([readonly]) {
-      --input-color: oklch(from var(--color-blue-200) calc(l* var(--light-readonly)) calc(c * 0.8) h);
-    }
-  }
-  .shell-ghost-blue-500 {
-    --shell-border-color: transparent;
-    --shell-border-color-hover: transparent;
-    --shell-border-color-focus: oklch(from var(--color-blue-500) min(l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --shell-background-hover: oklch(from var(--color-blue-500) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
-    --shell-background-focus: var(--shell-background-hover);
-    --shell-background-invalid: var(--color-error-bg-hover);
-    --shell-color: oklch(from var(--color-blue-500) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --shell-border-width: 0;
-    --shell-outline-width: 2px;
-    input:where([readonly]) {
-      --input-color: oklch(from var(--color-blue-500) calc(l* var(--light-readonly)) calc(c * 0.8) h);
-    }
-  }
   .shell-outline-error {
     --shell-border-color: var(--color-error);
     --shell-border-color-hover: var(--color-error);
@@ -33718,7 +33979,7 @@
     --shell-background-hover: var(--color-error-bg-hover);
     --shell-color: oklch(from var(--color-error) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
     --shell-color: var(--color-error-fg);
-    input:where([readonly]) {
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-error) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
   }
@@ -33732,7 +33993,7 @@
     --shell-background-hover: var(--color-primary-bg-hover);
     --shell-color: oklch(from var(--color-primary) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
     --shell-color: var(--color-primary-fg);
-    input:where([readonly]) {
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-primary) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
   }
@@ -33746,7 +34007,7 @@
     --shell-background-hover: var(--color-secondary-bg-hover);
     --shell-color: oklch(from var(--color-secondary) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
     --shell-color: var(--color-secondary-fg);
-    input:where([readonly]) {
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-secondary) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
   }
@@ -33760,8 +34021,92 @@
     --shell-background-hover: var(--color-success-bg-hover);
     --shell-color: oklch(from var(--color-success) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
     --shell-color: var(--color-success-fg);
-    input:where([readonly]) {
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-success) calc(l* var(--light-readonly)) calc(c * 0.8) h);
+    }
+  }
+  .shell-subtle-error {
+    --shell-background-invalid: var(--color-error-bg-hover);
+    --shell-background: oklch(from var(--color-error) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
+    --shell-background: var(--color-error-bg-hover);
+    --shell-border-color: transparent;
+    --shell-border-color-hover: oklch(from var(--color-error-base) min(l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+    --shell-border-color-focus: var(--shell-border-color-hover);
+    --shell-color: oklch(from var(--color-error) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+    --shell-color: var(--color-error-fg);
+    --shell-row-height-offset: 0px;
+    input:where([readonly]), textarea:where([readonly]) {
+      --input-color: oklch(from var(--color-error) calc(l* var(--light-readonly)) calc(c * 0.8) h);
+    }
+  }
+  .shell-subtle-highlight {
+    --shell-background-invalid: var(--color-error-bg-hover);
+    --shell-background: oklch(from var(--color-highlight) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
+    --shell-background: var(--color-highlight-bg-hover);
+    --shell-border-color: transparent;
+    --shell-border-color-hover: oklch(from var(--color-highlight-base) min(l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+    --shell-border-color-focus: var(--shell-border-color-hover);
+    --shell-color: oklch(from var(--color-highlight) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+    --shell-color: var(--color-highlight-fg);
+    --shell-row-height-offset: 0px;
+    input:where([readonly]), textarea:where([readonly]) {
+      --input-color: oklch(from var(--color-highlight) calc(l* var(--light-readonly)) calc(c * 0.8) h);
+    }
+  }
+  .shell-subtle-info {
+    --shell-background-invalid: var(--color-error-bg-hover);
+    --shell-background: oklch(from var(--color-info) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
+    --shell-background: var(--color-info-bg-hover);
+    --shell-border-color: transparent;
+    --shell-border-color-hover: oklch(from var(--color-info-base) min(l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+    --shell-border-color-focus: var(--shell-border-color-hover);
+    --shell-color: oklch(from var(--color-info) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+    --shell-color: var(--color-info-fg);
+    --shell-row-height-offset: 0px;
+    input:where([readonly]), textarea:where([readonly]) {
+      --input-color: oklch(from var(--color-info) calc(l* var(--light-readonly)) calc(c * 0.8) h);
+    }
+  }
+  .shell-subtle-primary {
+    --shell-background-invalid: var(--color-error-bg-hover);
+    --shell-background: oklch(from var(--color-primary) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
+    --shell-background: var(--color-primary-bg-hover);
+    --shell-border-color: transparent;
+    --shell-border-color-hover: oklch(from var(--color-primary-base) min(l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+    --shell-border-color-focus: var(--shell-border-color-hover);
+    --shell-color: oklch(from var(--color-primary) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+    --shell-color: var(--color-primary-fg);
+    --shell-row-height-offset: 0px;
+    input:where([readonly]), textarea:where([readonly]) {
+      --input-color: oklch(from var(--color-primary) calc(l* var(--light-readonly)) calc(c * 0.8) h);
+    }
+  }
+  .shell-subtle-success {
+    --shell-background-invalid: var(--color-error-bg-hover);
+    --shell-background: oklch(from var(--color-success) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
+    --shell-background: var(--color-success-bg-hover);
+    --shell-border-color: transparent;
+    --shell-border-color-hover: oklch(from var(--color-success-base) min(l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+    --shell-border-color-focus: var(--shell-border-color-hover);
+    --shell-color: oklch(from var(--color-success) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+    --shell-color: var(--color-success-fg);
+    --shell-row-height-offset: 0px;
+    input:where([readonly]), textarea:where([readonly]) {
+      --input-color: oklch(from var(--color-success) calc(l* var(--light-readonly)) calc(c * 0.8) h);
+    }
+  }
+  .shell-subtle-warning {
+    --shell-background-invalid: var(--color-error-bg-hover);
+    --shell-background: oklch(from var(--color-warning) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
+    --shell-background: var(--color-warning-bg-hover);
+    --shell-border-color: transparent;
+    --shell-border-color-hover: oklch(from var(--color-warning-base) min(l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+    --shell-border-color-focus: var(--shell-border-color-hover);
+    --shell-color: oklch(from var(--color-warning) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+    --shell-color: var(--color-warning-fg);
+    --shell-row-height-offset: 0px;
+    input:where([readonly]), textarea:where([readonly]) {
+      --input-color: oklch(from var(--color-warning) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
   }
   .aura {
@@ -34185,83 +34530,16 @@
       }
     }
   }
-  .shell-subtle-error {
-    --shell-background-invalid: var(--color-error-bg-hover);
-    --shell-background: oklch(from var(--color-error) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
-    --shell-background: var(--color-error-bg-hover);
+  .shell-ghost {
     --shell-border-color: transparent;
-    --shell-border-color-hover: oklch(from var(--color-error-base) min(l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --shell-border-color-focus: var(--shell-border-color-hover);
-    --shell-color: oklch(from var(--color-error) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --shell-color: var(--color-error-fg);
-    input:where([readonly]) {
-      --input-color: oklch(from var(--color-error) calc(l* var(--light-readonly)) calc(c * 0.8) h);
-    }
-  }
-  .shell-subtle-highlight {
+    --shell-border-color-hover: transparent;
+    --shell-border-color-focus: var(--color-primary);
+    --shell-background-hover: var(--color-title-bg-hover);
+    --shell-background-focus: var(--shell-background-hover);
     --shell-background-invalid: var(--color-error-bg-hover);
-    --shell-background: oklch(from var(--color-highlight) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
-    --shell-background: var(--color-highlight-bg-hover);
-    --shell-border-color: transparent;
-    --shell-border-color-hover: oklch(from var(--color-highlight-base) min(l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --shell-border-color-focus: var(--shell-border-color-hover);
-    --shell-color: oklch(from var(--color-highlight) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --shell-color: var(--color-highlight-fg);
-    input:where([readonly]) {
-      --input-color: oklch(from var(--color-highlight) calc(l* var(--light-readonly)) calc(c * 0.8) h);
-    }
-  }
-  .shell-subtle-info {
-    --shell-background-invalid: var(--color-error-bg-hover);
-    --shell-background: oklch(from var(--color-info) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
-    --shell-background: var(--color-info-bg-hover);
-    --shell-border-color: transparent;
-    --shell-border-color-hover: oklch(from var(--color-info-base) min(l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --shell-border-color-focus: var(--shell-border-color-hover);
-    --shell-color: oklch(from var(--color-info) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --shell-color: var(--color-info-fg);
-    input:where([readonly]) {
-      --input-color: oklch(from var(--color-info) calc(l* var(--light-readonly)) calc(c * 0.8) h);
-    }
-  }
-  .shell-subtle-primary {
-    --shell-background-invalid: var(--color-error-bg-hover);
-    --shell-background: oklch(from var(--color-primary) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
-    --shell-background: var(--color-primary-bg-hover);
-    --shell-border-color: transparent;
-    --shell-border-color-hover: oklch(from var(--color-primary-base) min(l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --shell-border-color-focus: var(--shell-border-color-hover);
-    --shell-color: oklch(from var(--color-primary) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --shell-color: var(--color-primary-fg);
-    input:where([readonly]) {
-      --input-color: oklch(from var(--color-primary) calc(l* var(--light-readonly)) calc(c * 0.8) h);
-    }
-  }
-  .shell-subtle-success {
-    --shell-background-invalid: var(--color-error-bg-hover);
-    --shell-background: oklch(from var(--color-success) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
-    --shell-background: var(--color-success-bg-hover);
-    --shell-border-color: transparent;
-    --shell-border-color-hover: oklch(from var(--color-success-base) min(l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --shell-border-color-focus: var(--shell-border-color-hover);
-    --shell-color: oklch(from var(--color-success) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --shell-color: var(--color-success-fg);
-    input:where([readonly]) {
-      --input-color: oklch(from var(--color-success) calc(l* var(--light-readonly)) calc(c * 0.8) h);
-    }
-  }
-  .shell-subtle-warning {
-    --shell-background-invalid: var(--color-error-bg-hover);
-    --shell-background: oklch(from var(--color-warning) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
-    --shell-background: var(--color-warning-bg-hover);
-    --shell-border-color: transparent;
-    --shell-border-color-hover: oklch(from var(--color-warning-base) min(l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --shell-border-color-focus: var(--shell-border-color-hover);
-    --shell-color: oklch(from var(--color-warning) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --shell-color: var(--color-warning-fg);
-    input:where([readonly]) {
-      --input-color: oklch(from var(--color-warning) calc(l* var(--light-readonly)) calc(c * 0.8) h);
-    }
+    --shell-border-width: 0;
+    --shell-outline-width: 2px;
+    --shell-row-height-offset: 0px;
   }
   .tag-green-100 {
     --tag-color: oklch(from var(--color-green-100) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
@@ -34448,16 +34726,6 @@
     --rank-font-weight: normal;
     --rank-font-size: max(0.75rem, 12px);
   }
-  .shell-ghost {
-    --shell-border-color: transparent;
-    --shell-border-color-hover: transparent;
-    --shell-border-color-focus: var(--color-primary);
-    --shell-background-hover: var(--color-title-bg-hover);
-    --shell-background-focus: var(--shell-background-hover);
-    --shell-background-invalid: var(--color-error-bg-hover);
-    --shell-border-width: 0;
-    --shell-outline-width: 2px;
-  }
   .shell-muted-error {
     --shell-border-color: oklch(from var(--color-error) clamp(var(--light-threshold-bd), l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
     --shell-border-color: var(--color-error-bd);
@@ -34466,7 +34734,7 @@
     --shell-color: oklch(from var(--color-error) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
     --shell-color: var(--color-error-fg);
     --shell-background: var(--color-error-surface);
-    input:where([readonly]) {
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-error) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
   }
@@ -34478,7 +34746,7 @@
     --shell-color: oklch(from var(--color-highlight) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
     --shell-color: var(--color-highlight-fg);
     --shell-background: var(--color-highlight-surface);
-    input:where([readonly]) {
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-highlight) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
   }
@@ -34490,7 +34758,7 @@
     --shell-color: oklch(from var(--color-info) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
     --shell-color: var(--color-info-fg);
     --shell-background: var(--color-info-surface);
-    input:where([readonly]) {
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-info) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
   }
@@ -34502,7 +34770,7 @@
     --shell-color: oklch(from var(--color-primary) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
     --shell-color: var(--color-primary-fg);
     --shell-background: var(--color-primary-surface);
-    input:where([readonly]) {
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-primary) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
   }
@@ -34514,7 +34782,7 @@
     --shell-color: oklch(from var(--color-success) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
     --shell-color: var(--color-success-fg);
     --shell-background: var(--color-success-surface);
-    input:where([readonly]) {
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-success) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
   }
@@ -34526,8 +34794,44 @@
     --shell-color: oklch(from var(--color-warning) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
     --shell-color: var(--color-warning-fg);
     --shell-background: var(--color-warning-surface);
-    input:where([readonly]) {
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-warning) calc(l* var(--light-readonly)) calc(c * 0.8) h);
+    }
+  }
+  .shell-subtle-blue-200 {
+    --shell-background-invalid: var(--color-error-bg-hover);
+    --shell-background: oklch(from var(--color-blue-200) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
+    --shell-border-color: transparent;
+    --shell-border-color-hover: oklch(from var(--color-blue-200) min(l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+    --shell-border-color-focus: var(--shell-border-color-hover);
+    --shell-color: oklch(from var(--color-blue-200) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+    --shell-row-height-offset: 0px;
+    input:where([readonly]), textarea:where([readonly]) {
+      --input-color: oklch(from var(--color-blue-200) calc(l* var(--light-readonly)) calc(c * 0.8) h);
+    }
+  }
+  .shell-subtle-blue-500 {
+    --shell-background-invalid: var(--color-error-bg-hover);
+    --shell-background: oklch(from var(--color-blue-500) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
+    --shell-border-color: transparent;
+    --shell-border-color-hover: oklch(from var(--color-blue-500) min(l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+    --shell-border-color-focus: var(--shell-border-color-hover);
+    --shell-color: oklch(from var(--color-blue-500) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+    --shell-row-height-offset: 0px;
+    input:where([readonly]), textarea:where([readonly]) {
+      --input-color: oklch(from var(--color-blue-500) calc(l* var(--light-readonly)) calc(c * 0.8) h);
+    }
+  }
+  .shell-subtle-pink-400 {
+    --shell-background-invalid: var(--color-error-bg-hover);
+    --shell-background: oklch(from var(--color-pink-400) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
+    --shell-border-color: transparent;
+    --shell-border-color-hover: oklch(from var(--color-pink-400) min(l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+    --shell-border-color-focus: var(--shell-border-color-hover);
+    --shell-color: oklch(from var(--color-pink-400) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
+    --shell-row-height-offset: 0px;
+    input:where([readonly]), textarea:where([readonly]) {
+      --input-color: oklch(from var(--color-pink-400) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
   }
   .swatch-4 {
@@ -35778,41 +36082,8 @@
     --shell-background: oklch(from var(--color-blue-500) var(--light-threshold-surface) calc(var(--chroma-surface) * var(--color-c-factor)) h / var(--scheme-factor-3));
     --shell-background-hover: oklch(from var(--color-blue-500) var(--light-threshold-bg) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
     --shell-color: oklch(from var(--color-blue-500) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    input:where([readonly]) {
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-blue-500) calc(l* var(--light-readonly)) calc(c * 0.8) h);
-    }
-  }
-  .shell-subtle-blue-200 {
-    --shell-background-invalid: var(--color-error-bg-hover);
-    --shell-background: oklch(from var(--color-blue-200) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
-    --shell-border-color: transparent;
-    --shell-border-color-hover: oklch(from var(--color-blue-200) min(l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --shell-border-color-focus: var(--shell-border-color-hover);
-    --shell-color: oklch(from var(--color-blue-200) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    input:where([readonly]) {
-      --input-color: oklch(from var(--color-blue-200) calc(l* var(--light-readonly)) calc(c * 0.8) h);
-    }
-  }
-  .shell-subtle-blue-500 {
-    --shell-background-invalid: var(--color-error-bg-hover);
-    --shell-background: oklch(from var(--color-blue-500) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
-    --shell-border-color: transparent;
-    --shell-border-color-hover: oklch(from var(--color-blue-500) min(l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --shell-border-color-focus: var(--shell-border-color-hover);
-    --shell-color: oklch(from var(--color-blue-500) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    input:where([readonly]) {
-      --input-color: oklch(from var(--color-blue-500) calc(l* var(--light-readonly)) calc(c * 0.8) h);
-    }
-  }
-  .shell-subtle-pink-400 {
-    --shell-background-invalid: var(--color-error-bg-hover);
-    --shell-background: oklch(from var(--color-pink-400) var(--light-threshold-bg-hover) calc(var(--chroma-bg-hover) * var(--color-c-factor)) h / var(--opacity-bg-hover));
-    --shell-border-color: transparent;
-    --shell-border-color-hover: oklch(from var(--color-pink-400) min(l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    --shell-border-color-focus: var(--shell-border-color-hover);
-    --shell-color: oklch(from var(--color-pink-400) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    input:where([readonly]) {
-      --input-color: oklch(from var(--color-pink-400) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
   }
   .step-caption {
@@ -36661,6 +36932,14 @@
       }
     }
   }
+  .shell-subtle {
+    --shell-background: var(--color-title-bg-hover);
+    --shell-background-invalid: var(--color-error-bg-hover);
+    --shell-border-color: transparent;
+    --shell-border-hover: var(--color-title-bd-hover);
+    --shell-border-focus: var(--color-primary);
+    --shell-row-height-offset: 0px;
+  }
   .swatch-blue-600 {
     --swatch-color: var(--color-blue-600);
     --swatch-border-color: oklch(from var(--color-blue-600) clamp(var(--light-threshold-bd), l, var(--light-threshold-bd) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
@@ -36983,7 +37262,7 @@
     --shell-border-color-hover: oklch(from var(--color-blue-200) min(l, var(--light-threshold-bd-hover) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
     --shell-border-color-focus: var(--shell-border-color-hover);
     --shell-color: oklch(from var(--color-blue-200) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    input:where([readonly]) {
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-blue-200) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
   }
@@ -36992,16 +37271,9 @@
     --shell-border-color-hover: oklch(from var(--color-blue-500) min(l, var(--light-threshold-bd-hover) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
     --shell-border-color-focus: var(--shell-border-color-hover);
     --shell-color: oklch(from var(--color-blue-500) clamp(var(--light-threshold-fg)* var(--scheme-factor-2), l, var(--light-threshold-fg) * var(--scheme-factor-4)) calc(c * var(--color-c-factor)) h);
-    input:where([readonly]) {
+    input:where([readonly]), textarea:where([readonly]) {
       --input-color: oklch(from var(--color-blue-500) calc(l* var(--light-readonly)) calc(c * 0.8) h);
     }
-  }
-  .shell-subtle {
-    --shell-background: var(--color-title-bg-hover);
-    --shell-background-invalid: var(--color-error-bg-hover);
-    --shell-border-color: transparent;
-    --shell-border-hover: var(--color-title-bd-hover);
-    --shell-border-focus: var(--color-primary);
   }
   .swatch-7 {
     --swatch-font-size: max(0.75rem, 12px);
@@ -41271,9 +41543,6 @@
   .masonry-2 {
     --masonry-cols: 2;
   }
-  .masonry-3 {
-    --masonry-cols: 3;
-  }
   .masonry-4 {
     --masonry-cols: 4;
   }
@@ -41986,20 +42255,6 @@
   .tree-square {
     --tree-node-border-radius: 0;
   }
-  .\[data-role\=main\]\:empty {
-    &:is(data-role=main) {
-      color: var(--color-caption);
-      font-size: 0.85rem;
-      flex-direction: column;
-      gap: 1em;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      &::before {
-        content: attr(data-empty, var(--i18n-no-data));
-      }
-    }
-  }
   .\[\:where\(\.dialog\.dialog-close\)_\&\]\:animate-fly-out-start {
     :where(.dialog.dialog-close) & {
       --: ;
@@ -42040,6 +42295,7 @@
     --default-transition-duration: var(--duration-normal);
     --default-opacity-disabled: 0.5;
     --default-color-backdrop: oklch(from var(--color-black) l c h / 0.88);
+    --default-color-overlay: oklch(from var(--color-stage) l c h / 0.8);
     --default-outline-offset: 2px;
     --default-outline-width: 2px;
     --default-outline-color: var(--color-primary);
@@ -42048,6 +42304,9 @@
     --default-width-overlay: calc(100% - var(--default-gap) * var(--custom-gap-times, 4));
     --default-height-overlay: calc(100% - var(--default-gap)* var(--custom-gap-times, 4));
     --default-size-check: 18px;
+    --breakpoint: sm;
+    --pointer-type: touch;
+    --hoverability: none;
     --direction-factor-1: 1;
     --direction-factor-2: 0;
     --direction-factor-3: 1;
@@ -42133,24 +42392,91 @@
   :root {
     color-scheme: light dark;
   }
+  @media (width >= 40rem) {
+    :root {
+      --breakpoint: sm;
+    }
+  }
+  @media (width >= 48rem) {
+    :root {
+      --breakpoint: md;
+    }
+  }
+  @media (width >= 64rem) {
+    :root {
+      --breakpoint: lg;
+    }
+  }
+  @media (width >= 80rem) {
+    :root {
+      --breakpoint: xl;
+    }
+  }
+  @media (width >= 96rem) {
+    :root {
+      --breakpoint: 2xl;
+    }
+  }
   @media (width >= 1930px) {
+    :root {
+      --breakpoint: 3xl;
+    }
     html, :host {
       --default-full-gap: calc(var(--spacing) * 12);
     }
   }
   @media (width >= 2570px) {
+    :root {
+      --breakpoint: 4xl;
+    }
     html, :host {
       --default-full-gap: calc(var(--spacing) * 16);
     }
   }
   @media (width >= 3082px) {
+    :root {
+      --breakpoint: 5xl;
+    }
     html, :host {
       --default-full-gap: calc(var(--spacing) * 20);
     }
   }
   @media (width >= 3850px) {
+    :root {
+      --breakpoint: 6xl;
+    }
     html, :host {
       --default-full-gap: calc(var(--spacing) * 24);
+    }
+  }
+  @media (pointer: coarse) and (any-pointer: coarse) and (not (any-pointer: fine)) {
+    :root {
+      --pointer-type: touch;
+    }
+  }
+  @media (pointer: fine) and (any-pointer: fine) and (not (any-pointer: coarse)) {
+    :root {
+      --pointer-type: mouse;
+    }
+  }
+  @media (any-pointer: coarse) and (any-pointer: fine) {
+    :root {
+      --pointer-type: hybrid;
+    }
+  }
+  @media (any-pointer: none) {
+    :root {
+      --pointer-type: no-pointer;
+    }
+  }
+  @media (hover: hover) {
+    :root {
+      --hoverability: hover;
+    }
+  }
+  @media (hover:none) {
+    :root {
+      --hoverability: none;
     }
   }
   :where([lang]:lang(zh)), :where([lang]:lang(zh-CN)), :where([lang]:lang(zh-Hans)) {
@@ -42353,7 +42679,8 @@
     display: none !important;
   }
   textarea {
-    --input-row-height: var(--default-height-input);
+    --input-row-height-offset: 0px;
+    --input-row-height: calc(var(--default-height-input) + var(--input-row-height-offset));
     --input-padding-y: calc((var(--input-row-height) - var(--input-border-width)*2 - var(--input-font-size) * var(--leading-normal))/2);
     padding-block: var(--input-padding-y);
     overflow: auto;
@@ -42377,7 +42704,8 @@
     opacity: var(--default-opacity-disabled);
   }
   select, input:where(:not([type=radio], [type=checkbox], [type=button], [type=submit], [type=reset])) {
-    --input-row-height: var(--default-height-input);
+    --input-row-height-offset: 0px;
+    --input-row-height: calc(var(--default-height-input) + var(--input-row-height-offset));
     height: var(--input-row-height);
   }
   select, input:where(:not([type=color], [type=radio], [type=checkbox], [type=button], [type=submit], [type=reset])), textarea {

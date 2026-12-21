@@ -2,6 +2,18 @@
 
 All changes to WispCSS including new features, updates, and removals are documented here.
 
+## [v1.0.14] - 2026-12-20
+
+#### Added
+- Added the `--input-row-height-offset` variable to align the height of the `input` and `shell` components. 增加`--input-row-height-offset`变量，以对齐`input`和`shell`组件的高度。
+- Added the `--breakpoint`, `--pointer-type`, and `--hoverability` variables to `:root` for JS to determine the current media query breakpoint and device type, ensuring consistent breakpoint detection between CSS and JS. 对`:root`新增了`--breakpoint`、`--pointer-type`和`--hoverability`变量，以用于js判断当前媒体查询断点和设备类型，确保css和js的断点判断一致。
+- Added multiple `@custom-variant` shortcuts, including: `hoverable`, `no-hoverable`, `touch`, `mouse`, `hybrid`, and `no-pointer`. 新增多个`@custom-variant`快捷查询，包括：`hoverable`、`no-hoverable`、`touch`、`mouse`、`hybrid`、`no-pointer`。
+- Added the `fade.css` file to implement a container fade-out effect. 增加`fade.css` 文件，用于实现容器渐隐的效果。
+- Added `bg-spinner`, `bg-spinner-light`, and `bg-spinner-dark` to implement loading background animations. 增加`bg-spinner`、`bg-spinner-light`和`bg-spinner-dark`，用来实现加载背景动画。
+- Added the `--default-color-overlay` global variable. 增加`--default-color-overlay`全局变量。
+- Added `hidden-position`. 增加`hidden-position`。
+
+
 ## [v1.0.13] - 2026-12-17
 
 #### Changed
@@ -24,6 +36,7 @@ All changes to WispCSS including new features, updates, and removals are documen
 - Added the `masony` component. 新增`masony`组件。
 - Added `dialog-top` / `dialog-bottom` / `dialog-start` / `dialog-end` shortcut classes, aliases of `dialog-top-center` / `dialog-bottom-center` / `dialog-center-start` / `dialog-center-end`. 新增对话框位置快捷类 `dialog-top` / `dialog-bottom` / `dialog-start` / `dialog-end`，分别是 `dialog-top-center` / `dialog-bottom-center` / `dialog-center-start` / `dialog-center-end` 的别名。
 - Added the `popover` component (renamed from the former `bubble`): pure-CSS overlay surface with a host-relative arrow, the `popover` → `popover-wrapper` → `popover-body` structure, shared `--overlay-*` variables, and no backdrop. 新增 `popover` 组件（由原 `bubble` 改名）：带宿主相对方向箭头的纯 CSS 浮层，结构为 `popover` → `popover-wrapper` → `popover-body`，使用共享的 `--overlay-*` 变量，且没有 backdrop 遮罩。
+- Added the `fade.css` edge-fade masks via `mask-image`: physical edges (`fade-left/right/top/bottom`), logical edges (`fade-start/end`, RTL-aware), two-sided masks (`fade-x/fade-y`), diagonal corner masks (`fade-top/bottom` × `left/right/start/end`) and `fade-*-*` custom distances (px / percentage / length). 新增 `fade.css` 边缘/角落渐隐工具：支持物理边、逻辑边（自动适配 RTL）、双向渐隐、对角角落渐隐及自定义渐隐距离，见 `examples/demo-fade.html`。
 
 #### Fixed
 - The label node of the `tree` component now supports appending `ellipisis-*` to achieve multi-line ellipsis. `tree`组件的label节点支持追加`ellipisis-*`实现多行省略。

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link id="wispcss-css" rel="stylesheet" href="../dist/wispcss.css">
+  <link rel="stylesheet" href="./demo-styles.css">
+  <style>
+    .fade-demo-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:1.25rem;
+    }
+    .fade-demo-box{
+      width:260px;
+      height:120px;
+      padding:0.75rem;
+      border-radius:0.75rem;
+      display:flex;
+      align-items:flex-end;
+      justify-content:flex-start;
+      color:#fff;
+      font-weight:600;
+      background:linear-gradient(135deg, #4f46e5, #06b6d4);
+    }
+    .fade-demo-note{
+      margin-top:0.35rem;
+      font-family:monospace;
+      font-size:0.8125rem;
+    }
+  </style>
+  <title>Fade - WispCSS Demo</title>
+</head>
+
+<body>
+  <h1>Fade Component</h1>
+  <p>Edge fade masks built with <code>mask-image</code>: the element (content and background) fades out at the chosen edges.</p>
+
+  <h2>Notes</h2>
+  <div class="section">
+    <ul>
+      <li>Uses <code>mask-image</code> linear gradients: black stays visible, transparent hides the edge.</li>
+      <li>Single-edge utilities default to a 50% fade width; two-sided <code>fade-x</code> / <code>fade-y</code> default to 25% per side.</li>
+      <li><code>fade-start</code> / <code>fade-end</code> are logical and flip automatically in RTL (via <code>--direction-factor-2</code>); <code>fade-left</code> / <code>fade-right</code> are physical.</li>
+      <li>Custom width: <code>fade-&lt;edge&gt;-*</code> — bare number is pixels, percentages and arbitrary lengths are accepted (e.g. <code>fade-left-40</code>, <code>fade-left-[20%]</code>).</li>
+      <li>Corner fades (`fade-top-left`, `fade-bottom-start`, …) use diagonal <code>linear-gradient</code> masks (transparent at the corner, opaque toward the opposite corner); <code>left/right</code> are physical while <code>start/end</code> are logical (RTL-aware).</li>
+      <li>All utilities set <code>mask-image</code>, so combine only one fade utility per element.</li>
+    </ul>
+  </div>
+
+  <h2 id="physical">Physical edges</h2>
+  <div class="section">
+    <div>
+      <h3>Horizontal</h3>
+      <div class="fade-demo-row">
+        <div>
+          <div class="fade-demo-box fade-left">fade-left</div>
+          <div class="fade-demo-note">.fade-left</div>
+        </div>
+        <div>
+          <div class="fade-demo-box fade-right">fade-right</div>
+          <div class="fade-demo-note">.fade-right</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>Vertical</h3>
+      <div class="fade-demo-row">
+        <div>
+          <div class="fade-demo-box fade-top">fade-top</div>
+          <div class="fade-demo-note">.fade-top</div>
+        </div>
+        <div>
+          <div class="fade-demo-box fade-bottom">fade-bottom</div>
+          <div class="fade-demo-note">.fade-bottom</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="logical">Logical edges (RTL aware)</h2>
+  <div class="section">
+    <div>
+      <h3>LTR</h3>
+      <div class="fade-demo-row">
+        <div>
+          <div class="fade-demo-box fade-start">fade-start</div>
+          <div class="fade-demo-note">.fade-start (LTR = left)</div>
+        </div>
+        <div>
+          <div class="fade-demo-box fade-end">fade-end</div>
+          <div class="fade-demo-note">.fade-end (LTR = right)</div>
+        </div>
+      </div>
+    </div>
+    <div dir="rtl">
+      <h3>RTL</h3>
+      <div class="fade-demo-row">
+        <div>
+          <div class="fade-demo-box fade-start">fade-start</div>
+          <div class="fade-demo-note">.fade-start (RTL = right)</div>
+        </div>
+        <div>
+          <div class="fade-demo-box fade-end">fade-end</div>
+          <div class="fade-demo-note">.fade-end (RTL = left)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="two-sides">Two-sided masks</h2>
+  <div class="section">
+    <div>
+      <h3><code>.fade-x</code> — left + right (25% each)</h3>
+      <div class="fade-demo-row">
+        <div>
+          <div class="fade-demo-box fade-x">fade-x</div>
+          <div class="fade-demo-note">.fade-x</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3><code>.fade-y</code> — top + bottom (25% each)</h3>
+      <div class="fade-demo-row">
+        <div>
+          <div class="fade-demo-box fade-y">fade-y</div>
+          <div class="fade-demo-note">.fade-y</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="corners">Corner fades (diagonal)</h2>
+  <p>Corner fades use diagonal <code>linear-gradient</code> masks: the corner starts transparent and becomes opaque toward the opposite corner (default fade length 25% along the gradient line).</p>
+  <div class="section">
+    <div>
+      <h3>Physical corners</h3>
+      <div class="fade-demo-row">
+        <div>
+          <div class="fade-demo-box fade-top-left">fade-top-left</div>
+          <div class="fade-demo-note">.fade-top-left</div>
+        </div>
+        <div>
+          <div class="fade-demo-box fade-top-right">fade-top-right</div>
+          <div class="fade-demo-note">.fade-top-right</div>
+        </div>
+        <div>
+          <div class="fade-demo-box fade-bottom-left">fade-bottom-left</div>
+          <div class="fade-demo-note">.fade-bottom-left</div>
+        </div>
+        <div>
+          <div class="fade-demo-box fade-bottom-right">fade-bottom-right</div>
+          <div class="fade-demo-note">.fade-bottom-right</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>Logical horizontal side (LTR)</h3>
+      <div class="fade-demo-row">
+        <div>
+          <div class="fade-demo-box fade-top-start">fade-top-start</div>
+          <div class="fade-demo-note">.fade-top-start (LTR = top-left)</div>
+        </div>
+        <div>
+          <div class="fade-demo-box fade-top-end">fade-top-end</div>
+          <div class="fade-demo-note">.fade-top-end (LTR = top-right)</div>
+        </div>
+        <div>
+          <div class="fade-demo-box fade-bottom-start">fade-bottom-start</div>
+          <div class="fade-demo-note">.fade-bottom-start (LTR = bottom-left)</div>
+        </div>
+        <div>
+          <div class="fade-demo-box fade-bottom-end">fade-bottom-end</div>
+          <div class="fade-demo-note">.fade-bottom-end (LTR = bottom-right)</div>
+        </div>
+      </div>
+    </div>
+    <div dir="rtl">
+      <h3>Logical horizontal side (RTL — start/end mirror)</h3>
+      <div class="fade-demo-row">
+        <div>
+          <div class="fade-demo-box fade-top-start">fade-top-start</div>
+          <div class="fade-demo-note">.fade-top-start (RTL = top-right)</div>
+        </div>
+        <div>
+          <div class="fade-demo-box fade-bottom-end">fade-bottom-end</div>
+          <div class="fade-demo-note">.fade-bottom-end (RTL = bottom-left)</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>Custom corner fade length (px / percentage / length)</h3>
+      <div class="fade-demo-row">
+        <div>
+          <div class="fade-demo-box fade-top-left-40">fade-top-left-40</div>
+          <div class="fade-demo-note">.fade-top-left-40 (40px)</div>
+        </div>
+        <div>
+          <div class="fade-demo-box fade-top-right-[30%]">fade-top-right-[30%]</div>
+          <div class="fade-demo-note">.fade-top-right-[30%]</div>
+        </div>
+        <div>
+          <div class="fade-demo-box fade-bottom-left-24">fade-bottom-left-24</div>
+          <div class="fade-demo-note">.fade-bottom-left-24 (24px)</div>
+        </div>
+        <div>
+          <div class="fade-demo-box fade-bottom-right-[2rem]">fade-bottom-right-[2rem]</div>
+          <div class="fade-demo-note">.fade-bottom-right-[2rem]</div>
+        </div>
+        <div>
+          <div class="fade-demo-box fade-bottom-start-[15%]">fade-bottom-start-[15%]</div>
+          <div class="fade-demo-note">.fade-bottom-start-[15%]</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="custom">Custom fade distance</h2>
+  <div class="section">
+    <div>
+      <h3>Single edge (px / percentage / length)</h3>
+      <div class="fade-demo-row">
+        <div>
+          <div class="fade-demo-box fade-left-40">fade-left-40</div>
+          <div class="fade-demo-note">.fade-left-40 (40px)</div>
+        </div>
+        <div>
+          <div class="fade-demo-box fade-right-[30%]">fade-right-[30%]</div>
+          <div class="fade-demo-note">.fade-right-[30%]</div>
+        </div>
+        <div>
+          <div class="fade-demo-box fade-top-24">fade-top-24</div>
+          <div class="fade-demo-note">.fade-top-24 (24px)</div>
+        </div>
+        <div>
+          <div class="fade-demo-box fade-bottom-[2rem]">fade-bottom-[2rem]</div>
+          <div class="fade-demo-note">.fade-bottom-[2rem]</div>
+        </div>
+        <div>
+          <div class="fade-demo-box fade-start-36">fade-start-36</div>
+          <div class="fade-demo-note">.fade-start-36 (36px)</div>
+        </div>
+        <div>
+          <div class="fade-demo-box fade-end-[15%]">fade-end-[15%]</div>
+          <div class="fade-demo-note">.fade-end-[15%]</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>Two sides (per-side distance)</h3>
+      <div class="fade-demo-row">
+        <div>
+          <div class="fade-demo-box fade-x-20">fade-x-20</div>
+          <div class="fade-demo-note">.fade-x-20 (20px per side)</div>
+        </div>
+        <div>
+          <div class="fade-demo-box fade-y-[10%]">fade-y-[10%]</div>
+          <div class="fade-demo-note">.fade-y-[10%]</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./demo-utils.js"></script>
+</body>
+
+</html>

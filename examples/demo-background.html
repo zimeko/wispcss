@@ -17,6 +17,10 @@
   width: 100%;
   height: 100%;
 }
+    .bg-spinner-demo-box {
+      width: 180px;
+      height: 180px;
+    }
   </style>
   <title>Background - WispCSS Demo</title>
 </head>
@@ -34,6 +38,7 @@
         <code>bg-polka-red</code>, <code>bg-polka-2</code>, <code>bg-polka-green-500</code>.</li>
       <li>Gradient utilities (<code>bg-tint</code>, <code>bg-blend</code>, <code>bg-aurora</code>,
         <code>bg-whisper</code>) support dynamic colors.</li>
+      <li>Loading spinner backgrounds: <code>bg-spinner</code> (black spinner), <code>bg-spinner-light</code> (black spinner for light surfaces) and <code>bg-spinner-dark</code> (white spinner for dark surfaces). The SVG uses SMIL animation, is centered, non-repeating and sized by <code>min(--default-height-input, 100%)</code>.</li>
       <li>Multiple color formats are supported:</li>
     </ul>
 
@@ -255,6 +260,31 @@
     <h3>Custom blue</h3>
     <div class="bg-demo-box bg-aurora-[#0017ff]"></div>
     <code>bg-aurora-[#0017ff]</code>
+  </div>
+
+  <h2 id="spinner">Spinner backgrounds</h2>
+  <div class="section">
+    <p>Background-style loading indicator. The SVG spinner is centered, does not repeat and scales to
+      <code>min(--default-width-input, 100%)</code> height; choose the light/dark variant to match the surface.</p>
+
+    <h3>Default (<code>bg-spinner</code>, black spinner)</h3>
+    <div class="bg-demo-box bg-spinner-demo-box bg-spinner"></div>
+    <code>bg-spinner</code>
+
+    <h3>Light (<code>bg-spinner-light</code>, black spinner for light backgrounds)</h3>
+    <div class="bg-demo-box bg-spinner-demo-box bg-spinner-light" style="background-color:#ffffff"></div>
+    <code>bg-spinner-light</code>
+
+    <h3>Dark (<code>bg-spinner-dark</code>, white spinner for dark backgrounds)</h3>
+    <div class="bg-demo-box bg-spinner-demo-box bg-spinner-dark" style="background-color:#0f172a"></div>
+    <code>bg-spinner-dark</code>
+
+    <h3>With content on top</h3>
+    <div class="bg-demo-box bg-spinner-demo-box bg-spinner-light"
+      style="background-color:#ffffff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:0.75rem;box-sizing:border-box">
+      <span>Loading...</span>
+    </div>
+    <code>&lt;div class="bg-spinner-light"&gt;Loading...&lt;/div&gt;</code>
   </div>
 
   <h2 id="layered">Layered backgrounds</h2>
